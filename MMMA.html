@@ -139,7 +139,7 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
 /* responsive */
 @media(max-width:1024px){.footer-top{grid-template-columns:1fr 1fr}.collection-banner{grid-template-columns:1fr;gap:2rem}nav ul li a{padding:0 .6rem;font-size:.9rem}.hero-content{grid-template-columns:1fr}.btn-more{grid-column:1}}
 @media(max-width:900px){.info-banner{grid-template-columns:1fr 1fr}.info-item{border-bottom:1px solid var(--line)}.info-item:nth-child(odd){border-right:1px solid var(--line)}.info-item:nth-child(even){border-right:none}.floor-grid{grid-template-columns:200px 1fr;gap:2rem}.arch-grid{grid-template-columns:1fr;gap:3rem}}
-@media(max-width:640px){:root{--hh:56vh}.top-bar,nav,.nav-right{display:none}.hamburger{display:flex}.nav-main{padding:0 1.2rem;height:64px}.logo img{height:28px}.hero-slide-dots{right:1.2rem}.hero-content{padding:1.8rem 1.2rem 3rem}.hero-sub{font-size:.95rem}.section,.floor-section,.notice-section{padding:3.5rem 1.2rem}.collection-banner{padding:4rem 1.2rem}.exhibit-grid{grid-template-columns:1fr}.info-item{padding:1.8rem 1.2rem}.info-item-value{font-size:1.15rem}.floor-grid{grid-template-columns:1fr}.floor-nav{flex-direction:row;flex-wrap:wrap;gap:.4rem;border-top:none;margin-bottom:1.5rem}.floor-btn{border:1px solid var(--line);font-size:.85rem;padding:.5rem .8rem}.notice-grid{grid-template-columns:1fr;gap:0}.notice-block+.notice-block{border-top:none}footer{padding:3rem 1.2rem 2rem}.footer-top{grid-template-columns:1fr;gap:2rem}.footer-bottom{flex-direction:column}.arch-grid{padding:3rem 1.2rem}.arch-overlay-text{padding:1.5rem 1.2rem}.arch-hero-img{height:50vh}.arch-interior-img{height:40vh}.modal{padding:2.2rem 1.4rem}}
+@media(max-width:640px){:root{--hh:56vh}.hamburger{display:flex}.nav-main{padding:0 1.2rem;height:64px}.logo img{height:28px}.hero-slide-dots{right:1.2rem}.hero-content{padding:1.8rem 1.2rem 3rem}.hero-sub{font-size:.95rem}.section,.floor-section,.notice-section{padding:3.5rem 1.2rem}.collection-banner{padding:4rem 1.2rem}.exhibit-grid{grid-template-columns:1fr}.info-item{padding:1.8rem 1.2rem}.info-item-value{font-size:1.15rem}.floor-grid{grid-template-columns:1fr}.floor-nav{flex-direction:row;flex-wrap:wrap;gap:.4rem;border-top:none;margin-bottom:1.5rem}.floor-btn{border:1px solid var(--line);font-size:.85rem;padding:.5rem .8rem}.notice-grid{grid-template-columns:1fr;gap:0}.notice-block+.notice-block{border-top:none}footer{padding:3rem 1.2rem 2rem}.footer-top{grid-template-columns:1fr;gap:2rem}.footer-bottom{flex-direction:column}.arch-grid{padding:3rem 1.2rem}.arch-overlay-text{padding:1.5rem 1.2rem}.arch-hero-img{height:50vh}.arch-interior-img{height:40vh}.modal{padding:2.2rem 1.4rem}}
 
 /* announcement bar */
 .announce{background:#000;color:#fff;display:flex;justify-content:center;align-items:center;gap:1rem;padding:.7rem 3rem;font-size:.9rem;position:relative;text-align:center}
@@ -159,6 +159,25 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
 .cookie-decline{background:#fff;color:#000}
 .cookie-decline:hover{background:var(--bg2)}
 @media(max-width:640px){.announce{padding:.7rem 2.6rem .7rem 1rem;font-size:.8rem;flex-direction:column;gap:.3rem}.cookie{left:.7rem;right:.7rem;bottom:.7rem;flex-direction:column;align-items:stretch;gap:1rem;padding:1.1rem}.cookie-btns button{flex:1}}
+
+/* hamburger-only navigation */
+.nav-main{gap:1rem}
+.nav-right{margin-left:auto}
+.hamburger{display:flex;margin-left:.4rem}
+.hamburger span{transition:transform .2s,opacity .2s}
+.hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.mobile-menu{position:absolute;top:100%;left:0;right:0;height:calc(100vh - 76px);height:calc(100dvh - 76px);overflow-y:auto;padding:2.5rem 2rem;border-top:1px solid #000}
+.mobile-menu>a{font-size:clamp(1.9rem,4vw,3.2rem);font-weight:500;letter-spacing:-.03em;line-height:1.15;padding:.55rem 0;border-bottom:none}
+.mobile-menu>a:hover{text-decoration:underline;text-underline-offset:6px}
+.mobile-menu>.mobile-util{font-size:1.05rem;letter-spacing:0;padding:.4rem 0;font-weight:400}
+.mobile-divider{height:1px;background:var(--line);margin:1.5rem 0}
+.mobile-menu>div[style]{padding:1rem 0!important;border-bottom:none!important}
+@media(max-width:640px){
+  .mobile-menu{height:calc(100vh - 64px);height:calc(100dvh - 64px);padding:1.8rem 1.2rem}
+  .btn-ticket{padding:.6rem 1rem;font-size:.85rem}
+}
 </style>
 </head>
 <body>
@@ -171,42 +190,12 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
   <button class="announce-close" onclick="document.getElementById('announce').classList.add('hide')" aria-label="close">✕</button>
 </div>
 
-<!-- TOP BAR -->
-<div class="top-bar">
-  <div class="top-bar-links">
-    <div class="top-bar-item">
-      <a href="#" onclick="document.getElementById('aboutModal').classList.add('open');return false;" data-ko="미술관 소개" data-en="About">미술관 소개</a>
-    </div>
-    <div class="top-bar-item">
-      <a href="https://www.artscene.co.kr/2100" target="_blank" data-ko="보도자료" data-en="Press">보도자료</a>
-    </div>
-    <div class="top-bar-item">
-      <a href="#" onclick="document.getElementById('ticketModal').classList.add('open');return false;" data-ko="관람료 안내" data-en="Admission">관람료 안내</a>
-    </div>
-  </div>
-  <div class="top-bar-right">
-    <button class="lang-btn active" onclick="setLang('ko')">KO</button>
-    <span class="lang-sep">|</span>
-    <button class="lang-btn" onclick="setLang('en')">EN</button>
-    <a href="#" onclick="document.getElementById('modal').classList.add('open');return false;" data-ko="이용안내" data-en="Visitor Info">이용안내</a>
-  </div>
-</div>
-
 <!-- HEADER -->
 <header>
   <div class="nav-main">
     <a href="#" class="logo">
       <img src="https://raw.githubusercontent.com/bahcjunga/web/main/MMMAimg/MMMAlogo.png" alt="MESSMASS Museum of Art">
     </a>
-    <nav>
-      <ul>
-        <li><a href="#exhibit" data-ko="전시" data-en="Exhibition">전시</a></li>
-        <li><a href="#collection" data-ko="소장품" data-en="Collection">소장품</a></li>
-        <li><a href="#architecture" data-ko="건축" data-en="Architecture">건축</a></li>
-        <li><a href="#floor" data-ko="층별 안내" data-en="Floor Guide">층별 안내</a></li>
-        <li><a href="#notice" data-ko="이용 안내" data-en="Visitor Info">이용 안내</a></li>
-      </ul>
-    </nav>
     <div class="nav-right">
       <a href="#" class="btn-ticket" data-ko="예매 / 예약" data-en="Tickets">예매 / 예약</a>
     </div>
@@ -533,10 +522,14 @@ function showFloor(id, btn) {
   btn.classList.add('active');
 }
 document.getElementById('hamburger').addEventListener('click', () => {
-  document.getElementById('mobileMenu').classList.toggle('open');
+  const open = document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
 });
 function closeMobileMenu() {
   document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
 }
 let heroCurrent = 0;
 const heroSlides = document.querySelectorAll('.hero-slide');
