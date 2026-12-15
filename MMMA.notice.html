@@ -247,6 +247,27 @@ a.ex-tab{text-decoration:none;display:inline-block}
 .fac-txt p:not(.fac-floor){font-size:1rem;line-height:1.8;color:#111;max-width:none}
 .fac-txt p+p{margin-top:1rem}
 @media(max-width:760px){.fac{grid-template-columns:1fr;gap:1.2rem}}
+
+/* floor map */
+.floor-map{margin:0 0 2.5rem;max-width:980px}
+.floor-map img{display:block;width:100%;height:auto;background:none}
+/* facility slider */
+.slider{position:relative;aspect-ratio:3/2;background:var(--bg2);overflow:hidden}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide.ph{display:flex;align-items:center;justify-content:center;color:#b0b0b0;font-size:.8rem;font-weight:500;letter-spacing:.14em}
+.sl-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:none;background:rgba(255,255,255,.92);color:#000;font-size:1.5rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;font-family:var(--sans)}
+.sl-btn:hover{background:#000;color:#fff}
+.sl-btn.prev{left:.7rem}
+.sl-btn.next{right:.7rem}
+.sl-count{position:absolute;top:.7rem;right:.7rem;background:rgba(0,0,0,.72);color:#fff;font-size:.75rem;font-weight:500;padding:.2rem .6rem;z-index:2}
+.sl-dots{position:absolute;left:0;right:0;bottom:.8rem;display:flex;justify-content:center;gap:.45rem;z-index:2}
+.sl-dots button{width:7px;height:7px;border-radius:50%;border:none;padding:0;background:rgba(255,255,255,.55);cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.sl-dots button.on{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.slider.single .sl-btn,.slider.single .sl-dots,.slider.single .sl-count{display:none}
+@media(max-width:640px){.sl-btn{width:36px;height:36px;font-size:1.3rem}}
 </style>
 </head>
 <body>
@@ -302,15 +323,22 @@ a.ex-tab{text-decoration:none;display:inline-block}
 </section>
 <section class="about-sec" id="floor">
   <h2 data-ko="층별 안내" data-en="Floor Guide">층별 안내</h2>
-  <div class="about-body"><ul class="credits"><li><span class="r" data-ko="B1" data-en="B1">B1</span><span data-ko="수장고 / 아카이브 — 외부에 개방하고 있지 않습니다." data-en="Storage / Archives — not open to the public.">수장고 / 아카이브 — 외부에 개방하고 있지 않습니다.</span></li><li><span class="r" data-ko="1F" data-en="1F">1F</span><span data-ko="상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】" data-en="Permanent Exhibition Hall — Lee Jeong-su Collection">상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】</span></li><li><span class="r" data-ko="2F" data-en="2F">2F</span><span data-ko="교육실 / 어린이 휴게실" data-en="Education Center / Kids Room">교육실 / 어린이 휴게실</span></li><li><span class="r" data-ko="3F" data-en="3F">3F</span><span data-ko="다원공간" data-en="Multi-Project Hall">다원공간</span></li><li><span class="r" data-ko="4F" data-en="4F">4F</span><span data-ko="매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소" data-en="Ticket / Information Desk / Office / MMMA Art Shop / Project Hall / All-Gender Restroom / Water Station / Locker Room">매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소</span></li><li><span class="r" data-ko="5F" data-en="5F">5F</span><span data-ko="레지던시 — 작가 거주 공간입니다. 올라가지 마세요." data-en="Residency — artist living space. Do not go up.">레지던시 — 작가 거주 공간입니다. 올라가지 마세요.</span></li></ul><a class="about-link" href="index.html#floor" data-ko="층별 안내 자세히 보기 →" data-en="Floor guide in detail →">층별 안내 자세히 보기 →</a></div>
-  <div class="fac-img" style="--img:url('MMMAimg/MMMA_floormap.png')" role="img" aria-label="층별 안내">
+  <div class="about-body"><figure class="floor-map"><img src="MMMAimg/MMMA_floormap.png" alt="MMMA 층별 안내 지도" loading="lazy" decoding="async"></figure><ul class="credits"><li><span class="r" data-ko="B1" data-en="B1">B1</span><span data-ko="수장고 / 아카이브 — 외부에 개방하고 있지 않습니다." data-en="Storage / Archives — not open to the public.">수장고 / 아카이브 — 외부에 개방하고 있지 않습니다.</span></li><li><span class="r" data-ko="1F" data-en="1F">1F</span><span data-ko="상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】" data-en="Permanent Exhibition Hall — Lee Jeong-su Collection">상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】</span></li><li><span class="r" data-ko="2F" data-en="2F">2F</span><span data-ko="교육실 / 어린이 휴게실" data-en="Education Center / Kids Room">교육실 / 어린이 휴게실</span></li><li><span class="r" data-ko="3F" data-en="3F">3F</span><span data-ko="다원공간" data-en="Multi-Project Hall">다원공간</span></li><li><span class="r" data-ko="4F" data-en="4F">4F</span><span data-ko="매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소" data-en="Ticket / Information Desk / Office / MMMA Art Shop / Project Hall / All-Gender Restroom / Water Station / Locker Room">매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소</span></li><li><span class="r" data-ko="5F" data-en="5F">5F</span><span data-ko="레지던시 — 작가 거주 공간입니다. 올라가지 마세요." data-en="Residency — artist living space. Do not go up.">레지던시 — 작가 거주 공간입니다. 올라가지 마세요.</span></li></ul><a class="about-link" href="index.html#floor" data-ko="층별 안내 자세히 보기 →" data-en="Floor guide in detail →">층별 안내 자세히 보기 →</a></div>
 </section>
 <section class="about-sec" id="amenities">
   <h2 data-ko="편의시설" data-en="Facilities">편의시설</h2>
   <div class="about-body">
     <article class="fac">
-      <!-- 이미지 넣는 법: 아래 div에 style="--img:url('MMMAimg/13.jpeg')" 를 추가하세요 -->
-      <div class="fac-img" style="--img:url('MMMAimg/13.jpeg')" role="img" aria-label="물품보관소"><span>IMAGE</span></div>
+      <!-- 사진 추가: 아래 .slides 안에 <div class="slide"><img src="이미지주소" alt=""></div> 한 줄을 복사해 넣으면 슬라이드가 늘어납니다 -->
+      <div class="slider" data-slider role="group" aria-label="물품보관소">
+        <div class="slides" tabindex="0">
+          <div class="slide"><img src="MMMAimg/13.jpeg" alt="물품보관소"></div>
+        </div>
+        <button class="sl-btn prev" type="button" aria-label="이전 사진">‹</button>
+        <button class="sl-btn next" type="button" aria-label="다음 사진">›</button>
+        <div class="sl-count"></div>
+        <div class="sl-dots"></div>
+      </div>
       <div class="fac-txt">
         <p class="fac-floor" data-ko="4F" data-en="4F">4F</p>
         <h3 data-ko="물품보관소" data-en="Locker Room">물품보관소</h3>
@@ -318,8 +346,16 @@ a.ex-tab{text-decoration:none;display:inline-block}
       </div>
     </article>
     <article class="fac">
-      <!-- 이미지 넣는 법: 아래 div에 style="--img:url('이미지주소')" 를 추가하세요 -->
-      <div class="fac-img" role="img" aria-label="MMMA 아트샵"><span>IMAGE</span></div>
+      <!-- 사진 추가: 아래 .slides 안에 <div class="slide"><img src="이미지주소" alt=""></div> 한 줄을 복사해 넣으면 슬라이드가 늘어납니다 -->
+      <div class="slider" data-slider role="group" aria-label="MMMA 아트샵">
+        <div class="slides" tabindex="0">
+          <div class="slide ph"><span>IMAGE</span></div>
+        </div>
+        <button class="sl-btn prev" type="button" aria-label="이전 사진">‹</button>
+        <button class="sl-btn next" type="button" aria-label="다음 사진">›</button>
+        <div class="sl-count"></div>
+        <div class="sl-dots"></div>
+      </div>
       <div class="fac-txt">
         <p class="fac-floor" data-ko="4F" data-en="4F">4F</p>
         <h3 data-ko="MMMA 아트샵" data-en="MMMA Art Shop">MMMA 아트샵</h3>
@@ -327,8 +363,16 @@ a.ex-tab{text-decoration:none;display:inline-block}
       </div>
     </article>
     <article class="fac">
-      <!-- 이미지 넣는 법: 아래 div에 style="--img:url('이미지주소')" 를 추가하세요 -->
-      <div class="fac-img" role="img" aria-label="성중립화장실, 음수대"><span>IMAGE</span></div>
+      <!-- 사진 추가: 아래 .slides 안에 <div class="slide"><img src="이미지주소" alt=""></div> 한 줄을 복사해 넣으면 슬라이드가 늘어납니다 -->
+      <div class="slider" data-slider role="group" aria-label="성중립화장실, 음수대">
+        <div class="slides" tabindex="0">
+          <div class="slide ph"><span>IMAGE</span></div>
+        </div>
+        <button class="sl-btn prev" type="button" aria-label="이전 사진">‹</button>
+        <button class="sl-btn next" type="button" aria-label="다음 사진">›</button>
+        <div class="sl-count"></div>
+        <div class="sl-dots"></div>
+      </div>
       <div class="fac-txt">
         <p class="fac-floor" data-ko="4F" data-en="4F">4F</p>
         <h3 data-ko="성중립화장실 · 음수대" data-en="All-Gender Restroom &amp; Water Station">성중립화장실 · 음수대</h3>
@@ -336,8 +380,16 @@ a.ex-tab{text-decoration:none;display:inline-block}
       </div>
     </article>
     <article class="fac">
-      <!-- 이미지 넣는 법: 아래 div에 style="--img:url('이미지주소')" 를 추가하세요 -->
-      <div class="fac-img" role="img" aria-label="교육실, 어린이 휴게실"><span>IMAGE</span></div>
+      <!-- 사진 추가: 아래 .slides 안에 <div class="slide"><img src="이미지주소" alt=""></div> 한 줄을 복사해 넣으면 슬라이드가 늘어납니다 -->
+      <div class="slider" data-slider role="group" aria-label="교육실, 어린이 휴게실">
+        <div class="slides" tabindex="0">
+          <div class="slide ph"><span>IMAGE</span></div>
+        </div>
+        <button class="sl-btn prev" type="button" aria-label="이전 사진">‹</button>
+        <button class="sl-btn next" type="button" aria-label="다음 사진">›</button>
+        <div class="sl-count"></div>
+        <div class="sl-dots"></div>
+      </div>
       <div class="fac-txt">
         <p class="fac-floor" data-ko="2F" data-en="2F">2F</p>
         <h3 data-ko="교육실 · 어린이 휴게실" data-en="Education Center &amp; Kids Room">교육실 · 어린이 휴게실</h3>
@@ -345,8 +397,16 @@ a.ex-tab{text-decoration:none;display:inline-block}
       </div>
     </article>
     <article class="fac">
-      <!-- 이미지 넣는 법: 아래 div에 style="--img:url('이미지주소')" 를 추가하세요 -->
-      <div class="fac-img" role="img" aria-label="벤치"><span>IMAGE</span></div>
+      <!-- 사진 추가: 아래 .slides 안에 <div class="slide"><img src="이미지주소" alt=""></div> 한 줄을 복사해 넣으면 슬라이드가 늘어납니다 -->
+      <div class="slider" data-slider role="group" aria-label="벤치">
+        <div class="slides" tabindex="0">
+          <div class="slide ph"><span>IMAGE</span></div>
+        </div>
+        <button class="sl-btn prev" type="button" aria-label="이전 사진">‹</button>
+        <button class="sl-btn next" type="button" aria-label="다음 사진">›</button>
+        <div class="sl-count"></div>
+        <div class="sl-dots"></div>
+      </div>
       <div class="fac-txt">
         <p class="fac-floor" data-ko="전시장 중앙" data-en="Center of the gallery">전시장 중앙</p>
         <h3 data-ko="벤치" data-en="Bench">벤치</h3>
@@ -436,6 +496,36 @@ function closeMobileMenu() {
   document.getElementById('hamburger').classList.remove('open');
   document.body.style.overflow = '';
 }
+
+document.querySelectorAll('[data-slider]').forEach(sl=>{
+  const track=sl.querySelector('.slides');
+  const slides=[...track.children];
+  const n=slides.length;
+  const dots=sl.querySelector('.sl-dots');
+  const count=sl.querySelector('.sl-count');
+  if(n<2){sl.classList.add('single');return;}
+  slides.forEach((_,i)=>{
+    const b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-label',(i+1)+' / '+n);
+    b.addEventListener('click',()=>track.scrollTo({left:i*track.clientWidth}));
+    dots.appendChild(b);
+  });
+  const update=()=>{
+    const i=Math.max(0,Math.min(n-1,Math.round(track.scrollLeft/track.clientWidth)));
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+    count.textContent=(i+1)+' / '+n;
+  };
+  const go=d=>{
+    const i=Math.round(track.scrollLeft/track.clientWidth)+d;
+    track.scrollTo({left:((i%n)+n)%n*track.clientWidth});
+  };
+  sl.querySelector('.prev').addEventListener('click',()=>go(-1));
+  sl.querySelector('.next').addEventListener('click',()=>go(1));
+  track.addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}if(e.key==='ArrowRight'){e.preventDefault();go(1);}});
+  window.addEventListener('resize',update);
+  update();
+});
 </script>
 </body>
 </html>
