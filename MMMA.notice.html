@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -237,6 +236,17 @@ a.ex-tab{text-decoration:none;display:inline-block}
 .fac-img{position:relative;aspect-ratio:16/9;background:var(--bg2);margin:1.6rem 0 0;overflow:hidden}
 .fac-img::before{content:'IMAGE';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.8rem;letter-spacing:.2em;color:#b5b5b5;font-weight:500}
 .fac-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+.fac{display:grid;grid-template-columns:1.1fr 1fr;gap:2.2rem;padding:2.2rem 0;border-top:1px solid var(--line);align-items:start;max-width:980px}
+.fac:first-child{border-top:1px solid #000}
+.fac-img{position:relative;aspect-ratio:3/2;background:var(--bg2)}
+.fac-img span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#b0b0b0;font-size:.8rem;font-weight:500;letter-spacing:.14em;z-index:0}
+.fac-img::before{content:'';position:absolute;inset:0;background:var(--img,none) center/cover no-repeat;z-index:1}
+.fac-floor{font-size:.85rem;color:var(--gray);font-weight:500;margin-bottom:.6rem}
+.fac h3{font-size:clamp(1.3rem,2vw,1.6rem);font-weight:500;letter-spacing:-.02em;line-height:1.25;margin-bottom:.9rem}
+.fac-txt p:not(.fac-floor){font-size:1rem;line-height:1.8;color:#111;max-width:none}
+.fac-txt p+p{margin-top:1rem}
+@media(max-width:760px){.fac{grid-template-columns:1fr;gap:1.2rem}}
 </style>
 </head>
 <body>
@@ -296,36 +306,53 @@ a.ex-tab{text-decoration:none;display:inline-block}
 </section>
 <section class="about-sec" id="amenities">
   <h2 data-ko="편의시설" data-en="Facilities">편의시설</h2>
-  <div class="about-body"><div class="fac">
-  <h3 data-ko="물품보관소" data-en="Locker Room">물품보관소</h3>
-  <p class="fac-meta" data-ko="4F" data-en="4F">4F</p>
-  <figure class="fac-img"><img src="img/visit-lockers.jpg" alt="물품보관소" onerror="this.remove()"></figure>
-  <p class="visit-p" data-ko="부피가 큰 소지품은 물품보관소 락커에 보관하십시오. 락커 사용법은 물품보관소 벽에 붙은 설명을 참조하십시오. 한국어 설명이 어렵다면 영문 설명을 참조하십시오." data-en="Please store large items in the lockers in the locker room. For how to use the lockers, see the instructions posted on the wall. If the Korean instructions are difficult, refer to the English ones.">부피가 큰 소지품은 물품보관소 락커에 보관하십시오. 락커 사용법은 물품보관소 벽에 붙은 설명을 참조하십시오. 한국어 설명이 어렵다면 영문 설명을 참조하십시오.</p>
-</div>
-<div class="fac">
-  <h3 data-ko="MMMA 아트샵" data-en="MMMA Art Shop">MMMA 아트샵</h3>
-  <p class="fac-meta" data-ko="4F · 전화｜010-3165-5880" data-en="4F · Tel. 010-3165-5880">4F · 전화｜010-3165-5880</p>
-  <figure class="fac-img"><img src="img/visit-artshop.jpg" alt="MMMA 아트샵" onerror="this.remove()"></figure>
-  <p class="visit-p" data-ko="4층에 위치한 메스매스 뮤지엄의 아트샵입니다." data-en="The art shop of Messmass Museum, located on the 4th floor.">4층에 위치한 메스매스 뮤지엄의 아트샵입니다.</p><a class="about-link" href="#" data-ko="온라인 스토어 바로가기 →" data-en="Go to the online store →">온라인 스토어 바로가기 →</a>
-</div>
-<div class="fac">
-  <h3 data-ko="성중립화장실 · 음수대" data-en="All-Gender Restroom &amp; Water Station">성중립화장실 · 음수대</h3>
-  <p class="fac-meta" data-ko="4F" data-en="4F">4F</p>
-  <figure class="fac-img"><img src="img/visit-restroom.jpg" alt="성중립화장실과 음수대" onerror="this.remove()"></figure>
-  <p class="visit-p" data-ko="4층에는 성중립화장실과 음수대가 있습니다. 음수대의 물은 수소 원자 둘과 산소 원자 하나로 구성되어 있으며 절대적으로 매우 안전한 물입니다. 정말입니다. 안심하세요." data-en="The 4th floor has an all-gender restroom and a water station. The water is composed of two hydrogen atoms and one oxygen atom and is absolutely very safe. Really. Please be reassured.">4층에는 성중립화장실과 음수대가 있습니다. 음수대의 물은 수소 원자 둘과 산소 원자 하나로 구성되어 있으며 절대적으로 매우 안전한 물입니다. 정말입니다. 안심하세요.</p>
-</div>
-<div class="fac">
-  <h3 data-ko="교육실 · 어린이 휴게실" data-en="Education Center &amp; Kids Room">교육실 · 어린이 휴게실</h3>
-  <p class="fac-meta" data-ko="2F" data-en="2F">2F</p>
-  <figure class="fac-img"><img src="img/visit-edu.jpg" alt="교육실" onerror="this.remove()"></figure>
-  <p class="visit-p" data-ko="교육 프로그램 및 어린이 관람객을 위한 공간입니다." data-en="Space for educational programs and young visitors.">교육 프로그램 및 어린이 관람객을 위한 공간입니다.</p>
-</div>
-<div class="fac">
-  <h3 data-ko="벤치" data-en="Bench">벤치</h3>
-  <p class="fac-meta" data-ko="상설전시실 중앙" data-en="Center of the gallery">상설전시실 중앙</p>
-  <figure class="fac-img"><img src="img/visit-bench.jpg" alt="전시장 벤치" onerror="this.remove()"></figure>
-  <p class="visit-p" data-ko="전시장 중앙에는 지친 관람객의 휴식을 위한 벤치가 마련되어 있습니다. 메스매스 뮤지엄은 관람객이 벤치에 앉아 스마트폰을 보는 행위를 적극 권장하고 있습니다." data-en="A bench for tired visitors is provided in the center of the gallery. Messmass Museum actively encourages visitors to sit on the bench and look at their smartphones.">전시장 중앙에는 지친 관람객의 휴식을 위한 벤치가 마련되어 있습니다. 메스매스 뮤지엄은 관람객이 벤치에 앉아 스마트폰을 보는 행위를 적극 권장하고 있습니다.</p>
-</div></div>
+  <div class="about-body">
+    <article class="fac">
+      <!-- 이미지 넣는 법: 아래 div에 style="--img:url('이미지주소')" 를 추가하세요 -->
+      <div class="fac-img" role="img" aria-label="물품보관소"><span>IMAGE</span></div>
+      <div class="fac-txt">
+        <p class="fac-floor" data-ko="4F" data-en="4F">4F</p>
+        <h3 data-ko="물품보관소" data-en="Locker Room">물품보관소</h3>
+        <p data-ko="부피가 큰 소지품은 4층 물품보관소 락커에 보관하십시오. 락커 사용법은 물품보관소 벽에 붙은 설명을 참조하십시오. 한국어 설명이 어렵다면 영문 설명을 참조하십시오." data-en="Please store large items in the lockers in the 4F locker room. For how to use them, see the instructions posted on the wall. If the Korean instructions are difficult, refer to the English ones.">부피가 큰 소지품은 4층 물품보관소 락커에 보관하십시오. 락커 사용법은 물품보관소 벽에 붙은 설명을 참조하십시오. 한국어 설명이 어렵다면 영문 설명을 참조하십시오.</p>
+      </div>
+    </article>
+    <article class="fac">
+      <!-- 이미지 넣는 법: 아래 div에 style="--img:url('이미지주소')" 를 추가하세요 -->
+      <div class="fac-img" role="img" aria-label="MMMA 아트샵"><span>IMAGE</span></div>
+      <div class="fac-txt">
+        <p class="fac-floor" data-ko="4F" data-en="4F">4F</p>
+        <h3 data-ko="MMMA 아트샵" data-en="MMMA Art Shop">MMMA 아트샵</h3>
+        <p data-ko="MMMA 아트샵은 4층에 있습니다." data-en="The MMMA Art Shop is on the 4th floor.">MMMA 아트샵은 4층에 있습니다.</p><a class="about-link" href="#" data-ko="온라인 스토어 바로가기 →" data-en="Go to the online store →">온라인 스토어 바로가기 →</a>
+      </div>
+    </article>
+    <article class="fac">
+      <!-- 이미지 넣는 법: 아래 div에 style="--img:url('이미지주소')" 를 추가하세요 -->
+      <div class="fac-img" role="img" aria-label="성중립화장실, 음수대"><span>IMAGE</span></div>
+      <div class="fac-txt">
+        <p class="fac-floor" data-ko="4F" data-en="4F">4F</p>
+        <h3 data-ko="성중립화장실 · 음수대" data-en="All-Gender Restroom &amp; Water Station">성중립화장실 · 음수대</h3>
+        <p data-ko="4층에 성중립화장실과 음수대가 있습니다. 음수대의 물은 수소 원자 둘과 산소 원자 하나로 구성되어 있으며 절대적으로 매우 안전한 물입니다. 정말입니다. 안심하세요." data-en="An all-gender restroom and a water station are on the 4th floor. The water is composed of two hydrogen atoms and one oxygen atom and is absolutely very safe. Really. Please be reassured.">4층에 성중립화장실과 음수대가 있습니다. 음수대의 물은 수소 원자 둘과 산소 원자 하나로 구성되어 있으며 절대적으로 매우 안전한 물입니다. 정말입니다. 안심하세요.</p>
+      </div>
+    </article>
+    <article class="fac">
+      <!-- 이미지 넣는 법: 아래 div에 style="--img:url('이미지주소')" 를 추가하세요 -->
+      <div class="fac-img" role="img" aria-label="교육실, 어린이 휴게실"><span>IMAGE</span></div>
+      <div class="fac-txt">
+        <p class="fac-floor" data-ko="2F" data-en="2F">2F</p>
+        <h3 data-ko="교육실 · 어린이 휴게실" data-en="Education Center &amp; Kids Room">교육실 · 어린이 휴게실</h3>
+        <p data-ko="교육 프로그램 및 어린이 관람객을 위한 공간입니다." data-en="Space for educational programs and young visitors.">교육 프로그램 및 어린이 관람객을 위한 공간입니다.</p>
+      </div>
+    </article>
+    <article class="fac">
+      <!-- 이미지 넣는 법: 아래 div에 style="--img:url('이미지주소')" 를 추가하세요 -->
+      <div class="fac-img" role="img" aria-label="벤치"><span>IMAGE</span></div>
+      <div class="fac-txt">
+        <p class="fac-floor" data-ko="전시장 중앙" data-en="Center of the gallery">전시장 중앙</p>
+        <h3 data-ko="벤치" data-en="Bench">벤치</h3>
+        <p data-ko="전시장 중앙에는 지친 관람객의 휴식을 위한 벤치가 마련되어 있습니다. 메스매스 뮤지엄은 관람객이 벤치에 앉아 스마트폰을 보는 행위를 적극 권장하고 있습니다." data-en="A bench for tired visitors is provided in the center of the gallery. Messmass Museum actively encourages visitors to sit on the bench and look at their smartphones.">전시장 중앙에는 지친 관람객의 휴식을 위한 벤치가 마련되어 있습니다. 메스매스 뮤지엄은 관람객이 벤치에 앉아 스마트폰을 보는 행위를 적극 권장하고 있습니다.</p>
+      </div>
+    </article>
+  </div>
 </section>
 <section class="about-sec" id="guide">
   <h2 data-ko="도슨트 · 가이드" data-en="Docents &amp; Guide">도슨트 · 가이드</h2>
