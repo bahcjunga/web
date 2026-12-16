@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -204,6 +203,36 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
 .credits .r{color:var(--gray);font-size:.9rem;font-weight:500}
 @media(max-width:900px){.about-sec{grid-template-columns:1fr;gap:1.5rem}.about-values{grid-template-columns:1fr}}
 @media(max-width:640px){.about-hero{padding:2.5rem 1.2rem 2rem}.about-sec{padding:3rem 1.2rem}.about-imgs{grid-template-columns:1fr}.credits li{grid-template-columns:1fr;gap:.2rem}.about-mi{padding:3rem 1rem}}
+
+/* ---- 반응형 보강 ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+.about-body,.about-body>*,.about-values>div,.credits li>*{min-width:0}
+.nav-main{min-width:0}
+.logo{min-width:0;flex:0 1 auto;overflow:hidden}
+.hamburger,.nav-right{flex:0 0 auto}
+.logo img{max-width:100%}
+.about-mi img{max-width:100%;height:auto;max-height:56px}
+.about-imgs img{min-width:0}
+.about-sec[id]{scroll-margin-top:90px}
+@media(max-width:900px){.about-sec{grid-template-columns:minmax(0,1fr)}.about-hero{padding:3rem 1.5rem 2.5rem}.about-sec{padding:3.5rem 1.5rem}.about-mi{padding:3.5rem 1.5rem}}
+@media(max-width:640px){
+  .about-hero{padding:2.5rem 1.2rem 2rem}
+  .about-sec{padding:3rem 1.2rem;gap:1.2rem}
+  .about-note{font-size:.9rem;padding:1rem 1.1rem;margin-top:1.8rem}
+  .about-body .lead{font-size:1.2rem}
+  .about-body p{font-size:1rem}
+  .about-values{gap:1.6rem;margin-top:2rem}
+  .about-imgs{margin-top:1.8rem}
+  .credits li{padding:.95rem 0}
+}
+@media(max-width:380px){
+  .nav-main{padding:0 .9rem}
+  .logo img{height:24px}
+  .btn-ticket{padding:.5rem .7rem;font-size:.8rem}
+  .about-hero h1{font-size:2.4rem}
+  .mobile-menu>a{font-size:1.7rem}
+}
 </style>
 </head>
 <body>
@@ -214,23 +243,22 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
       <img src="https://raw.githubusercontent.com/bahcjunga/web/main/MMMAimg/MMMAlogo.png" alt="MESSMASS Museum of Art">
     </a>
     <div class="nav-right">
-      <a href="index.html#ticket" class="btn-ticket" data-ko="예매 / 예약" data-en="Tickets">예매 / 예약</a>
+      <a href="MMMA.html#ticket" class="btn-ticket" data-ko="예매 / 예약" data-en="Tickets">예매 / 예약</a>
     </div>
     <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#MMMA_notice.html" onclick="closeMobileMenu()" data-ko="방문 안내" data-en="Visitor Info">방문 안내</a>
-    <a href="#MMMA_real.html" onclick="closeMobileMenu()" data-ko="전시" data-en="Exhibition">전시</a>
+    <a href="MMMA.notice.html" onclick="closeMobileMenu()" data-ko="방문 안내" data-en="Visitor Info">방문 안내</a>
+    <a href="MMMA_real.html" onclick="closeMobileMenu()" data-ko="전시" data-en="Exhibition">전시</a>
     <a href="MMMA_info.html" onclick="closeMobileMenu()" data-ko="미술관 소개" data-en="About Us">미술관 소개</a>
     <a href="MMMA_edu.html" onclick="closeMobileMenu()" data-ko="교육" data-en="Education">교육</a>
     <a href="MMMA_res.html" onclick="closeMobileMenu()" data-ko="연구" data-en="Research">연구</a>
-    <a href="#floor" onclick="closeMobileMenu()" data-ko="MMMA 아트샵" data-en="MMMA Art shop">MMMA 아트샵</a>
+    <a href="MMMA.notice.html#floor" onclick="closeMobileMenu()" data-ko="MMMA 아트샵" data-en="MMMA Art shop">MMMA 아트샵</a>
     
     <div class="mobile-divider"></div>
-    <a href="#" class="mobile-util" onclick="document.getElementById('aboutModal').classList.add('open');closeMobileMenu();return false;" data-ko="미술관 소개" data-en="About">미술관 소개</a>
-    <a href="https://www.artscene.co.kr/2100" target="_blank" class="mobile-util" onclick="closeMobileMenu()" data-ko="보도자료" data-en="Press">보도자료</a>
-    <a href="#" class="mobile-util" onclick="document.getElementById('ticketModal').classList.add('open');closeMobileMenu();return false;" data-ko="관람료 안내" data-en="Admission">관람료 안내</a>
-    <a href="#" class="mobile-util" onclick="document.getElementById('modal').classList.add('open');closeMobileMenu();return false;" data-ko="예매 / 예약" data-en="Tickets">예매 / 예약</a>
+    <a href="https://www.artscene.co.kr/2100" target="_blank" rel="noopener" class="mobile-util" onclick="closeMobileMenu()" data-ko="보도자료" data-en="Press">보도자료</a>
+    <a href="MMMA.html#ticket" class="mobile-util" data-ko="관람료 안내" data-en="Admission">관람료 안내</a>
+    <a href="MMMA.html#guide" class="mobile-util" data-ko="예매 / 예약" data-en="Tickets">예매 / 예약</a>
     <div style="display:flex;gap:1rem;padding:.9rem 2rem;border-bottom:1px solid var(--line);">
       <button class="lang-btn active" onclick="setLang('ko')" style="color:var(--black)">KO</button>
       <span style="color:#ccc;font-size:.6rem">|</span>
@@ -243,7 +271,7 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
 <section class="about-hero">
   <p class="about-crumb" data-ko="메스매스 뮤지엄 / 미술관 소개" data-en="Messmass Museum / About">메스매스 뮤지엄 / 미술관 소개</p>
   <h1 data-ko="미술관 소개" data-en="About the Museum">미술관 소개</h1>
-  <div class="about-note" data-ko="이 페이지를 보고 계신 분들께: 메스매스 뮤지엄은 2026년 2월 25일 개관하여 2026년 3월 15일 폐관하였습니다.  건축 이미지는 AI로 생성되었으며, 건축가 JINI KIM은 영국 건축사 자격이 있습니다." data-en="A note to those viewing this page: MESSMASS Museum is not a real museum. The architectural images are AI-generated, and the architect JINI KIM does not exist.">이 페이지를 보고 계신 분들께: 메스매스 뮤지엄은 2026년 2월 25일 개관하여 2026년 3월 15일 폐관하였습니다.  건축 이미지는 AI로 생성되었으며, 건축가 JINI KIM은 영국 건축사 자격이 있습니다.</div>
+  <div class="about-note" data-ko="이 페이지를 보고 계신 분들께: 메스매스 뮤지엄은 2026년 2월 25일 개관하여 2026년 3월 15일 폐관하였습니다. 건축 이미지는 AI로 생성되었으며, 건축가 JINI KIM은 영국 건축사 자격이 있습니다." data-en="A note to those viewing this page: MESSMASS Museum opened on 25 February 2026 and closed on 15 March 2026. The architectural images are AI-generated, and the architect JINI KIM is a qualified UK architect.">이 페이지를 보고 계신 분들께: 메스매스 뮤지엄은 2026년 2월 25일 개관하여 2026년 3월 15일 폐관하였습니다.  건축 이미지는 AI로 생성되었으며, 건축가 JINI KIM은 영국 건축사 자격이 있습니다.</div>
 </section>
 
 <section class="about-sec">
@@ -269,7 +297,7 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
     <p class="lead" data-ko="메스매스 뮤지엄은 도봉산자락, 배산임수의 지세를 지닌 도봉동에 자리하고 있다고 소개됩니다. 건축 설계는 JINI KIM이 맡았습니다. 거대한 콘크리트 덩어리들이 서로 맞물리고 엇갈리는 텍토닉 건축으로, 노출 콘크리트로 동양적 여백의 미를 형상화했다고 합니다. 또한 지속가능한 환경을 위해 세계 최초로 탄소 배출이 없는 Zero CO2 無탄소 無동력 엘리베이터를 도입했다고 합니다. 다만 이 건축은 AI가 생성한 이미지로만 존재합니다." data-en="MESSMASS Museum is introduced as standing in Dobong-dong, at the foot of Dobongsan, a site with the classic Korean ideal of mountain behind and water in front. The architecture is credited to JINI KIM: a tectonic design in which massive concrete masses interlock and intersect, with exposed concrete said to embody the Eastern beauty of empty space. The museum also claims to have introduced the world’s first Zero CO2 elevator, emission-free and powerless. This architecture, however, exists only as AI-generated images.">메스매스 뮤지엄은 도봉산자락, 배산임수의 지세를 지닌 도봉동에 자리하고 있다고 소개됩니다. 건축 설계는 JINI KIM이 맡았습니다. 거대한 콘크리트 덩어리들이 서로 맞물리고 엇갈리는 텍토닉 건축으로, 노출 콘크리트로 동양적 여백의 미를 형상화했다고 합니다. 또한 지속가능한 환경을 위해 세계 최초로 탄소 배출이 없는 Zero CO2 無탄소 無동력 엘리베이터를 도입했다고 합니다. 다만 이 건축은 AI가 생성한 이미지로만 존재합니다.</p>
     <p data-ko="건물은 지하 1층 수장고부터 5층 레지던시까지 여섯 개 층으로 구성됩니다." data-en="The building is organized into six levels, from the storage and archive on B1 to the residency on the 5th floor.">건물은 지하 1층 수장고부터 5층 레지던시까지 여섯 개 층으로 구성됩니다.</p>
     <div class="about-imgs"><img src="https://raw.githubusercontent.com/bahcjunga/web/main/IMG_6629%20(1).jpeg" alt="MMMA 외관"><img src="https://raw.githubusercontent.com/bahcjunga/web/main/Gemini_Generated_Image_8kq9v98kq9v98kq9%20(1).jpeg" alt="MMMA 내부"></div>
-    <a class="about-link" href="index.html#floor" data-ko="층별 안내 보기 →" data-en="View floor guide →">층별 안내 보기 →</a>
+    <a class="about-link" href="MMMA.notice.html#floor" data-ko="층별 안내 보기 →" data-en="View floor guide →">층별 안내 보기 →</a>
   </div>
 </section>
 
@@ -290,25 +318,25 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
     <div>
       <p class="footer-col-title" data-ko="미술관 안내" data-en="Visit">미술관 안내</p>
       <ul class="footer-links">
-        <li><a href="about.html" data-ko="미술관 소개" data-en="About">미술관 소개</a></li>
-        <li><a href="index.html#floor" data-ko="층별 안내" data-en="Floor Guide">층별 안내</a></li>
-        <li><a href="#" data-ko="오시는 길" data-en="Directions">오시는 길</a></li>
-        <li><a href="index.html#notice" data-ko="이용 안내" data-en="Visitor Info">이용 안내</a></li>
+        <li><a href="MMMA_info.html" data-ko="미술관 소개" data-en="About">미술관 소개</a></li>
+        <li><a href="MMMA.notice.html#floor" data-ko="층별 안내" data-en="Floor Guide">층별 안내</a></li>
+        <li><a href="MMMA.notice.html#directions" data-ko="오시는 길" data-en="Directions">오시는 길</a></li>
+        <li><a href="MMMA.notice.html#notice" data-ko="이용 안내" data-en="Visitor Info">이용 안내</a></li>
       </ul>
     </div>
     <div>
       <p class="footer-col-title" data-ko="전시 / 소장품" data-en="Exhibition / Collection">전시 / 소장품</p>
       <ul class="footer-links">
-        <li><a href="index.html#exhibit" data-ko="현재 전시" data-en="Current">현재 전시</a></li>
-        <li><a href="index.html#exhibit" data-ko="과거 전시" data-en="Past">과거 전시</a></li>
-        <li><a href="index.html#collection" data-ko="소장품" data-en="Collection">소장품</a></li>
+        <li><a href="MMMA_real.html#current" data-ko="현재 전시" data-en="Current">현재 전시</a></li>
+        <li><a href="MMMA_real.html#past" data-ko="과거 전시" data-en="Past">과거 전시</a></li>
+        <li><a href="MMMA_real.html" data-ko="소장품" data-en="Collection">소장품</a></li>
         <li><a href="#" data-ko="아카이브" data-en="Archive">아카이브</a></li>
       </ul>
     </div>
     <div>
       <p class="footer-col-title" data-ko="배움 / 연구" data-en="Learn / Research">배움 / 연구</p>
       <ul class="footer-links">
-        <li><a href="https://c-straw.com/posts/7513" target="_blank" data-ko="교육 프로그램" data-en="Education">교육 프로그램</a></li>
+        <li><a href="https://c-straw.com/posts/7513" target="_blank" rel="noopener" data-ko="교육 프로그램" data-en="Education">교육 프로그램</a></li>
         <li><a href="#" data-ko="레지던시" data-en="Residency">레지던시</a></li>
         <li><a href="#" data-ko="MMMA 아트샵" data-en="MMMA Art Shop">MMMA 아트샵</a></li>
         <li><a href="#" data-ko="후원" data-en="Support">후원</a></li>
