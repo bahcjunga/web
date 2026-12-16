@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>리뷰 01 : MESSMASS Museum of Art</title>
+<title>리뷰 02 : MESSMASS Museum of Art</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -297,8 +297,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .rv-hero h1{font-size:clamp(2.2rem,5.5vw,4.5rem);font-weight:500;letter-spacing:-.04em;line-height:1.1;max-width:1000px;word-break:keep-all}
 .rv-meta{display:flex;flex-wrap:wrap;gap:.4rem 2rem;margin-top:2rem;font-size:1rem;color:#222}
 .rv-meta span b{color:var(--gray);font-weight:500;margin-right:.6rem;font-size:.9rem}
-.rv-cover{width:100%;aspect-ratio:21/9;background:var(--bg2);display:flex;align-items:center;justify-content:center;color:#b0b0b0;font-size:.8rem;font-weight:500;letter-spacing:.14em;overflow:hidden}
-.rv-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.rv-cover{width:100%;background:var(--bg2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rv-cover a{display:flex;justify-content:center;width:100%}
+.rv-cover img{display:block;width:auto;max-width:100%;height:auto;max-height:85vh;object-fit:contain;transition:opacity .2s}
+.rv-cover a:hover img{opacity:.88}
 .rv-body{padding:4.5rem 2rem;display:grid;grid-template-columns:260px minmax(0,1fr);gap:3rem;border-bottom:1px solid var(--line)}
 .rv-label{font-size:1.1rem;font-weight:500}
 .rv-text{max-width:720px;font-size:1.1rem;line-height:1.95;color:#111}
@@ -325,7 +327,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <!-- HEADER -->
 <header>
   <div class="nav-main">
-    <a href=MMMA.html" class="logo">
+    <a href="MMMA.html" class="logo">
       <img src="https://raw.githubusercontent.com/bahcjunga/web/main/MMMAimg/MMMAlogo.png" alt="MESSMASS Museum of Art">
     </a>
     <div class="nav-right">
@@ -334,14 +336,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="visit.html" onclick="closeMobileMenu()" data-ko="방문안내" data-en="Visit">방문안내</a>
-    <a href="exhibitions.html" onclick="closeMobileMenu()" data-ko="전시" data-en="Exhibitions">전시</a>
-    <a href="about.html" onclick="closeMobileMenu()" data-ko="미술관 소개" data-en="About">미술관 소개</a>
-    <a href="https://c-straw.com/posts/7513" target="_blank" onclick="closeMobileMenu()" data-ko="교육" data-en="Education">교육</a>
-    <a href="#" onclick="closeMobileMenu()" data-ko="연구" data-en="Research">연구</a>
-    <a href="#" onclick="closeMobileMenu()" data-ko="온라인 스토어" data-en="Online Store">온라인 스토어</a>
+    <a href="MMMA.notice.html" onclick="closeMobileMenu()" data-ko="방문 안내" data-en="Visitor Info">방문 안내</a>
+    <a href="MMMA_real.html" onclick="closeMobileMenu()" data-ko="전시" data-en="Exhibition">전시</a>
+    <a href="MMMA_info.html" onclick="closeMobileMenu()" data-ko="미술관 소개" data-en="About Us">미술관 소개</a>
+    <a href="MMMA_edu.html" onclick="closeMobileMenu()" data-ko="교육" data-en="Education">교육</a>
+    <a href="MMMA_res.html" onclick="closeMobileMenu()" data-ko="연구" data-en="Research">연구</a>
+    <a href="MMMA.notice.html#floor" onclick="closeMobileMenu()" data-ko="MMMA 아트샵" data-en="MMMA Art shop">MMMA 아트샵</a>
     <div class="mobile-divider"></div>
-    <a href="https://www.artscene.co.kr/2100" target="_blank" class="mobile-util" onclick="closeMobileMenu()" data-ko="보도자료" data-en="Press">보도자료</a>
+    <a href="https://www.artscene.co.kr/2100" target="_blank" rel="noopener" class="mobile-util" onclick="closeMobileMenu()" data-ko="보도자료" data-en="Press">보도자료</a>
     <a href="MMMA.html#ticket" class="mobile-util" data-ko="관람료 안내" data-en="Admission">관람료 안내</a>
     <a href="MMMA.html#guide" class="mobile-util" data-ko="예매 / 예약" data-en="Tickets">예매 / 예약</a>
     <div style="display:flex;gap:1rem;padding:.9rem 2rem;border-bottom:1px solid var(--line);">
@@ -357,26 +359,24 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <section class="rv-hero">
   <p class="rv-crumb"><a href="MMMA.html" data-ko="메스매스 뮤지엄" data-en="Messmass Museum">메스매스 뮤지엄</a> / <a href="MMMA.html#res" data-ko="연구" data-en="Research">연구</a> / <span data-ko="리뷰" data-en="Review">리뷰</span></p>
   <span class="rv-no">Review 02</span>
-  <h1 data-ko="리뷰 제목을 입력하세요" data-en="Review Title">박정아 & Jini Kim, 《메스매스》: 실재 위의 가상, 그리고 임시적 역사로서 퍼포먼스의 시간</h1>
+  <h1 data-ko="박정아 &amp; Jini Kim, 《메스매스》: 실재 위의 가상, 그리고 임시적 역사로서 퍼포먼스의 시간" data-en="박정아 &amp; Jini Kim, 《메스매스》: 실재 위의 가상, 그리고 임시적 역사로서 퍼포먼스의 시간">박정아 &amp; Jini Kim, 《메스매스》: 실재 위의 가상, 그리고 임시적 역사로서 퍼포먼스의 시간</h1>
   <div class="rv-meta">
-    <span><b data-ko="필자" data-en="Author">필자</b><span data-ko="필자 이름" data-en="Author Name">김민관</span></span>
-    <span><b data-ko="매체" data-en="Publication">매체</b><span data-ko="매체명" data-en="Publication Name">아트신</span></span>
+    <span><b data-ko="필자" data-en="Author">필자</b><span data-ko="김민관" data-en="김민관">김민관</span></span>
+    <span><b data-ko="매체" data-en="Publication">매체</b><span data-ko="아트신" data-en="아트신">아트신</span></span>
     <span><b data-ko="발행일" data-en="Date">발행일</b>2026. 04. 10</span>
   </div>
 </section>
-<!-- 대표 이미지: 아래 div에 <img src="MMMAimg/IMG_3940.jpeg" alt=""> 를 넣으세요 -->
-<div class="rv-cover" role="img" aria-label="리뷰 대표 이미지"><span>IMAGE</span><<a href="https://www.artscene.co.kr/2100"><img src="MMMAimg/IMG_3940.jpeg" alt=""></a></div>
+<div class="rv-cover"><a href="https://www.artscene.co.kr/2100" target="_blank" rel="noopener" aria-label="리뷰 전문 보기 (새 창)"><img src="MMMAimg/IMG_3940.jpeg" alt="리뷰 대표 이미지"></a></div>
 <section class="rv-body">
-  
+  <p class="rv-label" data-ko="원문 보기" data-en="Read Original">원문 보기</p>
   <div class="rv-text">
-    <p data-ko="리뷰 본문 첫 번째 문단을 여기에 입력하세요." data-en="First paragraph of the review.">이미지를 누르면 리뷰 전문을 볼 수 있는 페이지로 이동합니다.</p>
-   
+    <p data-ko="이미지를 누르면 리뷰 전문을 볼 수 있는 페이지로 이동합니다." data-en="이미지를 누르면 리뷰 전문을 볼 수 있는 페이지로 이동합니다.">이미지를 누르면 리뷰 전문을 볼 수 있는 페이지로 이동합니다.</p>
     <p class="rv-src"><span data-ko="출처" data-en="Source">출처</span> · <a href="https://www.artscene.co.kr/2100" target="_blank" rel="noopener" data-ko="원문 링크" data-en="Original article">원문 링크</a></p>
   </div>
 </section>
 <nav class="rv-nav" aria-label="리뷰 이동">
-  <a href="MMMA.html#res"><small data-ko="← 목록" data-en="← List">← 목록</small><strong data-ko="연구 · 리뷰 전체" data-en="All Reviews">연구 · 리뷰 전체</strong></a>
-  <a href="MMMA_review2.html"><small data-ko="다음 리뷰 →" data-en="Next →">다음 리뷰 →</small><strong>Review 02</strong></a>
+  <a href="MMMA.r1.html"><small data-ko="← 이전 리뷰" data-en="← Previous">← 이전 리뷰</small><strong>Review 01</strong></a>
+  <a href="MMMA.r3.html"><small data-ko="다음 리뷰 →" data-en="Next →">다음 리뷰 →</small><strong>Review 03</strong></a>
 </nav>
 </article>
 </main>
@@ -392,17 +392,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <div>
       <p class="footer-col-title" data-ko="미술관 안내" data-en="Visit">미술관 안내</p>
       <ul class="footer-links">
-        <li><a href="about.html" data-ko="미술관 소개" data-en="About">미술관 소개</a></li>
-        <li><a href="#floor" data-ko="층별 안내" data-en="Floor Guide">층별 안내</a></li>
-        <li><a href="visit.html#directions" data-ko="오시는 길" data-en="Directions">오시는 길</a></li>
-        <li><a href="#notice" data-ko="이용 안내" data-en="Visitor Info">이용 안내</a></li>
+        <li><a href="MMMA_info.html" data-ko="미술관 소개" data-en="About">미술관 소개</a></li>
+        <li><a href="MMMA.notice.html#floor" data-ko="층별 안내" data-en="Floor Guide">층별 안내</a></li>
+        <li><a href="MMMA.notice.html#directions" data-ko="오시는 길" data-en="Directions">오시는 길</a></li>
+        <li><a href="MMMA.notice.html#notice" data-ko="이용 안내" data-en="Visitor Info">이용 안내</a></li>
       </ul>
     </div>
     <div>
       <p class="footer-col-title" data-ko="전시 / 소장품" data-en="Exhibition / Collection">전시 / 소장품</p>
       <ul class="footer-links">
-        <li><a href="exhibitions.html#current" data-ko="현재 전시" data-en="Current">현재 전시</a></li>
-        <li><a href="exhibitions.html#past" data-ko="과거 전시" data-en="Past">과거 전시</a></li>
+        <li><a href="MMMA_real.html#current" data-ko="현재 전시" data-en="Current">현재 전시</a></li>
+        <li><a href="MMMA_real.html#past" data-ko="과거 전시" data-en="Past">과거 전시</a></li>
         <li><a href="MMMA_real.html" data-ko="소장품" data-en="Collection">소장품</a></li>
         <li><a href="#" data-ko="아카이브" data-en="Archive">아카이브</a></li>
       </ul>
