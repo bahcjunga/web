@@ -229,19 +229,9 @@ a.ex-tab{text-decoration:none;display:inline-block}
 .visit-list li+li{margin-top:.5rem}
 @media(max-width:640px){.fee-table{font-size:.9rem;min-width:520px}}
 
-.fac{padding-bottom:3.5rem;margin-bottom:3.5rem;border-bottom:1px solid var(--line)}
-.fac:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
-.fac h3{font-size:clamp(1.4rem,2.2vw,1.9rem);font-weight:500;letter-spacing:-.02em;line-height:1.2}
-.fac-meta{font-size:.95rem;color:var(--gray);margin-top:.5rem}
-.fac-img{position:relative;aspect-ratio:16/9;background:var(--bg2);margin:1.6rem 0 0;overflow:hidden}
-.fac-img::before{content:'IMAGE';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.8rem;letter-spacing:.2em;color:#b5b5b5;font-weight:500}
-.fac-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
 .fac{display:grid;grid-template-columns:1.1fr 1fr;gap:2.2rem;padding:2.2rem 0;border-top:1px solid var(--line);align-items:start;max-width:980px}
 .fac:first-child{border-top:1px solid #000}
-.fac-img{position:relative;aspect-ratio:3/2;background:var(--bg2)}
-.fac-img span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#b0b0b0;font-size:.8rem;font-weight:500;letter-spacing:.14em;z-index:0}
-.fac-img::before{content:'';position:absolute;inset:0;background:var(--img,none) center/cover no-repeat;z-index:1}
 .fac-floor{font-size:.85rem;color:var(--gray);font-weight:500;margin-bottom:.6rem}
 .fac h3{font-size:clamp(1.3rem,2vw,1.6rem);font-weight:500;letter-spacing:-.02em;line-height:1.25;margin-bottom:.9rem}
 .fac-txt p:not(.fac-floor){font-size:1rem;line-height:1.8;color:#111;max-width:none}
@@ -268,10 +258,36 @@ a.ex-tab{text-decoration:none;display:inline-block}
 .sl-dots button.on{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .slider.single .sl-btn,.slider.single .sl-dots,.slider.single .sl-count{display:none}
 @media(max-width:640px){.sl-btn{width:36px;height:36px;font-size:1.3rem}}
+
+/* ---- 탭 버튼 ---- */
 .ex-tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.5rem}
 a.ex-tab{display:inline-block;font-family:var(--sans);font-size:.95rem;font-weight:500;padding:.65rem 1.3rem;border:1px solid #000;background:#fff;color:#000;text-decoration:none;transition:background .15s,color .15s}
 a.ex-tab:hover{background:#000;color:#fff}
-@media(max-width:640px){.ex-tabs{gap:.4rem;margin-top:2rem}a.ex-tab{font-size:.85rem;padding:.55rem .9rem}}
+/* ---- 반응형 보강 ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.about-body,.fac>*{min-width:0}
+.fee-wrap{-webkit-overflow-scrolling:touch}
+.slides{overscroll-behavior-x:contain}
+.logo{min-width:0}
+.logo img{max-width:100%}
+.floor-map a{display:block}
+@media(max-width:900px){.about-sec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  .ex-tabs{gap:.4rem;margin-top:2rem}
+  a.ex-tab{font-size:.85rem;padding:.55rem .9rem}
+  .visit-map{height:280px}
+  .about-note{font-size:.9rem;padding:1rem 1.1rem}
+  .fac{padding:1.6rem 0}
+  .about-link{margin-top:1.4rem}
+  .faq summary{font-size:1rem}
+  .floor-map{margin-bottom:1.8rem}
+}
+@media(max-width:380px){
+  .nav-main{padding:0 .9rem}
+  .logo img{height:24px}
+  .btn-ticket{padding:.5rem .7rem;font-size:.8rem}
+  .about-hero h1{font-size:2.4rem}
+}
 </style>
 </head>
 <body>
@@ -318,7 +334,7 @@ a.ex-tab:hover{background:#000;color:#fff}
 </section>
 <section class="about-sec" id="fees">
   <h2 data-ko="관람 요금" data-en="Admission">관람 요금</h2>
-  <div class="about-body"><ul class="credits"><li><span class="r" data-ko="무료" data-en="Free">무료</span><span data-ko="MMMA 일반 관람 · 상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】 " data-en="General admission · Permanent Hall — Lee Jeong-su Collection">일반 관람 · 상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】 </span></li><li><span class="r" data-ko="유료   20,000원" data-en="Paid, 20,000 KRW">유료 <br> 20,000원</span><span data-ko="아래 표의 유료관람 대상자" data-en="Paid visitors listed in the table below">아래 표의 유료관람 대상자</span></li></ul><p class="visit-p" style="font-weight:500;margin-top:2.2rem" data-ko="유료관람 대상자" data-en="Paid visitors">유료관람 대상자</p>
+  <div class="about-body"><ul class="credits"><li><span class="r" data-ko="무료" data-en="Free">무료</span><span data-ko="MMMA 일반 관람 · 상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】" data-en="General admission · Permanent Hall — Lee Jeong-su Collection">MMMA 일반 관람 · 상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】</span></li><li><span class="r" data-ko="유료&lt;br&gt;20,000원" data-en="Paid&lt;br&gt;20,000 KRW">유료<br>20,000원</span><span data-ko="아래 표의 유료관람 대상자" data-en="Paid visitors listed in the table below">아래 표의 유료관람 대상자</span></li></ul><p class="visit-p" style="font-weight:500;margin-top:2.2rem" data-ko="유료관람 대상자" data-en="Paid visitors">유료관람 대상자</p>
 <div class="fee-wrap"><table class="fee-table"><thead><tr><th data-ko="구분" data-en="Category">구분</th><th data-ko="대상" data-en="Eligible visitors">대상</th><th data-ko="요금" data-en="Fee">요금</th></tr></thead><tbody><tr><td rowspan="2" data-ko="문화행정 · 재단" data-en="Cultural administration &amp; foundations">문화행정 · 재단</td><td data-ko="문화체육관광부 및 한국예술위원회 소속 및 관계자" data-en="Staff and affiliates of the Ministry of Culture and the Arts Council Korea">문화체육관광부 및 한국예술위원회 소속 및 관계자</td><td class="fee" data-ko="20,000원" data-en="20,000 KRW">20,000원</td></tr><tr><td data-ko="서울문화재단 및 삼성 등 각종 문화재단 소속 및 관계자" data-en="Staff and affiliates of Seoul Foundation for Arts and Culture, Samsung, and other cultural foundations">서울문화재단 및 삼성 등 각종 문화재단 소속 및 관계자</td><td class="fee" data-ko="20,000원" data-en="20,000 KRW">20,000원</td></tr><tr><td rowspan="1" data-ko="해외 미술상 수상자" data-en="International art award recipients">해외 미술상 수상자</td><td data-ko="터너 프라이즈 / 휴고 보스 / 베니스 비엔날레 황금사자상 등 해외 미술상 수상자" data-en="Recipients of the Turner Prize, Hugo Boss Prize, Venice Biennale Golden Lion, and other international art awards">터너 프라이즈 / 휴고 보스 / 베니스 비엔날레 황금사자상 등 해외 미술상 수상자</td><td class="fee" data-ko="20,000원" data-en="20,000 KRW">20,000원</td></tr><tr><td rowspan="1" data-ko="국내 미술상 수상자" data-en="Domestic art award recipients">국내 미술상 수상자</td><td data-ko="올해의 작가상 / 이달의 작가상 / 오늘의 작가상 / 송은미술대상 / 에르메스 미술상 등 국내 미술상 수상자" data-en="Recipients of Artist of the Year, Songeun Art Award, Hermès Foundation Art Award Korea, and other domestic art awards">올해의 작가상 / 이달의 작가상 / 오늘의 작가상 / 송은미술대상 / 에르메스 미술상 등 국내 미술상 수상자</td><td class="fee" data-ko="20,000원" data-en="20,000 KRW">20,000원</td></tr><tr><td rowspan="2" data-ko="재산 · 소득" data-en="Property &amp; income">재산 · 소득</td><td data-ko="다주택자" data-en="Multi-property owners">다주택자</td><td class="fee" data-ko="20,000원" data-en="20,000 KRW">20,000원</td></tr><tr><td data-ko="연 소득이 1055만원의 500%를 상회하는 자" data-en="Individuals with annual income exceeding 500% of 10.55 million KRW">연 소득이 1055만원의 500%를 상회하는 자</td><td class="fee" data-ko="20,000원" data-en="20,000 KRW">20,000원</td></tr><tr><td rowspan="2" data-ko="기타" data-en="Others">기타</td><td data-ko="예술인 패스 소지자" data-en="Holders of the Artist Pass">예술인 패스 소지자</td><td class="fee" data-ko="20,000원" data-en="20,000 KRW">20,000원</td></tr><tr><td data-ko="방탄소년단 RM, 널 위한 문화예술 등 팔로워 10만명 이상 보유한 예술애호가" data-en="Art enthusiasts with over 100,000 followers, such as BTS RM and Art for You">방탄소년단 RM, 널 위한 문화예술 등 팔로워 10만명 이상 보유한 예술애호가</td><td class="fee" data-ko="20,000원" data-en="20,000 KRW">20,000원</td></tr></tbody></table></div><ul class="visit-list"><li data-ko="유료관람 대상자는 안내 데스크에서 명함 또는 증빙자료를 제시해 주시기 바랍니다." data-en="Paid visitors are asked to present a business card or supporting documentation at the information desk.">유료관람 대상자는 안내 데스크에서 명함 또는 증빙자료를 제시해 주시기 바랍니다.</li><li data-ko="위 표에 해당하지 않는 분은 무료로 관람하실 수 있습니다." data-en="Visitors not listed in the table above may enter free of charge.">위 표에 해당하지 않는 분은 무료로 관람하실 수 있습니다.</li><li data-ko="상설전시실은 휴관 없이 매일 9:00–22:30 운영합니다." data-en="The Permanent Hall is open daily, 9:00–22:30, without closure.">상설전시실은 휴관 없이 매일 9:00–22:30 운영합니다.</li></ul></div>
 </section>
 <section class="about-sec" id="directions">
@@ -327,7 +343,7 @@ a.ex-tab:hover{background:#000;color:#fff}
 </section>
 <section class="about-sec" id="floor">
   <h2 data-ko="층별 안내" data-en="Floor Guide">층별 안내</h2>
-  <div class="about-body"><figure class="floor-map"><img src="MMMAimg/MMMA_floormap.png" alt="MMMA 층별 안내 지도" loading="lazy" decoding="async"></figure><ul class="credits"><li><span class="r" data-ko="B1" data-en="B1">B1</span><span data-ko="수장고 / 아카이브 — 외부에 개방하고 있지 않습니다." data-en="Storage / Archives — not open to the public.">수장고 / 아카이브 — 외부에 개방하고 있지 않습니다.</span></li><li><span class="r" data-ko="1F" data-en="1F">1F</span><span data-ko="상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】" data-en="Permanent Exhibition Hall — Lee Jeong-su Collection">상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】</span></li><li><span class="r" data-ko="2F" data-en="2F">2F</span><span data-ko="교육실 / 어린이 휴게실" data-en="Education Center / Kids Room">교육실 / 어린이 휴게실</span></li><li><span class="r" data-ko="3F" data-en="3F">3F</span><span data-ko="다원공간" data-en="Multi-Project Hall">다원공간</span></li><li><span class="r" data-ko="4F" data-en="4F">4F</span><span data-ko="매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소" data-en="Ticket / Information Desk / Office / MMMA Art Shop / Project Hall / All-Gender Restroom / Water Station / Locker Room">매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소</span></li><li><span class="r" data-ko="5F" data-en="5F">5F</span><span data-ko="레지던시 — 작가 거주 공간입니다. 올라가지 마세요." data-en="Residency — artist living space. Do not go up.">레지던시 — 작가 거주 공간입니다. 올라가지 마세요.</span></li></ul><a class="about-link" href="index.html#floor" data-ko="층별 안내 자세히 보기 →" data-en="Floor guide in detail →">층별 안내 자세히 보기 →</a></div>
+  <div class="about-body"><figure class="floor-map"><a href="MMMAimg/MMMA_floormap.png" target="_blank" rel="noopener"><img src="MMMAimg/MMMA_floormap.png" alt="MMMA 층별 안내 지도" loading="lazy" decoding="async"></a></figure><ul class="credits"><li><span class="r" data-ko="B1" data-en="B1">B1</span><span data-ko="수장고 / 아카이브 — 외부에 개방하고 있지 않습니다." data-en="Storage / Archives — not open to the public.">수장고 / 아카이브 — 외부에 개방하고 있지 않습니다.</span></li><li><span class="r" data-ko="1F" data-en="1F">1F</span><span data-ko="상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】" data-en="Permanent Exhibition Hall — Lee Jeong-su Collection">상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】</span></li><li><span class="r" data-ko="2F" data-en="2F">2F</span><span data-ko="교육실 / 어린이 휴게실" data-en="Education Center / Kids Room">교육실 / 어린이 휴게실</span></li><li><span class="r" data-ko="3F" data-en="3F">3F</span><span data-ko="다원공간" data-en="Multi-Project Hall">다원공간</span></li><li><span class="r" data-ko="4F" data-en="4F">4F</span><span data-ko="매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소" data-en="Ticket / Information Desk / Office / MMMA Art Shop / Project Hall / All-Gender Restroom / Water Station / Locker Room">매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소</span></li><li><span class="r" data-ko="5F" data-en="5F">5F</span><span data-ko="레지던시 — 작가 거주 공간입니다. 올라가지 마세요." data-en="Residency — artist living space. Do not go up.">레지던시 — 작가 거주 공간입니다. 올라가지 마세요.</span></li></ul><a class="about-link" href="index.html#floor" data-ko="층별 안내 자세히 보기 →" data-en="Floor guide in detail →">층별 안내 자세히 보기 →</a></div>
 </section>
 <section class="about-sec" id="amenities">
   <h2 data-ko="편의시설" data-en="Facilities">편의시설</h2>
@@ -337,9 +353,9 @@ a.ex-tab:hover{background:#000;color:#fff}
       <div class="slider" data-slider role="group" aria-label="안내데스크">
         <div class="slides" tabindex="0">
           <div class="slide"><img src="MMMAimg/1.jpeg" alt="안내데스크"></div>
-          <div class="slide"><img src="MMMAimg/2.jpeg" alt="안내데스크"></div>
-          <div class="slide"><img src="MMMAimg/S4.jpeg" alt="안내데스크"></div>
-          <div class="slide"><img src="MMMAimg/S5.jpeg" alt="안내데스크"></div>
+          <div class="slide"><img src="MMMAimg/2.jpeg" alt="안내데스크" loading="lazy" decoding="async"></div>
+          <div class="slide"><img src="MMMAimg/S4.jpeg" alt="안내데스크" loading="lazy" decoding="async"></div>
+          <div class="slide"><img src="MMMAimg/S5.jpeg" alt="안내데스크" loading="lazy" decoding="async"></div>
         </div>
         <button class="sl-btn prev" type="button" aria-label="이전 사진">‹</button>
         <button class="sl-btn next" type="button" aria-label="다음 사진">›</button>
@@ -348,8 +364,8 @@ a.ex-tab:hover{background:#000;color:#fff}
       </div>
       <div class="fac-txt">
         <p class="fac-floor" data-ko="4F" data-en="4F">4F</p>
-        <h3 data-ko="매표소 · 안내데스크" data-en="Information">매표소 · 안내데스크</h3>
-        <p data-ko="매표 및 안내를 위한 데스크입니다." data-en="We provide information.">매표 및 안내를 위한 데스크입니다.</p>
+        <h3 data-ko="매표소 · 안내데스크" data-en="Ticket Office &amp; Information Desk">매표소 · 안내데스크</h3>
+        <p data-ko="매표 및 안내를 위한 데스크입니다." data-en="A desk for ticketing and information.">매표 및 안내를 위한 데스크입니다.</p>
       </div>
     </article>
     <article class="fac">
@@ -374,10 +390,10 @@ a.ex-tab:hover{background:#000;color:#fff}
       <div class="slider" data-slider role="group" aria-label="물품보관소">
         <div class="slides" tabindex="0">
           <div class="slide"><img src="MMMAimg/13.jpeg" alt="물품보관소"></div>
-          <div class="slide"><img src="MMMAimg/IMG_3938.jpeg" alt="물품보관소"></div>
-          <div class="slide"><img src="MMMAimg/11.jpeg" alt="물품보관소"></div>
-          <div class="slide"><img src="MMMAimg/12.jpeg" alt="물품보관소"></div>
-          <div class="slide"><img src="MMMAimg/Lockrule.png" alt=물품보관소"></div>
+          <div class="slide"><img src="MMMAimg/IMG_3938.jpeg" alt="물품보관소" loading="lazy" decoding="async"></div>
+          <div class="slide"><img src="MMMAimg/11.jpeg" alt="물품보관소" loading="lazy" decoding="async"></div>
+          <div class="slide"><img src="MMMAimg/12.jpeg" alt="물품보관소" loading="lazy" decoding="async"></div>
+          <div class="slide"><img src="MMMAimg/Lockrule.png" alt="물품보관소" loading="lazy" decoding="async"></div>
         </div>
         <button class="sl-btn prev" type="button" aria-label="이전 사진">‹</button>
         <button class="sl-btn next" type="button" aria-label="다음 사진">›</button>
@@ -390,7 +406,6 @@ a.ex-tab:hover{background:#000;color:#fff}
         <p data-ko="부피가 큰 소지품은 4층 물품보관소 락커에 보관하십시오. 락커 사용법은 물품보관소 벽에 붙은 설명을 참조하십시오. 한국어 설명이 어렵다면 영문 설명을 참조하십시오." data-en="Please store large items in the lockers in the 4F locker room. For how to use them, see the instructions posted on the wall. If the Korean instructions are difficult, refer to the English ones.">부피가 큰 소지품은 4층 물품보관소 락커에 보관하십시오. 락커 사용법은 물품보관소 벽에 붙은 설명을 참조하십시오. 한국어 설명이 어렵다면 영문 설명을 참조하십시오.</p>
       </div>
     </article>
-    
     <article class="fac">
       <!-- 사진 추가: 아래 .slides 안에 <div class="slide"><img src="이미지주소" alt=""></div> 한 줄을 복사해 넣으면 슬라이드가 늘어납니다 -->
       <div class="slider" data-slider role="group" aria-label="음수대">
@@ -405,10 +420,9 @@ a.ex-tab:hover{background:#000;color:#fff}
       <div class="fac-txt">
         <p class="fac-floor" data-ko="4F" data-en="4F">4F</p>
         <h3 data-ko="음수대" data-en="Water Station">음수대</h3>
-        <p data-ko="음수대의 물은 수소 원자 둘과 산소 원자 하나로 구성되어 있으며 절대적으로 매우 안전한 물입니다. 정말입니다. 안심하세요." data-en="A water station is on the 4th floor. The water is composed of two hydrogen atoms and one oxygen atom and is absolutely very safe. Really. Please be reassured.">4층에 성중립화장실과 음수대가 있습니다. 음수대의 물은 수소 원자 둘과 산소 원자 하나로 구성되어 있으며 절대적으로 매우 안전한 물입니다. 정말입니다. 안심하세요.</p>
+        <p data-ko="4층에 음수대가 있습니다. 음수대의 물은 수소 원자 둘과 산소 원자 하나로 구성되어 있으며 절대적으로 매우 안전한 물입니다. 정말입니다. 안심하세요." data-en="A water station is on the 4th floor. The water is composed of two hydrogen atoms and one oxygen atom and is absolutely very safe. Really. Please be reassured.">4층에 음수대가 있습니다. 음수대의 물은 수소 원자 둘과 산소 원자 하나로 구성되어 있으며 절대적으로 매우 안전한 물입니다. 정말입니다. 안심하세요.</p>
       </div>
     </article>
-    
     <article class="fac">
       <!-- 사진 추가: 아래 .slides 안에 <div class="slide"><img src="이미지주소" alt=""></div> 한 줄을 복사해 넣으면 슬라이드가 늘어납니다 -->
       <div class="slider" data-slider role="group" aria-label="성중립화장실">
@@ -422,8 +436,8 @@ a.ex-tab:hover{background:#000;color:#fff}
       </div>
       <div class="fac-txt">
         <p class="fac-floor" data-ko="4F" data-en="4F">4F</p>
-        <h3 data-ko="성중립화장실" data-en="All-Gender Restroom" >성중립화장실</h3>
-        <p data-ko="4층에 성중립화장실이 있습니다." data-en="An all-gender restroom is on the 4th floor. ">4층에 성중립화장실이 있습니다. </p>
+        <h3 data-ko="성중립화장실" data-en="All-Gender Restroom">성중립화장실</h3>
+        <p data-ko="4층에 성중립화장실이 있습니다." data-en="An all-gender restroom is on the 4th floor.">4층에 성중립화장실이 있습니다.</p>
       </div>
     </article>
     <article class="fac">
