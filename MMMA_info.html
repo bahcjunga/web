@@ -233,6 +233,15 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
   .about-hero h1{font-size:2.4rem}
   .mobile-menu>a{font-size:1.7rem}
 }
+
+/* ---- 건축 소개 (리플릿 서식) ---- */
+.arch-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem}
+.arch-cols p{font-size:1.02rem;line-height:1.95;max-width:none}
+.arch-cols p+p{margin-top:2rem}
+.arch-cols .k{font-weight:600;color:#000}
+.arch-cols .ann{font-size:.72em;font-weight:400;color:var(--gray);margin:0 .22em;letter-spacing:0;white-space:nowrap}
+.arch-cols+p{margin-top:2.5rem}
+@media(max-width:900px){.arch-cols{grid-template-columns:minmax(0,1fr)}.arch-cols>div+div{margin-top:2rem}}
 </style>
 </head>
 <body>
@@ -271,7 +280,7 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 <section class="about-hero">
   <p class="about-crumb" data-ko="메스매스 뮤지엄 / 미술관 소개" data-en="Messmass Museum / About">메스매스 뮤지엄 / 미술관 소개</p>
   <h1 data-ko="미술관 소개" data-en="About the Museum">미술관 소개</h1>
-  <div class="about-note" data-ko="이 페이지를 보고 계신 분들께: 메스매스 뮤지엄은 2026년 2월 25일 개관하여 2026년 3월 15일 폐관하였습니다. 건축 이미지는 AI로 생성되었으며, 건축가 JINI KIM은 영국 건축사 자격이 있습니다." data-en="A note to those viewing this page: MESSMASS Museum opened on 25 February 2026 and closed on 15 March 2026. The architectural images are AI-generated, and the architect JINI KIM is a qualified UK architect.">이 페이지를 보고 계신 분들께: 메스매스 뮤지엄은 2026년 2월 25일 개관하여 2026년 3월 15일 폐관하였습니다.  건축 이미지는 AI로 생성되었으며, 건축가 JINI KIM은 영국 건축사 자격이 있습니다.</div>
+  <div class="about-note" data-ko="이 페이지를 보고 계신 분들께: 메스매스 뮤지엄은 2026년 2월 25일 개관하여 2026년 3월 15일 폐관하였습니다. 건축 이미지는 AI로 생성되었으며, 건축가 JINI KIM은 영국 건축사 자격이 있습니다." data-en="A note to those viewing this page: MESSMASS Museum opened on 25 February 2026 and closed on 15 March 2026. The architectural images are AI-generated, and the architect JINI KIM is a qualified UK architect.">이 페이지를 보고 계신 분들께: 메스매스 뮤지엄은 2026년 2월 25일 개관하여 2026년 3월 15일 폐관하였습니다. 건축 이미지는 AI로 생성되었으며, 건축가 JINI KIM은 영국 건축사 자격이 있습니다.</div>
 </section>
 
 <section class="about-sec">
@@ -292,9 +301,12 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 </section>
 
 <section class="about-sec">
-  <h2 data-ko="공간" data-en="Space">공간</h2>
+  <h2 data-ko="건축" data-en="Architecture">건축</h2>
   <div class="about-body">
-    <p class="lead" data-ko="메스매스 뮤지엄은 도봉산자락, 배산임수의 지세를 지닌 도봉동에 자리하고 있다고 소개됩니다. 건축 설계는 JINI KIM이 맡았습니다. 거대한 콘크리트 덩어리들이 서로 맞물리고 엇갈리는 텍토닉 건축으로, 노출 콘크리트로 동양적 여백의 미를 형상화했다고 합니다. 또한 지속가능한 환경을 위해 세계 최초로 탄소 배출이 없는 Zero CO2 無탄소 無동력 엘리베이터를 도입했다고 합니다. 다만 이 건축은 AI가 생성한 이미지로만 존재합니다." data-en="MESSMASS Museum is introduced as standing in Dobong-dong, at the foot of Dobongsan, a site with the classic Korean ideal of mountain behind and water in front. The architecture is credited to JINI KIM: a tectonic design in which massive concrete masses interlock and intersect, with exposed concrete said to embody the Eastern beauty of empty space. The museum also claims to have introduced the world’s first Zero CO2 elevator, emission-free and powerless. This architecture, however, exists only as AI-generated images.">메스매스 뮤지엄은 도봉산자락, 배산임수의 지세를 지닌 도봉동에 자리하고 있다고 소개됩니다. 건축 설계는 JINI KIM이 맡았습니다. 거대한 콘크리트 덩어리들이 서로 맞물리고 엇갈리는 텍토닉 건축으로, 노출 콘크리트로 동양적 여백의 미를 형상화했다고 합니다. 또한 지속가능한 환경을 위해 세계 최초로 탄소 배출이 없는 Zero CO2 無탄소 無동력 엘리베이터를 도입했다고 합니다. 다만 이 건축은 AI가 생성한 이미지로만 존재합니다.</p>
+    <div class="arch-cols">
+      <div><p data-ko="<b class='k'>MESSMASS Museum of Art</b><span class='ann'>메스매스 뮤지엄</span>은 무수골 계곡의 청정수가 흐르는 도봉산자락, 배산임수<span class='ann'>背山臨水</span>의 지세를 지닌 도봉동에 자리하고 있습니다. 건축 설계는 세계적인 건축가 <b class='k'>JINI KIM</b>이 맡았습니다. <b class='k'>JINI KIM</b>은 한국의 전통적인 미학과 선비 정신을 메스매스 뮤지엄의 건축으로 승화시켰습니다." data-en="<b class='k'>MESSMASS Museum of Art</b> is located in Dobong-dong, nestled at the foot of Dobongsan Mountain with its pristine waters flowing through Musugol Valley, embodying the ideal topography of “backs to the mountain, facing the water.” The architectural design was entrusted to world-renowned architect <b class='k'>JINI KIM</b>. <b class='k'>JINI KIM</b> sublimated Korea's traditional aesthetics and scholar spirit into the architecture of MESSMASS Museum."><b class='k'>MESSMASS Museum of Art</b><span class='ann'>메스매스 뮤지엄</span>은 무수골 계곡의 청정수가 흐르는 도봉산자락, 배산임수<span class='ann'>背山臨水</span>의 지세를 지닌 도봉동에 자리하고 있습니다. 건축 설계는 세계적인 건축가 <b class='k'>JINI KIM</b>이 맡았습니다. <b class='k'>JINI KIM</b>은 한국의 전통적인 미학과 선비 정신을 메스매스 뮤지엄의 건축으로 승화시켰습니다.</p><p data-ko="거대한 콘크리트 덩어리<span class='ann'>Mass</span>들이 서로 맞물리고 엇갈리는 형태, <b class='k'>MASS</b>를 <b class='k'>MESS</b>하게 적층시키는 실험적 설계는 텍토닉 건축을 실현합니다. 노출 콘크리트로 동양적 미학에서의 여백의 미를 형상화했으며, 재료의 선택과 건축이 어우러지며 절제된 기품이 드러납니다. 화려한 장식을 배제하고 재료 본연의 질감을 드러낸 모습은 선비의 담백미<span class='ann'>淡白美</span>를 닮아 있습니다." data-en="The experimental design, where massive concrete masses interlock and intersect, layering MASS in a MESSY manner, realizes tectonic architecture. Exposed concrete embodies the Eastern aesthetic of the beauty of empty space. The harmonious integration of material selection and architecture reveals a restrained elegance. By eschewing ornate decoration and revealing the inherent texture of the materials, it resembles the scholar's simple beauty.">거대한 콘크리트 덩어리<span class='ann'>Mass</span>들이 서로 맞물리고 엇갈리는 형태, <b class='k'>MASS</b>를 <b class='k'>MESS</b>하게 적층시키는 실험적 설계는 텍토닉 건축을 실현합니다. 노출 콘크리트로 동양적 미학에서의 여백의 미를 형상화했으며, 재료의 선택과 건축이 어우러지며 절제된 기품이 드러납니다. 화려한 장식을 배제하고 재료 본연의 질감을 드러낸 모습은 선비의 담백미<span class='ann'>淡白美</span>를 닮아 있습니다.</p></div>
+      <div><p data-ko="<b class='k'>MASS</b> 사이로 스며드는 빛은 시간의 흐름에 따라 내부의 표정을 바꿉니다. 이는 비워냄으로써 채워지는 여백의 미를 현대적으로 재해석한 결과입니다. 하늘을 향해 뻗은 캔틸레버 구조와 단단한 직선의 조화는 타협하지 않는 선비의 강직함을 떠올리게 합니다." data-en="Light filtering through the MASS changes the interior's expression over time. This is a modern reinterpretation of the beauty of emptiness, filled by the act of emptying. The harmony between the cantilever structure reaching toward the sky and the solid straight lines evokes the uncompromising integrity of a scholar."><b class='k'>MASS</b> 사이로 스며드는 빛은 시간의 흐름에 따라 내부의 표정을 바꿉니다. 이는 비워냄으로써 채워지는 여백의 미를 현대적으로 재해석한 결과입니다. 하늘을 향해 뻗은 캔틸레버 구조와 단단한 직선의 조화는 타협하지 않는 선비의 강직함을 떠올리게 합니다.</p><p data-ko="메스매스 뮤지엄은 또한 지속가능한 환경을 위해 세계 최초로 탄소 배출이 없는 <b class='k'>Zero CO2</b> 無 탄소 無 동력 엘리베이터를 도입했습니다. 인위적인 에너지 소모를 최소화하려는 철학이 담긴 공간 설계는 현대적 의미의 청렴함(탄소 중립)을 건축적으로 실현하고 있습니다." data-en="MESSMASS Museum has also introduced the world's first <b class='k'>Zero CO2</b> elevator—emission-free, powerless, and carbon-neutral—for a sustainable environment. Its space design, embodying a philosophy of minimizing artificial energy consumption, architecturally realizes modern integrity (carbon neutrality).">메스매스 뮤지엄은 또한 지속가능한 환경을 위해 세계 최초로 탄소 배출이 없는 <b class='k'>Zero CO2</b> 無 탄소 無 동력 엘리베이터를 도입했습니다. 인위적인 에너지 소모를 최소화하려는 철학이 담긴 공간 설계는 현대적 의미의 청렴함(탄소 중립)을 건축적으로 실현하고 있습니다.</p></div>
+    </div>
     <p data-ko="건물은 지하 1층 수장고부터 5층 레지던시까지 여섯 개 층으로 구성됩니다." data-en="The building is organized into six levels, from the storage and archive on B1 to the residency on the 5th floor.">건물은 지하 1층 수장고부터 5층 레지던시까지 여섯 개 층으로 구성됩니다.</p>
     <div class="about-imgs"><img src="https://raw.githubusercontent.com/bahcjunga/web/main/IMG_6629%20(1).jpeg" alt="MMMA 외관"><img src="https://raw.githubusercontent.com/bahcjunga/web/main/Gemini_Generated_Image_8kq9v98kq9v98kq9%20(1).jpeg" alt="MMMA 내부"></div>
     <a class="about-link" href="MMMA.notice.html#floor" data-ko="층별 안내 보기 →" data-en="View floor guide →">층별 안내 보기 →</a>
