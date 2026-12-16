@@ -178,6 +178,69 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
   .mobile-menu{height:calc(100vh - 64px);height:calc(100dvh - 64px);padding:1.8rem 1.2rem}
   .btn-ticket{padding:.6rem 1rem;font-size:.85rem}
 }
+
+/* architecture text (leaflet style) */
+.arch-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #000;margin:5rem 2rem 0;padding-bottom:.9rem}
+.arch-head .section-title{font-size:clamp(2.2rem,4vw,3.4rem)}
+.arch-en{font-size:1.4rem;font-weight:600;letter-spacing:-.02em}
+.arch-grid{padding-top:3rem}
+.arch-body{line-height:1.85}
+.arch-body+.arch-body{margin-top:1.8rem}
+.arch-body .k{font-weight:700;color:#000;letter-spacing:-.02em}
+.arch-body .tight{letter-spacing:-.06em}
+.arch-body .sub{font-size:.82em;font-weight:300;color:#8a8a8a;letter-spacing:0}
+@media(max-width:640px){.arch-head{margin:3rem 1.2rem 0}.arch-grid{padding-top:2rem}}
+
+/* ---- 탭 섹션 ---- */
+#architecture{scroll-margin-top:76px}
+.tabs-bar{display:flex;gap:.6rem;padding:1.1rem 2rem;border-bottom:1px solid #000;background:#fff;position:sticky;top:76px;z-index:50;overflow-x:auto;scrollbar-width:none}
+.tabs-bar::-webkit-scrollbar{display:none}
+.tab-btn{flex:0 0 auto;font-family:var(--sans);font-size:.95rem;font-weight:500;padding:.65rem 1.5rem;border:1px solid #000;background:#fff;color:#000;cursor:pointer;transition:background .15s,color .15s}
+.tab-btn:hover{background:var(--bg2)}
+.tab-btn.active{background:#000;color:#fff}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.panel-hero{background:var(--bg2);padding:5rem 2rem 3.5rem}
+.panel-hero h2{font-size:clamp(2.2rem,6vw,5rem);font-weight:500;letter-spacing:-.035em;line-height:1}
+.panel-img{position:relative;aspect-ratio:21/9;background:var(--bg2);display:flex;align-items:center;justify-content:center;color:#b0b0b0;font-size:.8rem;font-weight:500;letter-spacing:.14em}
+.panel-img::before{content:'';position:absolute;inset:0;background:var(--img,none) center/cover no-repeat;z-index:1}
+.tab-panel .about-link{display:inline-block;margin-top:1.4rem;font-weight:500;text-underline-offset:4px}
+/* ---- 반응형 / 오류 보강 ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{word-break:keep-all;overflow-wrap:break-word}
+.arch-col,.notice-block,.floor-grid>*,.hero-content>*,.footer-top>*,.info-item{min-width:0}
+.logo{min-width:0}
+.logo img{max-width:100%}
+.floor-btn span:last-child{min-width:0;text-align:left}
+@media(max-width:900px){.hero-content{gap:1rem}}
+@media(max-width:640px){
+  .tabs-bar{top:64px;padding:.9rem 1.2rem}
+  #architecture{scroll-margin-top:64px}
+  .panel-hero{padding:3rem 1.2rem 2rem}
+  .panel-img{aspect-ratio:3/2}
+  .floor-btn span:last-child{max-width:15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .announce a{white-space:nowrap}
+  .modal-list li{gap:.8rem}
+  .cookie-text{font-size:.85rem}
+  .notice-item{gap:1rem}
+}
+@media(max-width:380px){
+  .nav-main{padding:0 .9rem}
+  .logo img{height:24px}
+  .btn-ticket{padding:.5rem .7rem;font-size:.8rem}
+  .hero-title{font-size:2.3rem}
+}
+
+/* ---- 교육 · 연구 섹션 ---- */
+.learn{padding:5rem 2rem;border-top:1px solid #000;background:#fff}
+.learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.learn-card{background:var(--bg2);padding:3rem;display:flex;flex-direction:column;min-width:0;min-height:22rem}
+.learn-label{font-size:.85rem;font-weight:500;color:var(--gray);margin-bottom:1rem}
+.learn-card h3{font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:500;letter-spacing:-.035em;line-height:1;margin-bottom:1.2rem}
+.learn-card .desc{font-size:1.05rem;line-height:1.75;color:#222;margin-bottom:2rem;max-width:520px}
+.learn-card .btn-white{align-self:flex-start;margin-top:auto}
+@media(max-width:900px){.learn-grid{grid-template-columns:1fr}.learn-card{min-height:0}}
+@media(max-width:640px){.learn{padding:3.5rem 1.2rem}.learn-card{padding:2rem 1.5rem}}
 </style>
 </head>
 <body>
@@ -185,8 +248,8 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
 <!-- NOW OPEN -->
 <div class="announce" id="announce">
   <strong data-ko="NOW OPEN" data-en="NOW OPEN">NOW OPEN</strong>
-  <span data-ko="MESSMASS 메스매스 — 현재 진행중인 전시 · 수-일 13:00–20:00" data-en="">MESSMASS 메스매스 — 현재 진행중인 전시 </span>
-  <a href="#https://www.instagram.com/messmass2025" data-ko="자세히 보기" data-en="Learn more">자세히 보기</a>
+  <span data-ko="MESSMASS 메스매스 — 현재 진행중인 전시 · 수-일 13:00–20:00" data-en="MESSMASS — Now on view · Wed–Sun 13:00–20:00">MESSMASS 메스매스 — 현재 진행중인 전시 · 수-일 13:00–20:00</span>
+  <a href="https://www.instagram.com/messmass2025" target="_blank" rel="noopener" data-ko="자세히 보기" data-en="Learn more">자세히 보기</a>
   <button class="announce-close" onclick="document.getElementById('announce').classList.add('hide')" aria-label="close">✕</button>
 </div>
 
@@ -199,7 +262,7 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
     <div class="nav-right">
       <a href="#" class="btn-ticket" data-ko="예매 / 예약" data-en="Tickets">예매 / 예약</a>
     </div>
-    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <button class="hamburger" id="hamburger" aria-label="menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="MMMA.notice.html" onclick="closeMobileMenu()" data-ko="방문 안내" data-en="Visitor Info">방문 안내</a>
@@ -209,8 +272,7 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
     <a href="MMMA_res.html" onclick="closeMobileMenu()" data-ko="연구" data-en="Research">연구</a>
     <a href="#floor" onclick="closeMobileMenu()" data-ko="MMMA 아트샵" data-en="MMMA Art shop">MMMA 아트샵</a>
     <div class="mobile-divider"></div>
-    <a href="#" class="mobile-util" onclick="document.getElementById('aboutModal').classList.add('open');closeMobileMenu();return false;" data-ko="미술관 소개" data-en="About">미술관 소개</a>
-    <a href="https://www.artscene.co.kr/2100" target="_blank" class="mobile-util" onclick="closeMobileMenu()" data-ko="보도자료" data-en="Press">보도자료</a>
+    <a href="https://www.artscene.co.kr/2100" target="_blank" rel="noopener" class="mobile-util" onclick="closeMobileMenu()" data-ko="보도자료" data-en="Press">보도자료</a>
     <a href="#" class="mobile-util" onclick="document.getElementById('ticketModal').classList.add('open');closeMobileMenu();return false;" data-ko="관람료 안내" data-en="Admission">관람료 안내</a>
     <a href="#" class="mobile-util" onclick="document.getElementById('modal').classList.add('open');closeMobileMenu();return false;" data-ko="예매 / 예약" data-en="Tickets">예매 / 예약</a>
     <div style="display:flex;gap:1rem;padding:.9rem 2rem;border-bottom:1px solid var(--line);">
@@ -235,37 +297,26 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
     <p class="hero-tag" data-ko="건축 · JINI KIM" data-en="Architecture · JINI KIM">건축 · JINI KIM</p>
     <h1 class="hero-title">MESSMASS<br>Museum of Art</h1>
     <p class="hero-sub" data-ko="무수골 계곡의 청정수가 흐르는 도봉산자락, 배산임수의 지세를 지닌 도봉동에 자리하고 있습니다. 건축 설계는 세계적인 건축가 JINI KIM이 맡았습니다." data-en="Located in Dobong-dong, nestled at the foot of Dobongsan Mountain. Architectural design by world-renowned architect JINI KIM.">무수골 계곡의 청정수가 흐르는 도봉산자락, 배산임수의 지세를 지닌 도봉동에 자리하고 있습니다. 건축 설계는 세계적인 건축가 JINI KIM이 맡았습니다.</p>
-    <a href="MMMA_info.html" class="btn-more" data-ko="뮤지엄 소개 보기" data-en="Architecture">뮤지엄 소개 보기</a>
+    <a href="MMMA_info.html" class="btn-more" data-ko="뮤지엄 소개 보기" data-en="About the Museum">뮤지엄 소개 보기</a>
   </div>
 </div>
 
-<!-- 건축 -->
-<section id="architecture">
-  <div class="arch-overlay">
-    <img class="arch-hero-img" src="https://raw.githubusercontent.com/bahcjunga/web/main/IMG_6629%20(1).jpeg" alt="MMMA 외관">
-    <div class="arch-overlay-text">
-      <div>
-        <p class="arch-label" data-ko="건축 · Architecture" data-en="Architecture">건축 · Architecture</p>
-        <h2 style="font-size:clamp(2rem,5vw,4.5rem);font-weight:500;letter-spacing:-.03em;line-height:1;color:#fff;">MESSMASS<br>Museum of Art</h2>
-        <p style="font-size:.78rem;color:rgba(255,255,255,.5);margin-top:.8rem;font-family:var(--sans);letter-spacing:.05em;">Architect : JINI KIM</p>
-      </div>
+  <div class="tab-panel" id="tab-edu" role="tabpanel" aria-labelledby="tabbtn-edu">
+    <div class="panel-hero"><p class="arch-label" data-ko="교육 · Education" data-en="Education">교육 · Education</p><h2 data-ko="교육" data-en="Education">교육</h2></div>
+    <div class="arch-grid">
+    
     </div>
+    <!-- 이미지 넣는 법: 아래 div에 style="--img:url('이미지주소')" 를 추가하세요 -->
+    <div class="panel-img" role="img" aria-label="교육"><span>IMAGE</span></div>
   </div>
-  <div class="arch-grid">
-    <div class="arch-col">
-      <p class="arch-label" data-ko="외관 · Exterior" data-en="Exterior">외관 · Exterior</p>
-      <h3 class="arch-heading" data-ko="텍토닉 건축 —<br>MASS를 MESS하다" data-en="Tectonic Architecture —<br>MESSing the MASS">텍토닉 건축 —<br>MASS를 MESS하다</h3>
-      <p class="arch-body" data-ko="거대한 콘크리트 덩어리 Mass들이 서로 맞물리고 엇갈리는 형태, MASS를 MESS하게 적층시키는 실험적 설계는 텍토닉 건축을 실현합니다. 노출 콘크리트로 동양적 미학에서의 여백의 미를 형상화했으며, 재료의 선택과 건축이 어우러지며 절제된 기품이 드러납니다." data-en="The experimental design, where massive concrete masses interlock and intersect in a MESSY manner, realizes tectonic architecture. Exposed concrete embodies the Eastern aesthetic of the beauty of empty space. The harmonious integration of material selection and architecture reveals a restrained elegance.">거대한 콘크리트 덩어리 Mass들이 서로 맞물리고 엇갈리는 형태, MASS를 MESS하게 적층시키는 실험적 설계는 텍토닉 건축을 실현합니다. 노출 콘크리트로 동양적 미학에서의 여백의 미를 형상화했으며, 재료의 선택과 건축이 어우러지며 절제된 기품이 드러납니다.</p>
-      <p class="arch-body" style="margin-top:1rem" data-ko="화려한 장식을 배제하고 재료 본연의 질감을 드러낸 모습은 선비의 담백미 淡白美를 닮아 있습니다. JINI KIM은 한국의 전통적인 미학과 선비 정신을 메스매스 뮤지엄의 건축으로 승화시켰습니다." data-en="By eschewing ornate decoration and revealing the inherent texture of the materials, it resembles the scholar's simple beauty 淡白美. JINI KIM sublimated Korea's traditional aesthetics and scholar spirit into the architecture of MESSMASS Museum.">화려한 장식을 배제하고 재료 본연의 질감을 드러낸 모습은 선비의 담백미 淡白美를 닮아 있습니다. JINI KIM은 한국의 전통적인 미학과 선비 정신을 메스매스 뮤지엄의 건축으로 승화시켰습니다.</p>
+  <div class="tab-panel" id="tab-res" role="tabpanel" aria-labelledby="tabbtn-res">
+    <div class="panel-hero"><p class="arch-label" data-ko="연구 · Research" data-en="Research">연구 · Research</p><h2 data-ko="연구" data-en="Research">연구</h2></div>
+    <div class="arch-grid">
+    
     </div>
-    <div class="arch-col">
-      <p class="arch-label" data-ko="내부 · Interior" data-en="Interior">내부 · Interior</p>
-      <h3 class="arch-heading" data-ko="빛과 여백 —<br>비워냄으로써 채워지다" data-en="Light and Void —<br>Filled by Emptying">빛과 여백 —<br>비워냄으로써 채워지다</h3>
-      <p class="arch-body" data-ko="MASS 사이로 스며드는 빛은 시간의 흐름에 따라 내부의 표정을 바꿉니다. 이는 비워냄으로써 채워지는 여백의 미를 현대적으로 재해석한 결과입니다. 하늘을 향해 뻗은 캔틸레버 구조와 단단한 직선의 조화는 타협하지 않는 선비의 강직함을 떠올리게 합니다." data-en="Light filtering through the MASS changes the interior's expression over time. This is a modern reinterpretation of the beauty of emptiness, filled by the act of emptying. The harmony between the cantilever structure reaching toward the sky and the solid straight lines evokes the uncompromising integrity of a scholar.">MASS 사이로 스며드는 빛은 시간의 흐름에 따라 내부의 표정을 바꿉니다. 이는 비워냄으로써 채워지는 여백의 미를 현대적으로 재해석한 결과입니다. 하늘을 향해 뻗은 캔틸레버 구조와 단단한 직선의 조화는 타협하지 않는 선비의 강직함을 떠올리게 합니다.</p>
-      <p class="arch-body" style="margin-top:1rem" data-ko="메스매스 뮤지엄은 또한 지속가능한 환경을 위해 세계 최초로 탄소 배출이 없는 Zero CO2 無탄소 無동력 엘리베이터를 도입했습니다." data-en="MESSMASS Museum has also introduced the world's first Zero CO2 elevator—emission-free and powerless—for a sustainable environment.">메스매스 뮤지엄은 또한 지속가능한 환경을 위해 세계 최초로 탄소 배출이 없는 Zero CO2 無탄소 無동력 엘리베이터를 도입했습니다.</p>
-    </div>
+    <!-- 이미지 넣는 법: 아래 div에 style="--img:url('이미지주소')" 를 추가하세요 -->
+    <div class="panel-img" role="img" aria-label="연구"><span>IMAGE</span></div>
   </div>
-  <img class="arch-interior-img" src="https://raw.githubusercontent.com/bahcjunga/web/main/Gemini_Generated_Image_8kq9v98kq9v98kq9%20(1).jpeg" alt="MMMA 내부">
 </section>
 
 <!-- 전시 -->
@@ -276,13 +327,13 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
   </div>
   <div class="exhibit-grid">
     <a href="#" class="exhibit-card">
-      <div class="exhibit-thumb"><img src="https://raw.githubusercontent.com/bahcjunga/web/main/IMG_6629%20(1).jpeg" alt="상설전시실"></div>
+      <div class="exhibit-thumb"><img src="https://raw.githubusercontent.com/bahcjunga/web/main/IMG_6629%20(1).jpeg" alt="상설전시실" loading="lazy"></div>
       <p class="exhibit-status on" data-ko="현재전시" data-en="On View">현재전시</p>
-      <p class="exhibit-title" data-ko="상설전시실 — 소장품전&lt;br&gt;이정수 컬렉션 【싱싱할인마트】" data-en="Permanent Exhibition Hall&lt;br&gt;Lee Jeong-su Collection">상설전시실 — 소장품전<br>이정수 컬렉션<br>싱싱할인마트</p>
-      <p class="exhibit-date">휴관 없음 · 9:00–22:30</p>
+      <p class="exhibit-title" data-ko="상설전시실 — 소장품전&lt;br&gt;이정수 컬렉션&lt;br&gt;【싱싱할인마트】" data-en="Permanent Exhibition Hall&lt;br&gt;Lee Jeong-su Collection">상설전시실 — 소장품전<br>이정수 컬렉션<br>【싱싱할인마트】</p>
+      <p class="exhibit-date" data-ko="휴관 없음 · 9:00–22:30" data-en="Open daily · 9:00–22:30">휴관 없음 · 9:00–22:30</p>
     </a>
     <a href="#" class="exhibit-card">
-      <div class="exhibit-thumb"><img src="https://raw.githubusercontent.com/bahcjunga/web/main/Gemini_Generated_Image_8kq9v98kq9v98kq9%20(1).jpeg" alt="MMMA"></div>
+      <div class="exhibit-thumb"><img src="https://raw.githubusercontent.com/bahcjunga/web/main/Gemini_Generated_Image_8kq9v98kq9v98kq9%20(1).jpeg" alt="MMMA" loading="lazy"></div>
       <p class="exhibit-status" data-ko="종료" data-en="Closed">종료</p>
       <p class="exhibit-title">Mess Mass Museum of Art<br>메스매스 뮤지엄</p>
       <p class="exhibit-date">2026. 02. 25 — 03. 15</p>
@@ -325,12 +376,12 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
       <button class="floor-btn" onclick="showFloor('f1',this)"><span class="floor-num">1F</span><span data-ko="상설전시실" data-en="Permanent Hall">상설전시실</span></button>
       <button class="floor-btn" onclick="showFloor('f2',this)"><span class="floor-num">2F</span><span data-ko="교육실" data-en="Education">교육실</span></button>
       <button class="floor-btn" onclick="showFloor('f3',this)"><span class="floor-num">3F</span><span data-ko="다원공간" data-en="Multi-Project Hall">다원공간</span></button>
-      <button class="floor-btn" onclick="showFloor('f4',this)"><span class="floor-num">4F</span><span data-ko="매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소" data-en="Ticket / Info / Office / MMMA art shop / All-gender restroom / Water station / Coat check  ">매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소</span></button>
+      <button class="floor-btn" onclick="showFloor('f4',this)"><span class="floor-num">4F</span><span data-ko="매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소" data-en="Ticket / Information Desk / Office / MMMA Art Shop / Project Hall / All-Gender Restroom / Water Station / Locker Room">매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소</span></button>
       <button class="floor-btn" onclick="showFloor('f5',this)"><span class="floor-num">5F</span><span data-ko="레지던시" data-en="Residency">레지던시</span></button>
     </div>
     <div>
-      <div class="floor-content active" id="floor-b1"><p class="floor-content-title" data-ko="수장고 / 아카이브" data-en="Art Storage / Archives">수장고 / 아카이브</p><p class="floor-content-desc" data-ko="이정수 컬렉션을 보관하는 공간입니다. 외부에 개방하고 있지 않습니다." data-en="Storage space for the museum's collection. Not open to the public.">메스매스 뮤지엄의 소장품을 보관하는 공간입니다. 외부에 개방하고 있지 않습니다.</p></div>
-      <div class="floor-content" id="floor-f1"><p class="floor-content-title" data-ko="상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】" data-en="Permanent Exhibition Hall — Lee Jeong-su Collection">상설전시실 — 소장품전: 이정수 컬렉션</p><p class="floor-content-desc" data-ko="메스매스 뮤지엄은 서울 도봉구 도봉동의 미술 애호가 이정수 선생의 소장품을 인계받아 상설전시실을 운영하고 있습니다. 휴관 없음, 매일 9:00–22:30." data-en="The museum operates a permanent exhibition featuring the collection of art enthusiast Lee Jeong-su. No closure, daily 9:00–22:30.">메스매스 뮤지엄은 서울 도봉구 도봉동의 미술 애호가 이정수 선생의 소장품을 인계받아 상설전시실을 운영하고 있습니다. 휴관 없음, 매일 9:00–22:30.</p></div>
+      <div class="floor-content active" id="floor-b1"><p class="floor-content-title" data-ko="수장고 / 아카이브" data-en="Art Storage / Archives">수장고 / 아카이브</p><p class="floor-content-desc" data-ko="이정수 컬렉션을 보관하는 공간입니다. 외부에 개방하고 있지 않습니다." data-en="Storage space for the museum&#x27;s collection. Not open to the public.">이정수 컬렉션을 보관하는 공간입니다. 외부에 개방하고 있지 않습니다.</p></div>
+      <div class="floor-content" id="floor-f1"><p class="floor-content-title" data-ko="상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】" data-en="Permanent Exhibition Hall — Lee Jeong-su Collection">상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】</p><p class="floor-content-desc" data-ko="메스매스 뮤지엄은 서울 도봉구 도봉동의 미술 애호가 이정수 선생의 소장품을 인계받아 상설전시실을 운영하고 있습니다. 휴관 없음, 매일 9:00–22:30." data-en="The museum operates a permanent exhibition featuring the collection of art enthusiast Lee Jeong-su. No closure, daily 9:00–22:30.">메스매스 뮤지엄은 서울 도봉구 도봉동의 미술 애호가 이정수 선생의 소장품을 인계받아 상설전시실을 운영하고 있습니다. 휴관 없음, 매일 9:00–22:30.</p></div>
       <div class="floor-content" id="floor-f2"><p class="floor-content-title" data-ko="교육실 / 어린이 휴게실" data-en="Education Center / Kids Room">교육실 / 어린이 휴게실</p><p class="floor-content-desc" data-ko="교육 프로그램 및 어린이 관람객을 위한 공간입니다." data-en="Space for educational programs and young visitors.">교육 프로그램 및 어린이 관람객을 위한 공간입니다.</p></div>
       <div class="floor-content" id="floor-f3"><p class="floor-content-title" data-ko="다원공간" data-en="Multi-Project Hall">다원공간</p><p class="floor-content-desc" data-ko="간판에 원이 많아 다원공간입니다. 국제식 대대 구비." data-en="The sign has many circles (원), hence the Multi-Project Hall (다원공간). Equipped with international-grade facilities.">간판에 원이 많아 다원공간입니다. 국제식 대대 구비.</p></div>
       <div class="floor-content" id="floor-f4"><p class="floor-content-title" data-ko="매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소" data-en="Ticket / Information Desk / Office / MMMA Art Shop / Project Hall / All-Gender Restroom / Water Station / Locker Room">매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소</p><p class="floor-content-desc" data-ko="티켓 구매, 미술관 이용 안내, 물품보관소, 성중립화장실, 음수대를 이용하실 수 있습니다." data-en="Tickets, visitor information, lockers, all-gender restrooms, and water station available on this floor.">티켓 구매, 미술관 이용 안내, 물품보관소, 성중립화장실, 음수대를 이용하실 수 있습니다.</p></div>
@@ -339,18 +390,26 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
   </div>
 </section>
 
-<!-- 소장품 배너 -->
-<div class="collection-banner" id="collection">
-  <div>
-    <p class="collection-label" data-ko="소장품" data-en="Collection">소장품</p>
-    <h2 class="collection-title" data-ko="세계 최고 수준의 작품을 놓쳐서는 안 됩니다" data-en="World-class works not to be missed">세계 최고 수준의 작품을 놓쳐서는 안 됩니다</h2>
-    <p class="collection-desc" data-ko="메스매스 뮤지엄은 동시대를 살면서 놓쳐서는 안 될 세계적인 작품들을 관객들에게 선보이고, 예술가들과 관객들 모두에게 놀라운 영감을 선사하기 위해 세계 최고 수준의 편의시설을 갖추고 있습니다." data-en="Messmass Museum presents world-class works that must not be missed by contemporary audiences, equipped with world-class amenities to deliver astonishing inspiration to both artists and visitors.">메스매스 뮤지엄은 동시대를 살면서 놓쳐서는 안 될 세계적인 작품들을 관객들에게 선보이고, 예술가들과 관객들 모두에게 놀라운 영감을 선사하기 위해 세계 최고 수준의 편의시설을 갖추고 있습니다.</p>
-    <a href="#" class="btn-white" data-ko="소장품 보기" data-en="View Collection">소장품 보기</a>
+<!-- 교육 · 연구 -->
+<section class="learn" id="learn">
+  <div class="section-header">
+    <h2 class="section-title" data-ko="교육 · 연구" data-en="Learn &amp; Research">교육 · 연구</h2>
   </div>
-  <div style="opacity:.08;font-family:var(--serif);font-size:clamp(4rem,8vw,7rem);font-weight:200;line-height:1;color:var(--white);text-align:right;pointer-events:none;user-select:none;">
-    MMMA
+  <div class="learn-grid">
+    <article class="learn-card">
+      <p class="learn-label" data-ko="2F · 교육실" data-en="2F · Education Center">2F · 교육실</p>
+      <h3 data-ko="교육" data-en="Education">교육</h3>
+      <p class="desc" data-ko="2층 교육실 / 어린이 휴게실은 교육 프로그램 및 어린이 관람객을 위한 공간입니다." data-en="The 2nd-floor education center and kids room are spaces for educational programs and young visitors.">2층 교육실 / 어린이 휴게실은 교육 프로그램 및 어린이 관람객을 위한 공간입니다.</p>
+      <a href="MMMA_edu.html" class="btn-white" data-ko="더 알아보기" data-en="Learn more">더 알아보기</a>
+    </article>
+    <article class="learn-card">
+      <p class="learn-label" data-ko="B1 · 5F · 아카이브 / 레지던시" data-en="B1 · 5F · Archives / Residency">B1 · 5F · 아카이브 / 레지던시</p>
+      <h3 data-ko="연구" data-en="Research">연구</h3>
+      <p class="desc" data-ko="지하 1층 수장고 / 아카이브에는 이정수 컬렉션이 보관되어 있고, 5층 레지던시는 작가 거주 공간입니다." data-en="The B1 storage and archive holds the Lee Jeong-su Collection, and the 5th-floor residency is an artist living space.">지하 1층 수장고 / 아카이브에는 이정수 컬렉션이 보관되어 있고, 5층 레지던시는 작가 거주 공간입니다.</p>
+      <a href="MMMA_res.html" class="btn-white" data-ko="더 알아보기" data-en="Learn more">더 알아보기</a>
+    </article>
   </div>
-</div>
+</section>
 
 <!-- 이용 안내 -->
 <section class="notice-section" id="notice">
@@ -396,11 +455,10 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
       </ul>
     </div>
     <div>
-      <p class="footer-col-title" data-ko="전시 / 소장품" data-en="Exhibition / Collection">전시 / 소장품</p>
+      <p class="footer-col-title" data-ko="전시 / 아카이브" data-en="Exhibition / Archive">전시 / 아카이브</p>
       <ul class="footer-links">
         <li><a href="#exhibit" data-ko="현재 전시" data-en="Current">현재 전시</a></li>
         <li><a href="#exhibit" data-ko="과거 전시" data-en="Past">과거 전시</a></li>
-        <li><a href="#collection" data-ko="소장품" data-en="Collection">소장품</a></li>
         <li><a href="#" data-ko="아카이브" data-en="Archive">아카이브</a></li>
       </ul>
     </div>
@@ -524,12 +582,16 @@ function showFloor(id, btn) {
 }
 document.getElementById('hamburger').addEventListener('click', () => {
   const open = document.getElementById('mobileMenu').classList.toggle('open');
-  document.getElementById('hamburger').classList.toggle('open', open);
+  const hb = document.getElementById('hamburger');
+  hb.classList.toggle('open', open);
+  hb.setAttribute('aria-expanded', open);
   document.body.style.overflow = open ? 'hidden' : '';
 });
 function closeMobileMenu() {
   document.getElementById('mobileMenu').classList.remove('open');
-  document.getElementById('hamburger').classList.remove('open');
+  const hb = document.getElementById('hamburger');
+  hb.classList.remove('open');
+  hb.setAttribute('aria-expanded', 'false');
   document.body.style.overflow = '';
 }
 let heroCurrent = 0;
@@ -552,6 +614,32 @@ function setCookie(v){
   var chosen=null;
   try{chosen=localStorage.getItem('mmma-cookie');}catch(e){}
   if(!chosen){setTimeout(function(){document.getElementById('cookie').classList.add('show');},600);}
+})();
+
+window.addEventListener('load',()=>{
+  const m={'#ticket':'ticketModal','#guide':'modal','#about':'aboutModal'};
+  if(m[location.hash]){
+    document.getElementById('welcomeModal').classList.remove('open');
+    document.getElementById(m[location.hash]).classList.add('open');
+  }
+});
+
+/* 탭 (건축 / 교육 / 연구) */
+(function(){
+  const btns=[...document.querySelectorAll('.tab-btn')];
+  function openTab(btn,focus){
+    btns.forEach(b=>{const on=b===btn;b.classList.toggle('active',on);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));
+    if(focus)btn.focus();
+    btn.scrollIntoView({block:'nearest',inline:'center'});
+  }
+  btns.forEach((b,i)=>{
+    b.addEventListener('click',()=>openTab(b));
+    b.addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight')openTab(btns[(i+1)%btns.length],true);
+      if(e.key==='ArrowLeft')openTab(btns[(i-1+btns.length)%btns.length],true);
+    });
+  });
 })();
 </script>
 </body>
