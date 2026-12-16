@@ -112,7 +112,8 @@ nav ul li a:hover{border-bottom-color:#000}
 .btn-white:hover{background:#333}
 /* notice */
 .notice-section{background:#fff;padding:5rem 2rem;border-top:1px solid #000}
-.notice-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:2.5rem}
+.notice-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:2.5rem;max-width:780px}
+.notice-block+.notice-block{border-top:none}
 .notice-block{display:flex;flex-direction:column;border-top:1px solid #000}
 .notice-item{display:flex;gap:1.5rem;font-size:1rem;line-height:1.7;padding:1.1rem 0;border-bottom:1px solid var(--line);color:#111}
 .notice-num{color:var(--gray);min-width:1.6rem;font-size:.85rem;font-weight:500;padding-top:.2rem}
@@ -303,9 +304,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="visit.html" onclick="closeMobileMenu()" data-ko="방문안내" data-en="Visit">방문안내</a>
-    <a href="exhibitions.html" onclick="closeMobileMenu()" data-ko="전시" data-en="Exhibitions">전시</a>
-    <a href="about.html" onclick="closeMobileMenu()" data-ko="미술관 소개" data-en="About">미술관 소개</a>
+    <a href="MMMA.notice.html" onclick="closeMobileMenu()" data-ko="방문 안내" data-en="Visitor Info">방문 안내</a>
+    <a href="MMMA_real.html" onclick="closeMobileMenu()" data-ko="전시" data-en="Exhibition">전시</a>
+    <a href="MMMA_info.html" onclick="closeMobileMenu()" data-ko="미술관 소개" data-en="About Us">미술관 소개</a>
     <a href="https://c-straw.com/posts/7513" target="_blank" onclick="closeMobileMenu()" data-ko="교육" data-en="Education">교육</a>
     <a href="#" onclick="closeMobileMenu()" data-ko="연구" data-en="Research">연구</a>
     <a href="#" onclick="closeMobileMenu()" data-ko="온라인 스토어" data-en="Online Store">온라인 스토어</a>
@@ -523,17 +524,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <div>
       <p class="footer-col-title" data-ko="미술관 안내" data-en="Visit">미술관 안내</p>
       <ul class="footer-links">
-        <li><a href="about.html" data-ko="미술관 소개" data-en="About">미술관 소개</a></li>
+        <li><a href="MMMA_info.html" data-ko="미술관 소개" data-en="About">미술관 소개</a></li>
         <li><a href="#floor" data-ko="층별 안내" data-en="Floor Guide">층별 안내</a></li>
-        <li><a href="visit.html#directions" data-ko="오시는 길" data-en="Directions">오시는 길</a></li>
+        <li><a href="MMMA.notice.html#directions" data-ko="오시는 길" data-en="Directions">오시는 길</a></li>
         <li><a href="#notice" data-ko="이용 안내" data-en="Visitor Info">이용 안내</a></li>
       </ul>
     </div>
     <div>
       <p class="footer-col-title" data-ko="전시 / 소장품" data-en="Exhibition / Collection">전시 / 소장품</p>
       <ul class="footer-links">
-        <li><a href="exhibitions.html#current" data-ko="현재 전시" data-en="Current">현재 전시</a></li>
-        <li><a href="exhibitions.html#past" data-ko="과거 전시" data-en="Past">과거 전시</a></li>
+        <li><a href="MMMA_real.html#current" data-ko="현재 전시" data-en="Current">현재 전시</a></li>
+        <li><a href="MMMA_real.html#past" data-ko="과거 전시" data-en="Past">과거 전시</a></li>
         <li><a href="MMMA_real.html" data-ko="소장품" data-en="Collection">소장품</a></li>
         <li><a href="#" data-ko="아카이브" data-en="Archive">아카이브</a></li>
       </ul>
