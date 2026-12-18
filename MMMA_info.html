@@ -287,6 +287,27 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 .about-body .person p+p{margin-top:0}
 @media(max-width:1024px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.mi-pair{grid-template-columns:minmax(0,1fr)}.mi-tile{padding:3rem 1rem}.people{gap:1.8rem 1rem}}
+/* ---- 건물 층별 안내 (호버로 실제 용도 공개) ---- */
+.bld{position:relative;margin:2.5rem 0 .6rem;background:#fff}
+.bld-img{display:block;width:62%;height:auto}
+.bld-band{position:absolute;left:12.4%;width:37.2%;pointer-events:none;opacity:0;outline:3px solid #fff;box-shadow:0 0 0 6px #000;transition:opacity .2s;z-index:1}
+.bld-band.on{opacity:1}
+.fl{position:absolute;left:50%;transform:translateY(-50%);z-index:2;max-width:49%;display:grid;text-align:left;background:#000;color:#fff;border:2px solid #000;padding:.55rem .8rem;font-family:var(--sans);font-size:clamp(.95rem,1.45vw,1.3rem);font-weight:500;line-height:1.35;cursor:pointer;transition:background .2s,color .2s}
+.fl>span{grid-area:1/1;align-self:center;transition:opacity .25s}
+.fl .r{opacity:0}
+.fl:hover,.fl.on{background:#fff;color:#000}
+.fl:hover .k,.fl.on .k{opacity:0}
+.fl:hover .r,.fl.on .r{opacity:1}
+.fl-static{cursor:default}
+.fl:focus-visible{outline:3px solid #000;outline-offset:2px}
+.fl[data-f="B1"]{left:12.4%}
+.bld-hint{font-size:.85rem;color:var(--gray);margin-top:.6rem}
+@media(max-width:1100px){
+  .bld{display:flex;flex-direction:column;gap:.5rem}
+  .bld-img{width:100%}
+  .bld-band{display:none}
+  .fl,.fl[data-f="B1"]{position:static;transform:none;max-width:none;width:100%;font-size:1rem;order:2}
+}
 </style>
 </head>
 <body>
@@ -307,7 +328,7 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
     <a href="MMMA_info.html" onclick="closeMobileMenu()" data-ko="미술관 소개" data-en="About Us">미술관 소개</a>
     <a href="MMMA_edu.html" onclick="closeMobileMenu()" data-ko="교육" data-en="Education">교육</a>
     <a href="MMMA_res.html" onclick="closeMobileMenu()" data-ko="연구" data-en="Research">연구</a>
-    <a href="MMMA.notice.html#floor" onclick="closeMobileMenu()" data-ko="MMMA 아트샵" data-en="MMMA Art shop">MMMA 아트샵</a>
+    <a href="MMMA_shop.html" onclick="closeMobileMenu()" data-ko="MMMA 아트샵" data-en="MMMA Art shop">MMMA 아트샵</a>
     
     <div class="mobile-divider"></div>
     <a href="https://www.artscene.co.kr/2100" target="_blank" rel="noopener" class="mobile-util" onclick="closeMobileMenu()" data-ko="보도자료" data-en="Press">보도자료</a>
@@ -366,6 +387,22 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
   <div class="about-body">
     <figure class="space-fig"><img src="MMMAimg/IMG_6852.jpeg" alt="상설전시실" loading="lazy"></figure>
     <p data-ko="건물은 지하 1층 수장고부터 5층 레지던시까지 여섯 개 층으로 구성됩니다." data-en="The building is organized into six levels, from the storage and archive on B1 to the residency on the 5th floor.">건물은 지하 1층 수장고부터 5층 레지던시까지 여섯 개 층으로 구성됩니다.</p>
+    <div class="bld" id="building">
+      <img class="bld-img" src="MMMAimg/IMG_3964.jpeg" alt="MESSMASS Museum of Art 건물 외관">
+      <span class="bld-band" data-f="5" style="top:15%;height:10%"></span>
+      <span class="bld-band" data-f="4" style="top:25%;height:20%"></span>
+      <span class="bld-band" data-f="3" style="top:45%;height:10%"></span>
+      <span class="bld-band" data-f="2" style="top:55%;height:14%"></span>
+      <span class="bld-band" data-f="1" style="top:69%;height:14%"></span>
+      <span class="bld-band" data-f="B1" style="top:84%;height:13%"></span>
+      <button type="button" class="fl" data-f="5" style="top:20%" aria-label="5F 아티스트 레지던시"><span class="k" data-ko="5F&emsp;아티스트 레지던시" data-en="5F&emsp;Artist Residency">5F&emsp;아티스트 레지던시</span><span class="r" data-ko="5F&emsp;옥상" data-en="5F&emsp;Rooftop">5F&emsp;옥상</span></button>
+      <button type="button" class="fl" data-f="4" style="top:36%" aria-label="4F 매표소 / 안내데스크 / 로비 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소"><span class="k" data-ko="4F&emsp;매표소 / 안내데스크 / 로비 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소" data-en="4F&emsp;Ticket Office / Information Desk / Lobby / Office / MMMA Art Shop / Special Exhibition Hall / All-gender Restroom / Water Fountain / Lockers">4F&emsp;매표소 / 안내데스크 / 로비 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소</span><span class="r" data-ko="4F&emsp;독립예술공간 메스매스" data-en="4F&emsp;Independent Art Space Messmass">4F&emsp;독립예술공간 메스매스</span></button>
+      <button type="button" class="fl" data-f="3" style="top:48.5%" aria-label="3F 다원공간"><span class="k" data-ko="3F&emsp;다원공간" data-en="3F&emsp;Multi-disciplinary Space">3F&emsp;다원공간</span><span class="r" data-ko="3F&emsp;당구장" data-en="3F&emsp;Billiard Hall">3F&emsp;당구장</span></button>
+      <button type="button" class="fl" data-f="2" style="top:62%" aria-label="2F 교육실 / 어린이 휴게실"><span class="k" data-ko="2F&emsp;교육실 / 어린이 휴게실" data-en="2F&emsp;Education Room / Children's Lounge">2F&emsp;교육실 / 어린이 휴게실</span><span class="r" data-ko="2F&emsp;태권도장" data-en="2F&emsp;Taekwondo Gym">2F&emsp;태권도장</span></button>
+      <button type="button" class="fl" data-f="1" style="top:77%" aria-label="1F 상설전시실 — 소장품전: 이정수 컬렉션【싱싱할인마트】"><span class="k" data-ko="1F&emsp;상설전시실 — 소장품전: 이정수 컬렉션【싱싱할인마트】" data-en="1F&emsp;Permanent Exhibition Hall — Collection: Lee Jeong-su Collection【Singsing Discount Mart】">1F&emsp;상설전시실 — 소장품전: 이정수 컬렉션【싱싱할인마트】</span><span class="r" data-ko="1F&emsp;싱싱할인마트 / 도도헤어" data-en="1F&emsp;Singsing Discount Mart / Dodo Hair">1F&emsp;싱싱할인마트 / 도도헤어</span></button>
+      <button type="button" class="fl" data-f="B1" style="top:91%" aria-label="B1F 수장고"><span class="k" data-ko="B1F&emsp;수장고" data-en="B1F&emsp;Storage">B1F&emsp;수장고</span><span class="r" data-ko="B1F&emsp;마트창고" data-en="B1F&emsp;Mart Warehouse">B1F&emsp;마트창고</span></button>
+    </div>
+    <p class="bld-hint" data-ko="각 층에 마우스를 올려(모바일에서는 눌러) 보세요." data-en="Hover over a floor (tap on mobile).">각 층에 마우스를 올려(모바일에서는 눌러) 보세요.</p>
     <a class="about-link" href="MMMA.notice.html#floor" data-ko="층별 안내 보기 →" data-en="View floor guide →">층별 안내 보기 →</a>
     </div>
 </section>
@@ -377,11 +414,11 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
       <li class="person"><span class="ph" aria-hidden="true">박</span><div><p class="pn" data-ko="박정아" data-en="Bahc Jung A">박정아</p><p class="pr" data-ko="기획 및 제작" data-en="Concept &amp; Production">기획 및 제작</p><p class="pb" data-ko="소개 문장을 한두 줄로 넣어 주세요." data-en="A one- or two-line bio goes here.">소개 문장을 한두 줄로 넣어 주세요.</p></div></li>
       <li class="person"><span class="ph" aria-hidden="true">J</span><div><p class="pn" data-ko="JINI KIM" data-en="JINI KIM">JINI KIM</p><p class="pr" data-ko="건축" data-en="Architecture">건축</p><p class="pb" data-ko="소개 문장을 한두 줄로 넣어 주세요." data-en="A one- or two-line bio goes here.">소개 문장을 한두 줄로 넣어 주세요.</p></div></li>
       <li class="person"><span class="ph" aria-hidden="true">메</span><div><p class="pn" data-ko="메스매스 MESS-MASS" data-en="Messmass">메스매스 MESS-MASS</p><p class="pr" data-ko="독립 예술공간 · 장소" data-en="Independent Art Space · Venue">독립 예술공간 · 장소</p><p class="pb" data-ko="소개 문장을 한두 줄로 넣어 주세요." data-en="A one- or two-line bio goes here.">소개 문장을 한두 줄로 넣어 주세요.</p></div></li>
-      <li class="person"><span class="ph" aria-hidden="true">김</span><div><p class="pn" data-ko="" data-en="Lee Jeong-su">김정민</p><p class="pr" data-ko="상설 소장품" data-en="Permanent Collection">포스터 디자인</p><p class="pb" data-ko="소개 문장을 한두 줄로 넣어 주세요." data-en="A one- or two-line bio goes here.">소개 문장을 한두 줄로 넣어 주세요.</p></div></li>
-      <li class="person"><span class="ph" aria-hidden="true">최</span><div><p class="pn" data-ko="유진정" data-en="Yoo Jin-jung">최정화</p><p class="pr" data-ko="개관식 · 아티스트토크" data-en="Opening &amp; Artist Talk">MI · AMU Design</p><p class="pb" data-ko="소개 문장을 한두 줄로 넣어 주세요." data-en="A one- or two-line bio goes here.">소개 문장을 한두 줄로 넣어 주세요.</p></div></li>
-      <li class="person"><span class="ph" aria-hidden="true">박</span><div><p class="pn" data-ko="강정석" data-en="Kang Jeong-seok">박주원</p><p class="pr" data-ko="리뷰 01" data-en="Review 01">시공 · 철거</p><p class="pb" data-ko="소개 문장을 한두 줄로 넣어 주세요." data-en="A one- or two-line bio goes here.">소개 문장을 한두 줄로 넣어 주세요.</p></div></li>
-      <li class="person"><span class="ph" aria-hidden="true">김</span><div><p class="pn" data-ko="김민관" data-en="Kim Min-gwan">김현승</p><p class="pr" data-ko="리뷰 02" data-en="Review 02">메이커 · 철거</p><p class="pb" data-ko="소개 문장을 한두 줄로 넣어 주세요." data-en="A one- or two-line bio goes here.">소개 문장을 한두 줄로 넣어 주세요.</p></div></li>
-      <li class="person"><span class="ph" aria-hidden="true">이</span><div><p class="pn" data-ko="이름" data-en="Name">이채린</p><p class="pr" data-ko="역할" data-en="Role">페인터</p><p class="pb" data-ko="소개 문장을 한두 줄로 넣어 주세요." data-en="A one- or two-line bio goes here.">소개 문장을 한두 줄로 넣어 주세요.</p></div></li>
+      <li class="person"><span class="ph" aria-hidden="true">김</span><div><p class="pn" data-ko="김정민" data-en="Kim Jeong-min">김정민</p><p class="pr" data-ko="포스터 디자인" data-en="Poster Design">포스터 디자인</p><p class="pb" data-ko="소개 문장을 한두 줄로 넣어 주세요." data-en="A one- or two-line bio goes here.">소개 문장을 한두 줄로 넣어 주세요.</p></div></li>
+      <li class="person"><span class="ph" aria-hidden="true">최</span><div><p class="pn" data-ko="최정화" data-en="Choi Jeong-hwa">최정화</p><p class="pr" data-ko="MI · AMU Design" data-en="MI · AMU Design">MI · AMU Design</p><p class="pb" data-ko="소개 문장을 한두 줄로 넣어 주세요." data-en="A one- or two-line bio goes here.">소개 문장을 한두 줄로 넣어 주세요.</p></div></li>
+      <li class="person"><span class="ph" aria-hidden="true">박</span><div><p class="pn" data-ko="박주원" data-en="Park Ju-won">박주원</p><p class="pr" data-ko="시공 · 철거" data-en="Construction · Demolition">시공 · 철거</p><p class="pb" data-ko="소개 문장을 한두 줄로 넣어 주세요." data-en="A one- or two-line bio goes here.">소개 문장을 한두 줄로 넣어 주세요.</p></div></li>
+      <li class="person"><span class="ph" aria-hidden="true">김</span><div><p class="pn" data-ko="김현승" data-en="Kim Hyeon-seung">김현승</p><p class="pr" data-ko="메이커 · 철거" data-en="Maker · Demolition">메이커 · 철거</p><p class="pb" data-ko="소개 문장을 한두 줄로 넣어 주세요." data-en="A one- or two-line bio goes here.">소개 문장을 한두 줄로 넣어 주세요.</p></div></li>
+      <li class="person"><span class="ph" aria-hidden="true">이</span><div><p class="pn" data-ko="이채린" data-en="Lee Chae-rin">이채린</p><p class="pr" data-ko="페인터" data-en="Painter">페인터</p><p class="pb" data-ko="소개 문장을 한두 줄로 넣어 주세요." data-en="A one- or two-line bio goes here.">소개 문장을 한두 줄로 넣어 주세요.</p></div></li>
     </ul>
   </div>
 </section>
@@ -418,7 +455,7 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
       <ul class="footer-links">
         <li><a href="MMMA_edu.html" data-ko="교육 프로그램" data-en="Education">교육 프로그램</a></li>
         <li><a href="#" data-ko="레지던시" data-en="Residency">레지던시</a></li>
-        <li><a href="#" data-ko="MMMA 아트샵" data-en="MMMA Art Shop">MMMA 아트샵</a></li>
+        <li><a href="MMMA_shop.html" data-ko="MMMA 아트샵" data-en="MMMA Art Shop">MMMA 아트샵</a></li>
         <li><a href="#" data-ko="후원" data-en="Support">후원</a></li>
       </ul>
     </div>
@@ -457,6 +494,20 @@ function closeMobileMenu() {
   document.getElementById('hamburger').classList.remove('open');
   document.body.style.overflow = '';
 }
+/* 건물 층별 안내: 호버/탭/포커스 시 실제 용도 공개 */
+(function(){
+  const bld=document.getElementById('building'); if(!bld) return;
+  const btns=[...bld.querySelectorAll('.fl')];
+  const band=f=>bld.querySelector('.bld-band[data-f="'+f+'"]');
+  function on(b,v){ b.classList.toggle('on',v); const x=band(b.dataset.f); if(x) x.classList.toggle('on',v); }
+  btns.forEach(b=>{
+    b.addEventListener('mouseenter',()=>{ if(matchMedia('(hover:hover)').matches) on(b,true); });
+    b.addEventListener('mouseleave',()=>{ if(matchMedia('(hover:hover)').matches) on(b,false); });
+    b.addEventListener('focus',()=>{ if(b.matches(':focus-visible')) on(b,true); });
+    b.addEventListener('blur',()=>on(b,false));
+    b.addEventListener('click',()=>{ if(!matchMedia('(hover:hover)').matches){ const v=!b.classList.contains('on'); btns.forEach(o=>on(o,false)); on(b,v);} });
+  });
+})();
 </script>
 </body>
 </html>
