@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>방문안내 : MESSMASS Museum of Art</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#000;--white:#fff;--gray:#6b6b6b;--line:#dcdcdc;--bg2:#f4f4f2;--serif:'Inter','Noto Sans KR',sans-serif;--sans:'Inter','Noto Sans KR',sans-serif;--hh:70vh}
+html{font-size:16px;scroll-behavior:smooth}
+body{background:#fff;color:#000;font-family:var(--sans);font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+/* top bar */
+.top-bar{background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:.35rem 2rem;font-size:.75rem}
+.top-bar-links{display:flex}
+.top-bar-item>a,.top-bar-right a{display:block;padding:.3rem .9rem .3rem 0;margin-right:.9rem;color:var(--gray);text-decoration:none;font-size:.75rem}
+.top-bar-right a{padding:0;margin:0}
+.top-bar-item>a:hover,.top-bar-right a:hover{color:#000;text-decoration:underline}
+.top-bar-right{display:flex;gap:1rem;align-items:center}
+.lang-btn{background:none;border:none;color:var(--gray);font-size:.75rem;cursor:pointer;font-family:var(--sans);padding:0}
+.lang-btn.active{color:#000;text-decoration:underline;text-underline-offset:3px}
+.lang-sep{color:var(--line);font-size:.7rem}
+/* header */
+header{background:#fff;border-bottom:1px solid #000;position:sticky;top:0;z-index:100}
+.nav-main{display:flex;align-items:center;padding:0 2rem;height:76px;gap:3rem}
+.logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
+.logo img{height:34px;width:auto;display:block}
+nav ul{display:flex;list-style:none;gap:.4rem}
+nav ul li a{display:flex;align-items:center;height:76px;padding:0 .9rem;font-size:1rem;font-weight:500;color:#000;text-decoration:none;border-bottom:3px solid transparent;transition:border-color .15s}
+nav ul li a:hover{border-bottom-color:#000}
+.nav-right{display:flex;margin-left:auto;flex-shrink:0}
+.btn-ticket{background:#000;color:#fff;font-size:.95rem;font-weight:500;padding:.75rem 1.8rem;text-decoration:none;transition:background .15s;white-space:nowrap}
+.btn-ticket:hover{background:#333}
+.hamburger{display:none;flex-direction:column;gap:6px;cursor:pointer;padding:.5rem;margin-left:auto;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:#000}
+.mobile-menu{display:none;flex-direction:column;background:#fff;border-top:1px solid var(--line)}
+.mobile-menu.open{display:flex}
+.mobile-menu>a{padding:1rem 1.5rem;font-size:1.1rem;font-weight:500;color:#000;text-decoration:none;border-bottom:1px solid var(--line)}
+.mobile-divider{height:8px;background:var(--bg2)}
+.mobile-menu>.mobile-util{color:var(--gray);font-size:.9rem;font-weight:400}
+/* hero: image on top, big type below */
+.hero-banner{position:relative;background:#fff;display:block;overflow:visible}
+.hero-slides{position:relative;height:var(--hh);background:#111}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s ease}
+.hero-slide.active{opacity:1}
+.hero-slide-dots{position:absolute;top:calc(var(--hh) - 2rem);right:2rem;display:flex;gap:.5rem;z-index:2}
+.hero-dot{width:28px;height:3px;background:rgba(255,255,255,.5);border:none;cursor:pointer;padding:0}
+.hero-dot.active{background:#fff}
+.hero-content{position:static;padding:2.5rem 2rem 4rem;color:#000;max-width:none;display:grid;grid-template-columns:1.3fr 1fr;gap:1rem 4rem;align-items:end}
+.hero-tag{grid-column:1/-1;font-size:.85rem;color:var(--gray);font-weight:500}
+.hero-title{font-size:clamp(2.6rem,7vw,6.5rem);font-weight:500;line-height:.98;letter-spacing:-.035em}
+.hero-sub{font-size:1.05rem;color:#222;line-height:1.6;max-width:none}
+.btn-more{display:inline-block;grid-column:2;justify-self:start;background:#000;color:#fff;font-size:.95rem;font-weight:500;padding:.8rem 1.8rem;text-decoration:none}
+.btn-more:hover{background:#333}
+/* architecture */
+#architecture{background:#fff;color:#000;border-top:1px solid #000}
+.arch-overlay{position:relative}
+.arch-hero-img{width:100%;height:70vh;object-fit:cover;display:block}
+.arch-overlay-text{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 60%);display:flex;align-items:flex-end;padding:2.5rem 2rem}
+.arch-overlay-text .arch-label{color:rgba(255,255,255,.8)}
+.arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;padding:5rem 2rem}
+.arch-col{padding:0}
+.arch-label{font-size:.85rem;font-weight:500;color:var(--gray);margin-bottom:1rem}
+.arch-heading{font-size:clamp(1.6rem,2.6vw,2.4rem);font-weight:500;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.5rem}
+.arch-body{font-size:1rem;line-height:1.75;color:#222}
+.arch-body+.arch-body{margin-top:1rem}
+.arch-interior-img{width:100%;height:60vh;object-fit:cover;display:block}
+/* sections */
+.section{padding:5rem 2rem}
+.section-header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #000;padding-bottom:1rem;margin-bottom:2.5rem}
+.section-title{font-size:clamp(1.8rem,3.5vw,3rem);font-weight:500;letter-spacing:-.03em;line-height:1}
+.section-more{font-size:.95rem;font-weight:500;color:#000;text-decoration:underline;text-underline-offset:4px}
+.section-more:hover{text-decoration-thickness:2px}
+.exhibit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3rem 2rem}
+.exhibit-card{text-decoration:none;color:#000;display:block}
+.exhibit-thumb{aspect-ratio:3/2;background:var(--bg2);margin-bottom:1.2rem;overflow:hidden}
+.exhibit-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;display:block}
+.exhibit-card:hover .exhibit-thumb img{transform:scale(1.03)}
+.exhibit-status{font-size:.8rem;font-weight:500;color:var(--gray);margin-bottom:.4rem}
+.exhibit-status.on{color:#000}
+.exhibit-status.on::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#000;margin-right:.5rem}
+.exhibit-title{font-size:clamp(1.3rem,2vw,1.8rem);font-weight:500;line-height:1.2;letter-spacing:-.02em;margin-bottom:.5rem}
+.exhibit-card:hover .exhibit-title{text-decoration:underline;text-underline-offset:4px}
+.exhibit-date{font-size:.95rem;color:var(--gray)}
+/* info */
+.info-banner{background:#fff;color:#000;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #000;border-bottom:1px solid #000}
+.info-item{padding:2.5rem 2rem;border-right:1px solid var(--line)}
+.info-item:last-child{border-right:none}
+.info-item-label{font-size:.85rem;font-weight:500;color:var(--gray);margin-bottom:.8rem}
+.info-item-value{font-size:1.4rem;line-height:1.3;font-weight:500;letter-spacing:-.02em}
+.info-item-note{font-size:.85rem;color:var(--gray);margin-top:.7rem}
+/* floor */
+.floor-section{background:var(--bg2);padding:5rem 2rem}
+.floor-grid{display:grid;grid-template-columns:260px 1fr;gap:4rem;margin-top:2.5rem}
+.floor-nav{display:flex;flex-direction:column;border-top:1px solid #000}
+.floor-btn{padding:1rem;font-size:1rem;border:none;border-bottom:1px solid var(--line);background:transparent;text-align:left;cursor:pointer;font-family:var(--sans);font-weight:500;display:flex;gap:1rem;color:#000}
+.floor-btn:hover{background:rgba(0,0,0,.05)}
+.floor-btn.active{background:#000;color:#fff}
+.floor-num{min-width:2.2rem}
+.floor-content{display:none}
+.floor-content.active{display:block}
+.floor-content-title{font-size:clamp(1.6rem,2.6vw,2.4rem);font-weight:500;letter-spacing:-.02em;margin-bottom:1.2rem;line-height:1.2}
+.floor-content-desc{font-size:1.05rem;line-height:1.7;color:#222;max-width:560px}
+/* collection */
+.collection-banner{background:#fff;color:#000;padding:6rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.collection-banner>div:last-child{color:#000!important;opacity:.07!important}
+.collection-label{font-size:.85rem;font-weight:500;color:var(--gray);margin-bottom:1rem}
+.collection-title{font-size:clamp(2rem,4.5vw,4rem);font-weight:500;line-height:1.05;letter-spacing:-.035em;margin-bottom:1.5rem}
+.collection-desc{font-size:1.05rem;color:#222;line-height:1.7;margin-bottom:2rem;max-width:560px}
+.btn-white{display:inline-block;background:#000;color:#fff;font-size:.95rem;font-weight:500;padding:.8rem 1.8rem;text-decoration:none}
+.btn-white:hover{background:#333}
+/* notice */
+.notice-section{background:#fff;padding:5rem 2rem;border-top:1px solid #000}
+.notice-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:2.5rem;max-width:780px}
+.notice-block+.notice-block{border-top:none}
+.notice-block{display:flex;flex-direction:column;border-top:1px solid #000}
+.notice-item{display:flex;gap:1.5rem;font-size:1rem;line-height:1.7;padding:1.1rem 0;border-bottom:1px solid var(--line);color:#111}
+.notice-num{color:var(--gray);min-width:1.6rem;font-size:.85rem;font-weight:500;padding-top:.2rem}
+/* footer */
+footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
+.footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid #333;margin-bottom:2rem}
+.footer-logo img{height:30px;width:auto;display:block;margin-bottom:1.5rem}
+.footer-addr{font-size:.9rem;line-height:1.8}
+.footer-col-title{font-size:.85rem;font-weight:500;color:#fff;margin-bottom:1rem}
+.footer-links{display:flex;flex-direction:column;gap:.6rem;list-style:none}
+.footer-links a{font-size:.95rem;color:rgba(255,255,255,.6);text-decoration:none}
+.footer-links a:hover{color:#fff;text-decoration:underline}
+.footer-bottom{display:flex;justify-content:space-between;font-size:.8rem;flex-wrap:wrap;gap:.5rem}
+/* modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:#fff;max-width:660px;width:92%;max-height:84vh;overflow-y:auto;padding:3rem;position:relative;border-top:6px solid #000}
+.modal-close{position:absolute;top:1.2rem;right:1.4rem;background:none;border:none;font-size:1.3rem;cursor:pointer;color:#000}
+.modal-title{font-size:1.7rem;font-weight:500;letter-spacing:-.02em;margin-bottom:1rem;padding-bottom:1.2rem;border-bottom:1px solid #000}
+.modal-sub{font-size:.95rem;color:var(--gray);margin-bottom:1.5rem;line-height:1.7}
+.modal-list{list-style:none;display:flex;flex-direction:column}
+.modal-list li{display:flex;gap:1.2rem;font-size:.95rem;line-height:1.7;padding:.9rem 0;border-bottom:1px solid var(--line);color:#111}
+.modal-list .n{color:var(--gray);min-width:1.4rem;font-size:.85rem;font-weight:500;padding-top:.15rem}
+/* responsive */
+@media(max-width:1024px){.footer-top{grid-template-columns:1fr 1fr}.collection-banner{grid-template-columns:1fr;gap:2rem}nav ul li a{padding:0 .6rem;font-size:.9rem}.hero-content{grid-template-columns:1fr}.btn-more{grid-column:1}}
+@media(max-width:900px){.info-banner{grid-template-columns:1fr 1fr}.info-item{border-bottom:1px solid var(--line)}.info-item:nth-child(odd){border-right:1px solid var(--line)}.info-item:nth-child(even){border-right:none}.floor-grid{grid-template-columns:200px 1fr;gap:2rem}.arch-grid{grid-template-columns:1fr;gap:3rem}}
+@media(max-width:640px){:root{--hh:56vh}.hamburger{display:flex}.nav-main{padding:0 1.2rem;height:64px}.logo img{height:28px}.hero-slide-dots{right:1.2rem}.hero-content{padding:1.8rem 1.2rem 3rem}.hero-sub{font-size:.95rem}.section,.floor-section,.notice-section{padding:3.5rem 1.2rem}.collection-banner{padding:4rem 1.2rem}.exhibit-grid{grid-template-columns:1fr}.info-item{padding:1.8rem 1.2rem}.info-item-value{font-size:1.15rem}.floor-grid{grid-template-columns:1fr}.floor-nav{flex-direction:row;flex-wrap:wrap;gap:.4rem;border-top:none;margin-bottom:1.5rem}.floor-btn{border:1px solid var(--line);font-size:.85rem;padding:.5rem .8rem}.notice-grid{grid-template-columns:1fr;gap:0}.notice-block+.notice-block{border-top:none}footer{padding:3rem 1.2rem 2rem}.footer-top{grid-template-columns:1fr;gap:2rem}.footer-bottom{flex-direction:column}.arch-grid{padding:3rem 1.2rem}.arch-overlay-text{padding:1.5rem 1.2rem}.arch-hero-img{height:50vh}.arch-interior-img{height:40vh}.modal{padding:2.2rem 1.4rem}}
+
+/* announcement bar */
+.announce{background:#000;color:#fff;display:flex;justify-content:center;align-items:center;gap:1rem;padding:.7rem 3rem;font-size:.9rem;position:relative;text-align:center}
+.announce.hide{display:none}
+.announce strong{font-weight:600;letter-spacing:.08em;padding:.1rem .55rem;background:#fff;color:#000;font-size:.75rem}
+.announce a{color:#fff;text-underline-offset:3px;font-weight:500}
+.announce-close{position:absolute;right:1rem;top:50%;transform:translateY(-50%);background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;padding:.3rem .5rem}
+/* cookie banner */
+.cookie{position:fixed;left:1.5rem;right:1.5rem;bottom:1.5rem;z-index:10000;background:#fff;border:1px solid #000;box-shadow:0 8px 30px rgba(0,0,0,.2);padding:1.4rem 1.8rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;max-width:1100px;margin:0 auto;transform:translateY(140%);transition:transform .35s ease}
+.cookie.show{transform:none}
+.cookie-text{font-size:.9rem;line-height:1.6;color:#111}
+.cookie-text a{font-weight:500;text-underline-offset:3px}
+.cookie-btns{display:flex;gap:.6rem;flex-shrink:0}
+.cookie-btns button{font-family:var(--sans);font-size:.9rem;font-weight:500;padding:.7rem 1.5rem;cursor:pointer;border:1px solid #000}
+.cookie-accept{background:#000;color:#fff}
+.cookie-accept:hover{background:#333}
+.cookie-decline{background:#fff;color:#000}
+.cookie-decline:hover{background:var(--bg2)}
+@media(max-width:640px){.announce{padding:.7rem 2.6rem .7rem 1rem;font-size:.8rem;flex-direction:column;gap:.3rem}.cookie{left:.7rem;right:.7rem;bottom:.7rem;flex-direction:column;align-items:stretch;gap:1rem;padding:1.1rem}.cookie-btns button{flex:1}}
+
+/* hamburger-only navigation */
+.nav-main{gap:1rem}
+.nav-right{margin-left:auto}
+.hamburger{display:flex;margin-left:.4rem}
+.hamburger span{transition:transform .2s,opacity .2s}
+.hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.mobile-menu{position:absolute;top:100%;left:0;right:0;height:calc(100vh - 76px);height:calc(100dvh - 76px);overflow-y:auto;padding:2.5rem 2rem;border-top:1px solid #000}
+.mobile-menu>a{font-size:clamp(1.9rem,4vw,3.2rem);font-weight:500;letter-spacing:-.03em;line-height:1.15;padding:.55rem 0;border-bottom:none}
+.mobile-menu>a:hover{text-decoration:underline;text-underline-offset:6px}
+.mobile-menu>.mobile-util{font-size:1.05rem;letter-spacing:0;padding:.4rem 0;font-weight:400}
+.mobile-divider{height:1px;background:var(--line);margin:1.5rem 0}
+.mobile-menu>div[style]{padding:1rem 0!important;border-bottom:none!important}
+@media(max-width:640px){
+  .mobile-menu{height:calc(100vh - 64px);height:calc(100dvh - 64px);padding:1.8rem 1.2rem}
+  .btn-ticket{padding:.6rem 1rem;font-size:.85rem}
+}
+
+.about-hero{padding:4rem 2rem 3rem;border-bottom:1px solid #000}
+.about-crumb{font-size:.85rem;color:var(--gray);font-weight:500;margin-bottom:1.5rem}
+.about-hero h1{font-size:clamp(2.8rem,8vw,7rem);font-weight:500;letter-spacing:-.04em;line-height:1}
+.about-note{margin-top:2.5rem;padding:1.2rem 1.5rem;border:1px solid #000;font-size:.95rem;line-height:1.7;max-width:760px}
+.about-sec{display:grid;grid-template-columns:260px 1fr;gap:3rem;padding:4.5rem 2rem;border-bottom:1px solid var(--line)}
+.about-sec>h2{font-size:1.1rem;font-weight:500}
+.about-body p{font-size:1.05rem;line-height:1.85;color:#111;max-width:780px}
+.about-body p+p{margin-top:1.3rem}
+.about-body .lead{font-size:clamp(1.35rem,2.2vw,1.85rem);line-height:1.5;letter-spacing:-.015em}
+.about-values{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.about-values>div{border-top:2px solid #000;padding-top:1.2rem}
+.about-values h3{font-size:1.5rem;font-weight:500;letter-spacing:-.02em;margin-bottom:.3rem}
+.about-values .sub{font-size:.85rem;color:var(--gray);font-weight:500;margin-bottom:.8rem}
+.about-values p{font-size:.98rem;line-height:1.7}
+.about-mi{background:var(--bg2);display:flex;justify-content:center;align-items:center;padding:4.5rem 2rem;margin-top:2rem}
+.about-mi img{height:56px;width:auto;display:block}
+.about-imgs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}
+.about-imgs img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.about-link{display:inline-block;margin-top:1.8rem;font-weight:500;text-underline-offset:4px}
+.credits{list-style:none;border-top:1px solid #000;max-width:780px}
+.credits li{display:grid;grid-template-columns:200px 1fr;gap:1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line);font-size:1rem;line-height:1.6}
+.credits .r{color:var(--gray);font-size:.9rem;font-weight:500}
+@media(max-width:900px){.about-sec{grid-template-columns:1fr;gap:1.5rem}.about-values{grid-template-columns:1fr}}
+@media(max-width:640px){.about-hero{padding:2.5rem 1.2rem 2rem}.about-sec{padding:3rem 1.2rem}.about-imgs{grid-template-columns:1fr}.credits li{grid-template-columns:1fr;gap:.2rem}.about-mi{padding:3rem 1rem}}
+
+a.ex-tab{text-decoration:none;display:inline-block}
+.about-sec[id]{scroll-margin-top:90px}
+.visit-map{width:100%;height:380px;border:0;display:block;margin-bottom:1.8rem;background:var(--bg2)}
+.faq{max-width:780px;border-top:1px solid #000}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:1.15rem 0;font-weight:500;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:'–'}
+.faq .a{padding:0 0 1.3rem;font-size:1rem;line-height:1.8;color:#111;max-width:680px}
+.visit-p{font-size:1rem;line-height:1.8;color:#111;max-width:780px;margin-top:1.3rem}
+
+.fee-wrap{overflow-x:auto;margin-top:.8rem;max-width:780px}
+.fee-table{width:100%;border-collapse:collapse;font-size:.98rem;line-height:1.6}
+.fee-table th{text-align:left;font-weight:500;color:var(--gray);font-size:.9rem;padding:.8rem 1rem .8rem 0;border-top:2px solid #000;border-bottom:1px solid #000}
+.fee-table td{padding:1rem 1rem 1rem 0;border-bottom:1px solid var(--line);vertical-align:top;color:#111}
+.fee-table td[rowspan]{font-weight:500;width:26%;border-right:1px solid var(--line);padding-right:1rem}
+.fee-table td:not([rowspan]){padding-left:1rem}
+.fee-table td.fee{padding-left:0}
+.fee-table .fee{white-space:nowrap;font-weight:500;text-align:right;padding-right:0}
+.fee-table th:last-child{text-align:right;padding-right:0}
+.visit-list{margin:1.8rem 0 0 1.1rem;max-width:780px;font-size:1rem;line-height:1.8;color:#111}
+.visit-list li+li{margin-top:.5rem}
+@media(max-width:640px){.fee-table{font-size:.9rem;min-width:520px}}
+
+
+.fac{display:grid;grid-template-columns:1.1fr 1fr;gap:2.2rem;padding:2.2rem 0;border-top:1px solid var(--line);align-items:start;max-width:980px}
+.fac:first-child{border-top:1px solid #000}
+.fac-floor{font-size:.85rem;color:var(--gray);font-weight:500;margin-bottom:.6rem}
+.fac h3{font-size:clamp(1.3rem,2vw,1.6rem);font-weight:500;letter-spacing:-.02em;line-height:1.25;margin-bottom:.9rem}
+.fac-txt p:not(.fac-floor){font-size:1rem;line-height:1.8;color:#111;max-width:none}
+.fac-txt p+p{margin-top:1rem}
+@media(max-width:760px){.fac{grid-template-columns:1fr;gap:1.2rem}}
+
+/* floor map */
+.floor-map{margin:0 0 2.5rem;max-width:980px}
+.floor-map img{display:block;width:100%;height:auto;background:none}
+/* facility slider */
+.slider{position:relative;aspect-ratio:3/2;background:var(--bg2);overflow:hidden}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide.ph{display:flex;align-items:center;justify-content:center;color:#b0b0b0;font-size:.8rem;font-weight:500;letter-spacing:.14em}
+.sl-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:none;background:rgba(255,255,255,.92);color:#000;font-size:1.5rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;font-family:var(--sans)}
+.sl-btn:hover{background:#000;color:#fff}
+.sl-btn.prev{left:.7rem}
+.sl-btn.next{right:.7rem}
+.sl-count{position:absolute;top:.7rem;right:.7rem;background:rgba(0,0,0,.72);color:#fff;font-size:.75rem;font-weight:500;padding:.2rem .6rem;z-index:2}
+.sl-dots{position:absolute;left:0;right:0;bottom:.8rem;display:flex;justify-content:center;gap:.45rem;z-index:2}
+.sl-dots button{width:7px;height:7px;border-radius:50%;border:none;padding:0;background:rgba(255,255,255,.55);cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.sl-dots button.on{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.slider.single .sl-btn,.slider.single .sl-dots,.slider.single .sl-count{display:none}
+@media(max-width:640px){.sl-btn{width:36px;height:36px;font-size:1.3rem}}
+
+/* ---- 탭 버튼 ---- */
+.ex-tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.5rem}
+a.ex-tab{display:inline-block;font-family:var(--sans);font-size:.95rem;font-weight:500;padding:.65rem 1.3rem;border:1px solid #000;background:#fff;color:#000;text-decoration:none;transition:background .15s,color .15s}
+a.ex-tab:hover{background:#000;color:#fff}
+/* ---- 반응형 보강 ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.about-body,.fac>*{min-width:0}
+.fee-wrap{-webkit-overflow-scrolling:touch}
+.slides{overscroll-behavior-x:contain}
+.logo{min-width:0}
+.logo img{max-width:100%}
+.floor-map a{display:block}
+@media(max-width:900px){.about-sec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  .ex-tabs{gap:.4rem;margin-top:2rem}
+  a.ex-tab{font-size:.85rem;padding:.55rem .9rem}
+  .visit-map{height:280px}
+  .about-note{font-size:.9rem;padding:1rem 1.1rem}
+  .fac{padding:1.6rem 0}
+  .about-link{margin-top:1.4rem}
+  .faq summary{font-size:1rem}
+  .floor-map{margin-bottom:1.8rem}
+}
+@media(max-width:380px){
+  .nav-main{padding:0 .9rem}
+  .logo img{height:24px}
+  .btn-ticket{padding:.5rem .7rem;font-size:.8rem}
+  .about-hero h1{font-size:2.4rem}
+}
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<header>
+  <div class="nav-main">
+    <a href="MMMA.html" class="logo">
+      <img src="MMMAimg/logo.png" alt="MESSMASS Museum of Art">
+    </a>
+    <div class="nav-right">
+      <a href="MMMA.html#ticket" class="btn-ticket" data-ko="예매 / 예약" data-en="Tickets">예매 / 예약</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="MMMA_notice.html" onclick="closeMobileMenu()" data-ko="방문 안내" data-en="Visitor Info">방문 안내</a>
+    <a href="MMMA_real.html" onclick="closeMobileMenu()" data-ko="전시" data-en="Exhibition">전시</a>
+    <a href="MMMA_info.html" onclick="closeMobileMenu()" data-ko="미술관 소개" data-en="About Us">미술관 소개</a>
+    <a href="MMMA_edu.html" onclick="closeMobileMenu()" data-ko="교육" data-en="Education">교육</a>
+    <a href="MMMA_res.html" onclick="closeMobileMenu()" data-ko="연구" data-en="Research">연구</a>
+    <a href="MMMA_shop.html" onclick="closeMobileMenu()" data-ko="MMMA 아트샵" data-en="MMMA Art shop">MMMA 아트샵</a>
+    <div class="mobile-divider"></div>
+    <a href="https://www.artscene.co.kr/2100" target="_blank" class="mobile-util" onclick="closeMobileMenu()" data-ko="보도자료" data-en="Press">보도자료</a>
+    <a href="MMMA.html#ticket" class="mobile-util" data-ko="관람료 안내" data-en="Admission">관람료 안내</a>
+    <a href="MMMA.html#guide" class="mobile-util" data-ko="예매 / 예약" data-en="Tickets">예매 / 예약</a>
+    <div style="display:flex;gap:1rem;padding:.9rem 2rem;border-bottom:1px solid var(--line);">
+      <button class="lang-btn active" onclick="setLang('ko')" style="color:var(--black)">KO</button>
+      <span style="color:#ccc;font-size:.6rem">|</span>
+      <button class="lang-btn" onclick="setLang('en')" style="color:var(--black)">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="about-hero">
+  <p class="about-crumb" data-ko="메스매스 뮤지엄 / 방문안내" data-en="Messmass Museum / Visit">메스매스 뮤지엄 / 방문안내</p>
+  <h1 data-ko="방문안내" data-en="Visit">방문안내</h1>
+  <div class="about-note" data-ko="이 웹사이트는 2026년 2월 서울 도봉구에서 개최된 전시 《메스매스 뮤지엄》의 아카이브입니다. 현재 운영 중인 미술관의 공식 안내가 아닙니다." data-en="This website is an archive of the exhibition 《Messmass Museum of Art》, held in February 2026 in Dobong-gu, Seoul. It is not official information for a currently operating museum.">이 웹사이트는 2026년 2월 서울 도봉구에서 개최된 전시 《메스매스 뮤지엄》의 아카이브입니다. 현재 운영 중인 미술관의 공식 안내가 아닙니다.</div>
+  <div class="ex-tabs"><a class="ex-tab" href="#hours" data-ko="관람 시간" data-en="Hours">관람 시간</a><a class="ex-tab" href="#fees" data-ko="관람 요금" data-en="Admission">관람 요금</a><a class="ex-tab" href="#directions" data-ko="오시는 길" data-en="Directions">오시는 길</a><a class="ex-tab" href="#floor" data-ko="층별 안내" data-en="Floors">층별 안내</a><a class="ex-tab" href="#amenities" data-ko="편의시설" data-en="Facilities">편의시설</a><a class="ex-tab" href="#notice" data-ko="이용 안내" data-en="Visitor Guide">이용 안내</a><a class="ex-tab" href="#faq" data-ko="자주하는 질문" data-en="FAQ">자주하는 질문</a></div>
+</section>
+<section class="about-sec" id="hours">
+  <h2 data-ko="관람 시간" data-en="Hours">관람 시간</h2>
+  <div class="about-body"><ul class="credits"><li><span class="r" data-ko="관람 시간" data-en="Hours">관람 시간</span><span data-ko="화요일–일요일, 13:00–19:30" data-en="Tuesday–Sunday, 13:00–19:30">화요일–일요일, 13:00–19:30</span></li><li><span class="r" data-ko="입장 마감" data-en="Last entry">입장 마감</span><span data-ko="종료 1분 전까지" data-en="Up to 1 minute before closing">종료 1분 전까지</span></li><li><span class="r" data-ko="상설전시실" data-en="Permanent Hall">상설전시실</span><span data-ko="매일 9:00–22:30" data-en="Daily 9:00–22:30">매일 9:00–22:30</span></li><li><span class="r" data-ko="휴관일" data-en="Closed">휴관일</span><span data-ko="매주 월요일 (상설전시실은 휴관 없음)" data-en="Mondays (the Permanent Hall never closes)">매주 월요일 (상설전시실은 휴관 없음)</span></li></ul></div>
+</section>
+<section class="about-sec" id="fees">
+  <h2 data-ko="관람 요금" data-en="Admission">관람 요금</h2>
+  <div class="about-body"><ul class="credits"><li><span class="r" data-ko="무료" data-en="Free">무료</span><span data-ko="MMMA 일반 관람 · 상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】" data-en="General admission · Permanent Hall — Lee Jeong-su Collection">MMMA 일반 관람 · 상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】</span></li><li><span class="r" data-ko="유료&lt;br&gt;20,000원" data-en="Paid&lt;br&gt;20,000 KRW">유료<br>20,000원</span><span data-ko="아래 표의 유료관람 대상자" data-en="Paid visitors listed in the table below">아래 표의 유료관람 대상자</span></li></ul><p class="visit-p" style="font-weight:500;margin-top:2.2rem" data-ko="유료관람 대상자" data-en="Paid visitors">유료관람 대상자</p>
+<div class="fee-wrap"><table class="fee-table"><thead><tr><th data-ko="구분" data-en="Category">구분</th><th data-ko="대상" data-en="Eligible visitors">대상</th><th data-ko="요금" data-en="Fee">요금</th></tr></thead><tbody><tr><td rowspan="2" data-ko="문화행정 · 재단" data-en="Cultural administration &amp; foundations">문화행정 · 재단</td><td data-ko="문화체육관광부 및 한국예술위원회 소속 및 관계자" data-en="Staff and affiliates of the Ministry of Culture and the Arts Council Korea">문화체육관광부 및 한국예술위원회 소속 및 관계자</td><td class="fee" data-ko="20,000원" data-en="20,000 KRW">20,000원</td></tr><tr><td data-ko="서울문화재단 및 삼성 등 각종 문화재단 소속 및 관계자" data-en="Staff and affiliates of Seoul Foundation for Arts and Culture, Samsung, and other cultural foundations">서울문화재단 및 삼성 등 각종 문화재단 소속 및 관계자</td><td class="fee" data-ko="20,000원" data-en="20,000 KRW">20,000원</td></tr><tr><td rowspan="1" data-ko="해외 미술상 수상자" data-en="International art award recipients">해외 미술상 수상자</td><td data-ko="터너 프라이즈 / 휴고 보스 / 베니스 비엔날레 황금사자상 등 해외 미술상 수상자" data-en="Recipients of the Turner Prize, Hugo Boss Prize, Venice Biennale Golden Lion, and other international art awards">터너 프라이즈 / 휴고 보스 / 베니스 비엔날레 황금사자상 등 해외 미술상 수상자</td><td class="fee" data-ko="20,000원" data-en="20,000 KRW">20,000원</td></tr><tr><td rowspan="1" data-ko="국내 미술상 수상자" data-en="Domestic art award recipients">국내 미술상 수상자</td><td data-ko="올해의 작가상 / 이달의 작가상 / 오늘의 작가상 / 송은미술대상 / 에르메스 미술상 등 국내 미술상 수상자" data-en="Recipients of Artist of the Year, Songeun Art Award, Hermès Foundation Art Award Korea, and other domestic art awards">올해의 작가상 / 이달의 작가상 / 오늘의 작가상 / 송은미술대상 / 에르메스 미술상 등 국내 미술상 수상자</td><td class="fee" data-ko="20,000원" data-en="20,000 KRW">20,000원</td></tr><tr><td rowspan="2" data-ko="재산 · 소득" data-en="Property &amp; income">재산 · 소득</td><td data-ko="다주택자" data-en="Multi-property owners">다주택자</td><td class="fee" data-ko="20,000원" data-en="20,000 KRW">20,000원</td></tr><tr><td data-ko="연 소득이 1055만원의 500%를 상회하는 자" data-en="Individuals with annual income exceeding 500% of 10.55 million KRW">연 소득이 1055만원의 500%를 상회하는 자</td><td class="fee" data-ko="20,000원" data-en="20,000 KRW">20,000원</td></tr><tr><td rowspan="2" data-ko="기타" data-en="Others">기타</td><td data-ko="예술인 패스 소지자" data-en="Holders of the Artist Pass">예술인 패스 소지자</td><td class="fee" data-ko="20,000원" data-en="20,000 KRW">20,000원</td></tr><tr><td data-ko="방탄소년단 RM, 널 위한 문화예술 등 팔로워 10만명 이상 보유한 예술애호가" data-en="Art enthusiasts with over 100,000 followers, such as BTS RM and Art for You">방탄소년단 RM, 널 위한 문화예술 등 팔로워 10만명 이상 보유한 예술애호가</td><td class="fee" data-ko="20,000원" data-en="20,000 KRW">20,000원</td></tr></tbody></table></div><ul class="visit-list"><li data-ko="유료관람 대상자는 안내 데스크에서 명함 또는 증빙자료를 제시해 주시기 바랍니다." data-en="Paid visitors are asked to present a business card or supporting documentation at the information desk.">유료관람 대상자는 안내 데스크에서 명함 또는 증빙자료를 제시해 주시기 바랍니다.</li><li data-ko="위 표에 해당하지 않는 분은 무료로 관람하실 수 있습니다." data-en="Visitors not listed in the table above may enter free of charge.">위 표에 해당하지 않는 분은 무료로 관람하실 수 있습니다.</li><li data-ko="상설전시실은 휴관 없이 매일 9:00–22:30 운영합니다." data-en="The Permanent Hall is open daily, 9:00–22:30, without closure.">상설전시실은 휴관 없이 매일 9:00–22:30 운영합니다.</li></ul></div>
+</section>
+<section class="about-sec" id="directions">
+  <h2 data-ko="오시는 길" data-en="Directions">오시는 길</h2>
+  <div class="about-body"><iframe class="visit-map" src="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%EC%8B%9C+%EB%8F%84%EB%B4%89%EA%B5%AC+%EB%8F%84%EB%B4%89%EB%A1%9C169%EB%82%98%EA%B8%B8+32&output=embed" title="MMMA map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><ul class="credits"><li><span class="r" data-ko="주소" data-en="Address">주소</span><span data-ko="서울시 도봉구 도봉로169나길 32, 메스매스 뮤지엄" data-en="32 Dobongro 169na-gil, Dobong-gu, Seoul — Messmass Museum">서울시 도봉구 도봉로169나길 32, 메스매스 뮤지엄</span></li><li><span class="r" data-ko="전화" data-en="Tel">전화</span><span data-ko="010-3165-5880" data-en="010-3165-5880">010-3165-5880</span></li><li><span class="r" data-ko="이메일" data-en="Email">이메일</span><span data-ko="bahcjunga@gmail.com" data-en="bahcjunga@gmail.com">bahcjunga@gmail.com</span></li></ul></div>
+</section>
+<section class="about-sec" id="floor">
+  <h2 data-ko="층별 안내" data-en="Floor Guide">층별 안내</h2>
+  <div class="about-body"><figure class="floor-map"><a href="MMMAimg/floor-map.png" target="_blank" rel="noopener"><img src="MMMAimg/floor-map.png" alt="MMMA 층별 안내 지도" loading="lazy" decoding="async"></a></figure><ul class="credits"><li><span class="r" data-ko="B1" data-en="B1">B1</span><span data-ko="수장고 / 아카이브 — 외부에 개방하고 있지 않습니다." data-en="Storage / Archives — not open to the public.">수장고 / 아카이브 — 외부에 개방하고 있지 않습니다.</span></li><li><span class="r" data-ko="1F" data-en="1F">1F</span><span data-ko="상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】" data-en="Permanent Exhibition Hall — Lee Jeong-su Collection">상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】</span></li><li><span class="r" data-ko="2F" data-en="2F">2F</span><span data-ko="교육실 / 어린이 휴게실" data-en="Education Center / Kids Room">교육실 / 어린이 휴게실</span></li><li><span class="r" data-ko="3F" data-en="3F">3F</span><span data-ko="다원공간" data-en="Multi-Project Hall">다원공간</span></li><li><span class="r" data-ko="4F" data-en="4F">4F</span><span data-ko="매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소" data-en="Ticket / Information Desk / Office / MMMA Art Shop / Project Hall / All-Gender Restroom / Water Station / Locker Room">매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소</span></li><li><span class="r" data-ko="5F" data-en="5F">5F</span><span data-ko="레지던시 — 작가 거주 공간입니다. 올라가지 마세요." data-en="Residency — artist living space. Do not go up.">레지던시 — 작가 거주 공간입니다. 올라가지 마세요.</span></li></ul><a class="about-link" href="MMMA_info.html#building" data-ko="층별 안내 자세히 보기 →" data-en="Floor guide in detail →">층별 안내 자세히 보기 →</a></div>
+</section>
+<section class="about-sec" id="amenities">
+  <h2 data-ko="편의시설" data-en="Facilities">편의시설</h2>
+  <div class="about-body">
+    <article class="fac">
+      <!-- 사진 추가: 아래 .slides 안에 <div class="slide"><img src="이미지주소" alt=""></div> 한 줄을 복사해 넣으면 슬라이드가 늘어납니다 -->
+      <div class="slider" data-slider role="group" aria-label="안내데스크">
+        <div class="slides" tabindex="0">
+          <div class="slide"><img src="MMMAimg/desk-1.jpg" alt="안내데스크"></div>
+          <div class="slide"><img src="MMMAimg/desk-2.jpg" alt="안내데스크" loading="lazy" decoding="async"></div>
+          <div class="slide"><img src="MMMAimg/desk-3.jpg" alt="안내데스크" loading="lazy" decoding="async"></div>
+          <div class="slide"><img src="MMMAimg/desk-4.jpg" alt="안내데스크" loading="lazy" decoding="async"></div>
+        </div>
+        <button class="sl-btn prev" type="button" aria-label="이전 사진">‹</button>
+        <button class="sl-btn next" type="button" aria-label="다음 사진">›</button>
+        <div class="sl-count"></div>
+        <div class="sl-dots"></div>
+      </div>
+      <div class="fac-txt">
+        <p class="fac-floor" data-ko="4F" data-en="4F">4F</p>
+        <h3 data-ko="매표소 · 안내데스크" data-en="Ticket Office &amp; Information Desk">매표소 · 안내데스크</h3>
+        <p data-ko="매표 및 안내를 위한 데스크입니다." data-en="A desk for ticketing and information.">매표 및 안내를 위한 데스크입니다.</p>
+      </div>
+    </article>
+    <article class="fac">
+      <!-- 사진 추가: 아래 .slides 안에 <div class="slide"><img src="이미지주소" alt=""></div> 한 줄을 복사해 넣으면 슬라이드가 늘어납니다 -->
+      <div class="slider" data-slider role="group" aria-label="MMMA 아트샵">
+        <div class="slides" tabindex="0">
+          <div class="slide"><img src="MMMAimg/shop-interior.jpg" alt="MMMA 아트샵" loading="lazy" decoding="async"></div>
+        </div>
+        <button class="sl-btn prev" type="button" aria-label="이전 사진">‹</button>
+        <button class="sl-btn next" type="button" aria-label="다음 사진">›</button>
+        <div class="sl-count"></div>
+        <div class="sl-dots"></div>
+      </div>
+      <div class="fac-txt">
+        <p class="fac-floor" data-ko="4F" data-en="4F">4F</p>
+        <h3 data-ko="MMMA 아트샵" data-en="MMMA Art Shop">MMMA 아트샵</h3>
+        <p data-ko="MMMA 아트샵은 4층에 있습니다." data-en="The MMMA Art Shop is on the 4th floor.">MMMA 아트샵은 4층에 있습니다.</p><a class="about-link" href="MMMA_shop.html" data-ko="온라인 스토어 바로가기 →" data-en="Go to the online store →">온라인 스토어 바로가기 →</a>
+      </div>
+    </article>
+    <article class="fac">
+      <!-- 사진 추가: 아래 .slides 안에 <div class="slide"><img src="이미지주소" alt=""></div> 한 줄을 복사해 넣으면 슬라이드가 늘어납니다 -->
+      <div class="slider" data-slider role="group" aria-label="물품보관소">
+        <div class="slides" tabindex="0">
+          <div class="slide"><img src="MMMAimg/locker-1.jpg" alt="물품보관소"></div>
+          <div class="slide"><img src="MMMAimg/locker-2.jpg" alt="물품보관소" loading="lazy" decoding="async"></div>
+          <div class="slide"><img src="MMMAimg/locker-3.jpg" alt="물품보관소" loading="lazy" decoding="async"></div>
+          <div class="slide"><img src="MMMAimg/locker-4.jpg" alt="물품보관소" loading="lazy" decoding="async"></div>
+          <div class="slide"><img src="MMMAimg/locker-rules.png" alt="물품보관소" loading="lazy" decoding="async"></div>
+        </div>
+        <button class="sl-btn prev" type="button" aria-label="이전 사진">‹</button>
+        <button class="sl-btn next" type="button" aria-label="다음 사진">›</button>
+        <div class="sl-count"></div>
+        <div class="sl-dots"></div>
+      </div>
+      <div class="fac-txt">
+        <p class="fac-floor" data-ko="4F" data-en="4F">4F</p>
+        <h3 data-ko="물품보관소" data-en="Locker Room">물품보관소</h3>
+        <p data-ko="부피가 큰 소지품은 4층 물품보관소 락커에 보관하십시오. 락커 사용법은 물품보관소 벽에 붙은 설명을 참조하십시오. 한국어 설명이 어렵다면 영문 설명을 참조하십시오." data-en="Please store large items in the lockers in the 4F locker room. For how to use them, see the instructions posted on the wall. If the Korean instructions are difficult, refer to the English ones.">부피가 큰 소지품은 4층 물품보관소 락커에 보관하십시오. 락커 사용법은 물품보관소 벽에 붙은 설명을 참조하십시오. 한국어 설명이 어렵다면 영문 설명을 참조하십시오.</p>
+      </div>
+    </article>
+    <article class="fac">
+      <!-- 사진 추가: 아래 .slides 안에 <div class="slide"><img src="MMMAimg/fountain.jpg" alt=""></div> 한 줄을 복사해 넣으면 슬라이드가 늘어납니다 -->
+      <div class="slider" data-slider role="group" aria-label="음수대">
+        <div class="slides" tabindex="0">
+          <div class="slide"><img src="MMMAimg/fountain.jpg" alt=""></div>
+        </div>
+        <button class="sl-btn prev" type="button" aria-label="이전 사진">‹</button>
+        <button class="sl-btn next" type="button" aria-label="다음 사진">›</button>
+        <div class="sl-count"></div>
+        <div class="sl-dots"></div>
+      </div>
+      <div class="fac-txt">
+        <p class="fac-floor" data-ko="4F" data-en="4F">4F</p>
+        <h3 data-ko="음수대" data-en="Water Station">음수대</h3>
+        <p data-ko="4층에 음수대가 있습니다. 음수대의 물은 수소 원자 둘과 산소 원자 하나로 구성되어 있으며 절대적으로 매우 안전한 물입니다. 정말입니다. 안심하세요." data-en="A water station is on the 4th floor. The water is composed of two hydrogen atoms and one oxygen atom and is absolutely very safe. Really. Please be reassured.">4층에 음수대가 있습니다. 음수대의 물은 수소 원자 둘과 산소 원자 하나로 구성되어 있으며 절대적으로 매우 안전한 물입니다. 정말입니다. 안심하세요.</p>
+      </div>
+    </article>
+    <article class="fac">
+      <!-- 사진 추가: 아래 .slides 안에 <div class="slide"><img src="이미지주소" alt=""></div> 한 줄을 복사해 넣으면 슬라이드가 늘어납니다 -->
+      <div class="slider" data-slider role="group" aria-label="성중립화장실">
+        <div class="slides" tabindex="0">
+          <div class="slide"><img src="MMMAimg/restroom-1.jpg" alt="성중립화장실"></div>
+          <div class="slide"><img src="MMMAimg/restroom-2.jpg" alt="성중립화장실" loading="lazy" decoding="async"></div>
+          <div class="slide"><img src="MMMAimg/restroom-3.jpg" alt="성중립화장실" loading="lazy" decoding="async"></div>
+    
+        </div>
+        <button class="sl-btn prev" type="button" aria-label="이전 사진">‹</button>
+        <button class="sl-btn next" type="button" aria-label="다음 사진">›</button>
+        <div class="sl-count"></div>
+        <div class="sl-dots"></div>
+      </div>
+      <div class="fac-txt">
+        <p class="fac-floor" data-ko="4F" data-en="4F">4F</p>
+        <h3 data-ko="성중립화장실" data-en="All-Gender Restroom">성중립화장실</h3>
+        <p data-ko="4층에 성중립화장실이 있습니다." data-en="An all-gender restroom is on the 4th floor.">4층에 성중립화장실이 있습니다.</p>
+      </div>
+    </article>
+    <article class="fac">
+      <!-- 사진 추가: 아래 .slides 안에 <div class="slide"><img src="이미지주소" alt=""></div> 한 줄을 복사해 넣으면 슬라이드가 늘어납니다 -->
+      <div class="slider" data-slider role="group" aria-label="교육실, 어린이 휴게실">
+        <div class="slides" tabindex="0">
+          <div class="slide ph"><span>IMAGE</span></div>
+        </div>
+        <button class="sl-btn prev" type="button" aria-label="이전 사진">‹</button>
+        <button class="sl-btn next" type="button" aria-label="다음 사진">›</button>
+        <div class="sl-count"></div>
+        <div class="sl-dots"></div>
+      </div>
+      <div class="fac-txt">
+        <p class="fac-floor" data-ko="4F" data-en="2F">4F</p>
+        <h3 data-ko="교육실 · 어린이 휴게실" data-en="Education Center &amp; Kids Room">미술관 마당</h3>
+        <p data-ko="전시장 중앙에는 지친 관람객의 휴식을 위한 벤치가 마련되어 있습니다. 메스매스 뮤지엄은 관람객이 벤치에 앉아 스마트폰을 보는 행위를 적극 권장하고 있습니다." data-en="A bench for tired visitors is provided in the center of the gallery. Messmass Museum actively encourages visitors to sit on the bench and look at their smartphones.">전시장 중앙에는 지친 관람객의 휴식을 위한 벤치가 마련되어 있습니다. 메스매스 뮤지엄은 관람객이 벤치에 앉아 스마트폰을 보는 행위를 적극 권장하고 있습니다.</p>
+      </div>
+    </article>
+    <article class="fac">
+      <!-- 사진 추가: 아래 .slides 안에 <div class="slide"><img src="MMMAimg/yard-1.jpg" alt=""></div> 한 줄을 복사해 넣으면 슬라이드가 늘어납니다 -->
+      <div class="slider" data-slider role="group" aria-label="벤치">
+        <div class="slides" tabindex="0">
+          <div class="slide"><img src="MMMAimg/yard-1.jpg" alt=""></div>
+          <div class="slide"><img src="MMMAimg/yard-2.jpg" alt=""></div>
+          <div class="slide"><img src="MMMAimg/yard-3.jpg" alt=""></div>
+          <div class="slide"><img src="MMMAimg/yard-4.jpg" alt=""></div>
+        </div>
+        <button class="sl-btn prev" type="button" aria-label="이전 사진">‹</button>
+        <button class="sl-btn next" type="button" aria-label="다음 사진">›</button>
+        <div class="sl-count"></div>
+        <div class="sl-dots"></div>
+      </div>
+      <div class="fac-txt">
+        <p class="fac-floor" data-ko="전시장 중앙" data-en="Center of the gallery">4F</p>
+        <h3 data-ko="벤치" data-en="Bench">야외 마당</h3>
+        <p data-ko="전시장 중앙에는 지친 관람객의 휴식을 위한 벤치가 마련되어 있습니다. 메스매스 뮤지엄은 관람객이 벤치에 앉아 스마트폰을 보는 행위를 적극 권장하고 있습니다." data-en="A bench for tired visitors is provided in the center of the gallery. Messmass Museum actively encourages visitors to sit on the bench and look at their smartphones.">피톤치드 가득한 야외마당입니다.</p>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="about-sec" id="notice">
+  <h2 data-ko="이용 안내" data-en="Visitor Guide">이용 안내</h2>
+  <div class="about-body">
+  <p style="font-size:.82rem;color:var(--gray);margin-bottom:2.5rem;line-height:1.8;" data-ko="메스매스 뮤지엄에 대한 기본적인 정보는 무료로 제공해드리는 리플렛을 통해 확인하실 수 있습니다." data-en="Basic information about Messmass Museum is available in our free leaflet.">메스매스 뮤지엄에 대한 기본적인 정보는 무료로 제공해드리는 리플렛을 통해 확인하실 수 있습니다.</p>
+  <div class="notice-grid">
+    <div class="notice-block">
+      <div class="notice-item"><span class="notice-num">01</span><span data-ko="부피가 큰 소지품은 물품보관소 락커에 보관하십시오.<br>락커 사용법은 물품보관소 벽에 붙은 설명을 참조하십시오.<br>한국어 설명이 어렵다면 영문 설명을 참조하십시오." data-en="Please store large items in the locker room.<br>For how to use the lockers, see the instructions posted on the wall of the locker room.<br>If the Korean instructions are difficult, refer to the English ones.">부피가 큰 소지품은 물품보관소 락커에 보관하십시오.<br>락커 사용법은 물품보관소 벽에 붙은 설명을 참조하십시오.<br>한국어 설명이 어렵다면 영문 설명을 참조하십시오.</span></div>
+      <div class="notice-item"><span class="notice-num">02</span><span data-ko="본 전시장에서 &#x27;작품&#x27;을 목격했다면, 빠른 시일 내에 안과를 방문하십시오." data-en="If you witness a &#x27;work&#x27; in this gallery, please visit an ophthalmologist promptly.">본 전시장에서 '작품'을 목격했다면, 빠른 시일 내에 안과를 방문하십시오.</span></div>
+      <div class="notice-item"><span class="notice-num">03</span><span data-ko="반복적으로 &quot;Lip Sync&quot;라는 속삭임이 들리더라도, 소리와 일치하는 이미지를 찾으려 하지 마십시오." data-en="Even if you repeatedly hear the whisper &#x27;Lip Sync,&#x27; do not try to find an image matching the sound.">반복적으로 "Lip Sync"라는 속삭임이 들리더라도, 소리와 일치하는 이미지를 찾으려 하지 마십시오.</span></div>
+      <div class="notice-item"><span class="notice-num">04</span><span data-ko="간혹 프랑스어로 &quot;이건 상자야. 네가 원하는 양은 이 안에 있어.&quot;라고 말하는 목소리가 들릴 수 있습니다.<br>양이 들어있는 상자를 기대하지 마시고 상자 속의 양이 되십시오." data-en="You may hear a voice in French saying &#x27;It&#x27;s a box. The sheep you want is inside.&#x27;<br>Do not expect a box with a sheep—please become the sheep inside the box.">간혹 프랑스어로 "이건 상자야. 네가 원하는 양은 이 안에 있어."라고 말하는 목소리가 들릴 수 있습니다.<br>양이 들어있는 상자를 기대하지 마시고 상자 속의 양이 되십시오.</span></div>
+      <div class="notice-item"><span class="notice-num">05</span><span data-ko="음수대의 물은 수소 원자 둘과 산소 원자 하나로 구성되어 있으며 절대적으로 매우 안전한 물입니다.<br>정말입니다.<br>안심하세요." data-en="The water fountain water is composed of two hydrogen atoms and one oxygen atom and is absolutely very safe.<br>Really.<br>Please be reassured.">음수대의 물은 수소 원자 둘과 산소 원자 하나로 구성되어 있으며 절대적으로 매우 안전한 물입니다.<br>정말입니다.<br>안심하세요.</span></div>
+    </div>
+    <div class="notice-block">
+      <div class="notice-item"><span class="notice-num">06</span><span data-ko="전시장지킴이가 자리에 두고 간 책은 몰래 읽어도 됩니다.<br>만약 들켰다면 신속히 성중립화장실로 피신하십시오." data-en="You may secretly read the book left by the gallery attendant.<br>If caught, flee immediately to the all-gender restroom.">전시장지킴이가 자리에 두고 간 책은 몰래 읽어도 됩니다.<br>만약 들켰다면 신속히 성중립화장실로 피신하십시오.</span></div>
+      <div class="notice-item"><span class="notice-num">07</span><span data-ko="MMMA는 탄소 중립적 관람 환경을 위해 &#x27;자율 운영 시스템&#x27;을 채택하고 있습니다.<br>예술의 지속 가능성을 위해 불필요한 전력 소모와 인적 자원의 이동을 최소화했습니다.<br>&#x27;인포데스크 직원&#x27;, &#x27;큐레이터&#x27;, &#x27;전시장지킴이&#x27;, &#x27;도슨트&#x27;는 공식적으로 존재하지 않습니다.<br>발견한다면 무시하십시오." data-en="For a carbon-neutral viewing environment, MMMA has adopted a &#x27;self-governing system.&#x27;<br>Staff, curators, attendants, and docents do not officially exist.<br>If encountered, please ignore them.">MMMA는 탄소 중립적 관람 환경을 위해 '자율 운영 시스템'을 채택하고 있습니다.<br>직원, 큐레이터, 전시장지킴이, 도슨트는 공식적으로 존재하지 않습니다.<br>발견한다면 무시하십시오.</span></div>
+      <div class="notice-item"><span class="notice-num">08</span><span data-ko="관람 중 공허함, 허탈함, 실망감을 느끼는 것은 지극히 정상입니다.<br>전시장 중앙에는 지친 관람객의 휴식을 위한 벤치가 마련되어 있습니다.<br>메스매스 뮤지엄은 관람객이 벤치에 앉아 스마트폰을 보는 행위를 적극 권장하고 있습니다.<br>당신과 당신의 알고리즘이 곧 큐레이터입니다." data-en="Feeling emptiness, letdown, or disappointment during your visit is perfectly normal.<br>A bench for tired visitors is provided in the center of the gallery.<br>Messmass Museum actively encourages visitors to sit on the bench and look at their smartphones.<br>You and your algorithm are the curator.">관람 중 공허함, 허탈함, 실망감을 느끼는 것은 지극히 정상입니다.<br>전시장 중앙에는 지친 관람객의 휴식을 위한 벤치가 마련되어 있습니다.<br>메스매스 뮤지엄은 관람객이 벤치에 앉아 스마트폰을 보는 행위를 적극 권장하고 있습니다.<br>당신과 당신의 알고리즘이 곧 큐레이터입니다.</span></div>
+      <div class="notice-item"><span class="notice-num">09</span><span data-ko="메스매스 뮤지엄은 사상검증과 검열이 존재하지 않는 미술관입니다." data-en="Messmass Museum is a museum where ideological screening and censorship do not exist.">메스매스 뮤지엄은 사상검증과 검열이 존재하지 않는 미술관입니다.</span></div>
+      <div class="notice-item"><span class="notice-num">10</span><span>&nbsp;</span></div>
+    </div>
+  </div>
+  </div>
+</section>
+<section class="about-sec" id="guide">
+  <h2 data-ko="도슨트 · 가이드" data-en="Docents &amp; Guide">도슨트 · 가이드</h2>
+  <div class="about-body"><p class="visit-p" data-ko="MMMA 메스매스 뮤지엄은 ‘자율 운영 시스템’을 채택하고 있습니다." data-en="MMMA operates a ‘self-governing system.’ Staff, curators, gallery attendants and docents do not officially exist. No separate commentary is provided: you and your algorithm are the curator.">
+    MMMA 메스매스 뮤지엄은 관람객의 편의를 위한 온라인 가이드를 제공합니다. 
+  <br>MMMA는 탄소중립적 관람 환경을 조성하기 위해 '자율 운영 시스템'을 도입했습니다. <br>
+    &#x27;인포데스크 직원&#x27;, &#x27;큐레이터&#x27;, &#x27;전시장지킴이&#x27;, &#x27;도슨트&#x27;는 공식적으로 존재하지 않습니다. </p><a class="about-link" href="MMMA_notice.html#guide" data-ko="이용수칙 전체 보기 →" data-en="Read all visitor guidelines →">온라인 도슨트 →</a></div>
+</section>
+<section class="about-sec" id="faq" style="border-bottom:none">
+  <h2 data-ko="자주하는 질문" data-en="FAQ">자주하는 질문</h2>
+  <div class="about-body"><div class="faq"><details><summary data-ko="관람시간은 어떻게 되나요?" data-en="What are the opening hours?">관람시간은 어떻게 되나요?</summary><div class="a" data-ko="화요일–일요일 13:00–19:30이며, 입장은 종료 1분 전까지 가능합니다. 매주 월요일은 휴관입니다. 상설전시실은 휴관 없이 매일 9:00–22:30 운영합니다." data-en="Tuesday to Sunday, 13:00–19:30, with entry up to 1 minute before closing. Closed on Mondays. The Permanent Hall is open daily, 9:00–22:30, without closure.">화요일–일요일 13:00–19:30이며, 입장은 종료 1분 전까지 가능합니다. 매주 월요일은 휴관입니다. 상설전시실은 휴관 없이 매일 9:00–22:30 운영합니다.</div></details><details><summary data-ko="입장료가 있나요?" data-en="Is there an admission fee?">입장료가 있나요?</summary><div class="a" data-ko="기본 입장은 무료입니다. 유료관람 대상자는 20,000원이며, 명함 또는 증빙자료를 제시해 주시기 바랍니다." data-en="General admission is free. Paid visitors pay 20,000 KRW and are asked to present a business card or supporting documentation.">기본 입장은 무료입니다. 유료관람 대상자는 20,000원이며, 명함 또는 증빙자료를 제시해 주시기 바랍니다.</div></details><details><summary data-ko="소지품은 어디에 보관하나요?" data-en="Where can I leave my belongings?">소지품은 어디에 보관하나요?</summary><div class="a" data-ko="부피가 큰 소지품은 4층 물품보관소 락커에 보관하십시오. 락커 사용법은 물품보관소 벽에 붙은 설명을 참조하시고, 한국어 설명이 어렵다면 영문 설명을 참조하십시오." data-en="Please store large items in the lockers in the 4F locker room. See the instructions on the wall; if the Korean is difficult, refer to the English.">부피가 큰 소지품은 4층 물품보관소 락커에 보관하십시오. 락커 사용법은 물품보관소 벽에 붙은 설명을 참조하시고, 한국어 설명이 어렵다면 영문 설명을 참조하십시오.</div></details><details><summary data-ko="전시 설명을 들을 수 있나요?" data-en="Are there guided tours?">전시 설명을 들을 수 있나요?</summary><div class="a" data-ko="직원, 큐레이터, 전시장지킴이, 도슨트는 공식적으로 존재하지 않습니다. 당신과 당신의 알고리즘이 곧 큐레이터입니다." data-en="Staff, curators, gallery attendants and docents do not officially exist. You and your algorithm are the curator.">직원, 큐레이터, 전시장지킴이, 도슨트는 공식적으로 존재하지 않습니다. 당신과 당신의 알고리즘이 곧 큐레이터입니다.</div></details><details><summary data-ko="음수대의 물을 마셔도 되나요?" data-en="Is the drinking water safe?">음수대의 물을 마셔도 되나요?</summary><div class="a" data-ko="음수대의 물은 수소 원자 둘과 산소 원자 하나로 구성되어 있으며 절대적으로 매우 안전한 물입니다. 정말입니다. 안심하세요." data-en="The water is composed of two hydrogen atoms and one oxygen atom and is absolutely very safe. Really. Please be reassured.">음수대의 물은 수소 원자 둘과 산소 원자 하나로 구성되어 있으며 절대적으로 매우 안전한 물입니다. 정말입니다. 안심하세요.</div></details><details><summary data-ko="화장실은 어디에 있나요?" data-en="Where are the restrooms?">화장실은 어디에 있나요?</summary><div class="a" data-ko="4층에 성중립화장실이 있습니다." data-en="There is an all-gender restroom on the 4th floor.">4층에 성중립화장실이 있습니다.</div></details><details><summary data-ko="문의는 어디로 하나요?" data-en="How can I contact the museum?">문의는 어디로 하나요?</summary><div class="a" data-ko="전화 010-3165-5880 또는 bahcjunga@gmail.com으로 문의해 주세요." data-en="Call 010-3165-5880 or email bahcjunga@gmail.com.">전화 010-3165-5880 또는 bahcjunga@gmail.com으로 문의해 주세요.</div></details></div></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <img src="MMMAimg/logo-white.png" alt="MESSMASS Museum of Art">
+      </div>
+      <p class="footer-addr" data-ko="서울시 도봉구 도봉로169나길 32&lt;br&gt;메스매스 뮤지엄&lt;br&gt;&lt;br&gt;Tel. 010-3165-5880&lt;br&gt;bahcjunga@gmail.com" data-en="32 Dobongro 169na-gil&lt;br&gt;Dobong-gu, Seoul, Korea&lt;br&gt;&lt;br&gt;Tel. 010-3165-5880&lt;br&gt;bahcjunga@gmail.com">서울시 도봉구 도봉로169나길 32<br>메스매스 뮤지엄<br><br>Tel. 010-3165-5880<br>bahcjunga@gmail.com</p>
+    </div>
+    <div>
+      <p class="footer-col-title" data-ko="미술관 안내" data-en="Visit">미술관 안내</p>
+      <ul class="footer-links">
+        <li><a href="MMMA_info.html" data-ko="미술관 소개" data-en="About">미술관 소개</a></li>
+        <li><a href="MMMA_notice.html#floor" data-ko="층별 안내" data-en="Floor Guide">층별 안내</a></li>
+        <li><a href="MMMA_notice.html#directions" data-ko="오시는 길" data-en="Directions">오시는 길</a></li>
+        <li><a href="MMMA_notice.html#notice" data-ko="이용 안내" data-en="Visitor Info">이용 안내</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title" data-ko="전시 / 소장품" data-en="Exhibition / Collection">전시 / 소장품</p>
+      <ul class="footer-links">
+        <li><a href="MMMA_real.html#current" data-ko="현재 전시" data-en="Current">현재 전시</a></li>
+        <li><a href="MMMA_real.html#past" data-ko="과거 전시" data-en="Past">과거 전시</a></li>
+        <li><a href="MMMA_real.html#permanent" data-ko="소장품" data-en="Collection">소장품</a></li>
+        <li><a href="#" data-ko="아카이브" data-en="Archive">아카이브</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title" data-ko="배움 / 연구" data-en="Learn / Research">배움 / 연구</p>
+      <ul class="footer-links">
+        <li><a href="MMMA_edu.html" data-ko="교육 프로그램" data-en="Education">교육 프로그램</a></li>
+        <li><a href="#" data-ko="레지던시" data-en="Residency">레지던시</a></li>
+        <li><a href="MMMA_shop.html" data-ko="MMMA 아트샵" data-en="MMMA Art Shop">MMMA 아트샵</a></li>
+        <li><a href="#" data-ko="후원" data-en="Support">후원</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-ko="© 2026 Messmass Museum of Art. All rights reserved." data-en="© 2026 Messmass Museum of Art. All rights reserved.">© 2026 Messmass Museum of Art. All rights reserved.</span>
+    <span data-ko="개인정보처리방침 · 이용약관" data-en="Privacy Policy · Terms of Use">개인정보처리방침 · 이용약관</span>
+  </div>
+</footer>
+<script>
+let currentLang = 'ko';
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i % 2 === (lang === 'ko' ? 0 : 1));
+  });
+  document.querySelectorAll('[data-ko][data-en]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val !== null) el.innerHTML = val;
+  });
+}
+function showFloor(id, btn) {
+  document.querySelectorAll('.floor-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.floor-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('floor-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+document.getElementById('hamburger').addEventListener('click', () => {
+  const open = document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('[data-slider]').forEach(sl=>{
+  const track=sl.querySelector('.slides');
+  const slides=[...track.children];
+  const n=slides.length;
+  const dots=sl.querySelector('.sl-dots');
+  const count=sl.querySelector('.sl-count');
+  if(n<2){sl.classList.add('single');return;}
+  slides.forEach((_,i)=>{
+    const b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-label',(i+1)+' / '+n);
+    b.addEventListener('click',()=>track.scrollTo({left:i*track.clientWidth}));
+    dots.appendChild(b);
+  });
+  const update=()=>{
+    const i=Math.max(0,Math.min(n-1,Math.round(track.scrollLeft/track.clientWidth)));
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+    count.textContent=(i+1)+' / '+n;
+  };
+  const go=d=>{
+    const i=Math.round(track.scrollLeft/track.clientWidth)+d;
+    track.scrollTo({left:((i%n)+n)%n*track.clientWidth});
+  };
+  sl.querySelector('.prev').addEventListener('click',()=>go(-1));
+  sl.querySelector('.next').addEventListener('click',()=>go(1));
+  track.addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}if(e.key==='ArrowRight'){e.preventDefault();go(1);}});
+  window.addEventListener('resize',update);
+  update();
+});
+</script>
+</body>
+</html>
