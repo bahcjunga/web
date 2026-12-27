@@ -121,8 +121,10 @@ nav ul li a:hover{border-bottom-color:#000}
 footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2.5rem}
 .footer-logo img{height:30px;width:auto;display:block;margin-bottom:1.8rem}
 .footer-addr{font-size:.9rem;line-height:1.8}
-.footer-sns a:hover{text-decoration:underline;text-underline-offset:4px}
-.footer-sns{margin-top:1.4rem}
+.footer-links{display:flex;flex-wrap:wrap;gap:.7rem 1.8rem;list-style:none;margin-top:2rem}
+.footer-links a{font-size:.95rem;font-weight:500;color:#fff;text-decoration:none}
+.footer-links a:hover,.footer-sns a:hover{text-decoration:underline;text-underline-offset:4px}
+.footer-sns{margin-top:1.1rem}
 .footer-sns a{font-size:.9rem;color:rgba(255,255,255,.6);text-decoration:none}
 .footer-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem 2rem;margin-top:3rem;padding-top:1.8rem;border-top:1px solid #333;font-size:.8rem;line-height:1.9}
 .footer-legal strong{color:#fff;font-weight:500}
@@ -134,7 +136,7 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2.5rem}
 .footer-family ul{position:absolute;left:0;right:0;bottom:100%;list-style:none;background:#111;border:1px solid #555;border-bottom:none}
 .footer-family ul a{display:block;padding:.75rem 1rem;color:#fff;text-decoration:none}
 .footer-family ul a:hover{background:#333}
-.footer-sns a:focus-visible,.footer-family summary:focus-visible,.footer-family ul a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.footer-links a:focus-visible,.footer-sns a:focus-visible,.footer-family summary:focus-visible,.footer-family ul a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:640px){footer{padding:3rem 1.2rem 2rem}.footer-bottom{flex-direction:column;align-items:stretch}.footer-family{width:100%}}
 /* modal */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -336,7 +338,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <p class="about-crumb" data-ko="메스매스 뮤지엄 / 방문안내" data-en="Messmass Museum / Visit">메스매스 뮤지엄 / 방문안내</p>
   <h1 data-ko="방문안내" data-en="Visit">방문안내</h1>
   <div class="about-note" data-ko="이 웹사이트는 2026년 2월 서울 도봉구에서 개최된 전시 《메스매스 뮤지엄》의 아카이브입니다. 현재 운영 중인 미술관의 공식 안내가 아닙니다." data-en="This website is an archive of the exhibition 《Messmass Museum of Art》, held in February 2026 in Dobong-gu, Seoul. It is not official information for a currently operating museum.">이 웹사이트는 2026년 2월 서울 도봉구에서 개최된 전시 《메스매스 뮤지엄》의 아카이브입니다. 현재 운영 중인 미술관의 공식 안내가 아닙니다.</div>
-  <div class="ex-tabs"><a class="ex-tab" href="#hours" data-ko="관람 시간" data-en="Hours">관람 시간</a><a class="ex-tab" href="#fees" data-ko="관람 요금" data-en="Admission">관람 요금</a><a class="ex-tab" href="#directions" data-ko="오시는 길" data-en="Directions">오시는 길</a><a class="ex-tab" href="#floor" data-ko="층별 안내" data-en="Floors">층별 안내</a><a class="ex-tab" href="#amenities" data-ko="편의시설" data-en="Facilities">편의시설</a><a class="ex-tab" href="#notice" data-ko="이용 안내" data-en="Visitor Guide">이용 안내</a><a class="ex-tab" href="#faq" data-ko="자주하는 질문" data-en="FAQ">자주하는 질문</a></div>
+  <div class="ex-tabs"><a class="ex-tab" href="#hours" data-ko="관람 시간" data-en="Hours">관람 시간</a><a class="ex-tab" href="#fees" data-ko="관람 요금" data-en="Admission">관람 요금</a><a class="ex-tab" href="#directions" data-ko="오시는 길" data-en="Directions">오시는 길</a><a class="ex-tab" href="#floor" data-ko="층별 안내" data-en="Floors">층별 안내</a><a class="ex-tab" href="#amenities" data-ko="편의시설" data-en="Facilities">편의시설</a><a class="ex-tab" href="#notice" data-ko="이용 안내" data-en="Visitor Guide">이용 안내</a><a class="ex-tab" href="#guide" data-ko="도슨트 · 가이드" data-en="Docents &amp; Guide">도슨트 · 가이드</a><a class="ex-tab" href="#faq" data-ko="자주하는 질문" data-en="FAQ">자주하는 질문</a></div>
 </section>
 <section class="about-sec" id="hours">
   <h2 data-ko="관람 시간" data-en="Hours">관람 시간</h2>
@@ -353,7 +355,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </section>
 <section class="about-sec" id="floor">
   <h2 data-ko="층별 안내" data-en="Floor Guide">층별 안내</h2>
-  <div class="about-body"><figure class="floor-map"><a href="MMMAimg/floor-map.png" target="_blank" rel="noopener"><img src="MMMAimg/floor-map.png" alt="MMMA 층별 안내 지도" loading="lazy" decoding="async"></a></figure><ul class="credits"><li><span class="r" data-ko="B1" data-en="B1">B1</span><span data-ko="수장고 / 아카이브 — 외부에 개방하고 있지 않습니다." data-en="Storage / Archives — not open to the public.">수장고 / 아카이브 — 외부에 개방하고 있지 않습니다.</span></li><li><span class="r" data-ko="1F" data-en="1F">1F</span><span data-ko="상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】" data-en="Permanent Exhibition Hall — Lee Jeong-su Collection">상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】</span></li><li><span class="r" data-ko="2F" data-en="2F">2F</span><span data-ko="교육실 / 어린이 휴게실" data-en="Education Center / Kids Room">교육실 / 어린이 휴게실</span></li><li><span class="r" data-ko="3F" data-en="3F">3F</span><span data-ko="다원공간" data-en="Multi-Project Hall">다원공간</span></li><li><span class="r" data-ko="4F" data-en="4F">4F</span><span data-ko="매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소" data-en="Ticket / Information Desk / Office / MMMA Art Shop / Project Hall / All-Gender Restroom / Water Station / Locker Room">매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소</span></li><li><span class="r" data-ko="5F" data-en="5F">5F</span><span data-ko="레지던시 — 작가 거주 공간입니다. 올라가지 마세요." data-en="Residency — artist living space. Do not go up.">레지던시 — 작가 거주 공간입니다. 올라가지 마세요.</span></li></ul><a class="about-link" href="MMMA_info.html#building" data-ko="층별 안내 자세히 보기 →" data-en="Floor guide in detail →">층별 안내 자세히 보기 →</a></div>
+  <div class="about-body"><figure class="floor-map"><a href="MMMAimg/floor-map.png" target="_blank" rel="noopener"><img src="MMMAimg/floor-map.png" width="2732" height="2048" alt="MMMA 층별 안내 지도" loading="lazy" decoding="async"></a></figure><ul class="credits"><li><span class="r" data-ko="B1" data-en="B1">B1</span><span data-ko="수장고 / 아카이브 — 외부에 개방하고 있지 않습니다." data-en="Storage / Archives — not open to the public.">수장고 / 아카이브 — 외부에 개방하고 있지 않습니다.</span></li><li><span class="r" data-ko="1F" data-en="1F">1F</span><span data-ko="상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】" data-en="Permanent Exhibition Hall — Lee Jeong-su Collection">상설전시실 — 소장품전: 이정수 컬렉션 【싱싱할인마트】</span></li><li><span class="r" data-ko="2F" data-en="2F">2F</span><span data-ko="교육실 / 어린이 휴게실" data-en="Education Center / Kids Room">교육실 / 어린이 휴게실</span></li><li><span class="r" data-ko="3F" data-en="3F">3F</span><span data-ko="다원공간" data-en="Multi-Project Hall">다원공간</span></li><li><span class="r" data-ko="4F" data-en="4F">4F</span><span data-ko="매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소" data-en="Ticket / Information Desk / Office / MMMA Art Shop / Project Hall / All-Gender Restroom / Water Station / Locker Room">매표소 / 안내데스크 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소</span></li><li><span class="r" data-ko="5F" data-en="5F">5F</span><span data-ko="레지던시 — 작가 거주 공간입니다. 올라가지 마세요." data-en="Residency — artist living space. Do not go up.">레지던시 — 작가 거주 공간입니다. 올라가지 마세요.</span></li></ul><a class="about-link" href="MMMA_info.html#building" data-ko="층별 안내 자세히 보기 →" data-en="Floor guide in detail →">층별 안내 자세히 보기 →</a></div>
 </section>
 <section class="about-sec" id="amenities">
   <h2 data-ko="편의시설" data-en="Facilities">편의시설</h2>
@@ -530,6 +532,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <img src="MMMAimg/logo-white.png" alt="MESSMASS Museum of Art">
   </div>
   <p class="footer-addr" data-ko="서울시 도봉구 도봉로169나길 32 메스매스 뮤지엄&lt;br&gt;대표전화 010-3165-5880 · bahcjunga@gmail.com" data-en="Messmass Museum, 32 Dobongro 169na-gil, Dobong-gu, Seoul, Korea&lt;br&gt;Tel. 010-3165-5880 · bahcjunga@gmail.com">서울시 도봉구 도봉로169나길 32 메스매스 뮤지엄<br>대표전화 010-3165-5880 · bahcjunga@gmail.com</p>
+  <ul class="footer-links">
+    <li><a href="MMMA_info.html" data-ko="미술관 소개" data-en="About">미술관 소개</a></li>
+    <li><a href="https://www.instagram.com/messmass2025/p/DVBBO25kraU/" target="_blank" rel="noopener" data-ko="보도자료" data-en="Press">보도자료</a></li>
+    <li><a href="MMMA_notice.html#faq" data-ko="자주 묻는 질문" data-en="FAQ">자주 묻는 질문</a></li>
+  </ul>
   <p class="footer-sns"><a href="https://www.instagram.com/messmass2025" target="_blank" rel="noopener" data-ko="인스타그램" data-en="Instagram">인스타그램</a></p>
   <div class="footer-bottom">
     <div class="footer-legal">

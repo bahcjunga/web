@@ -120,8 +120,10 @@ nav ul li a:hover{border-bottom-color:#000}
 footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2.5rem}
 .footer-logo img{height:30px;width:auto;display:block;margin-bottom:1.8rem}
 .footer-addr{font-size:.9rem;line-height:1.8}
-.footer-sns a:hover{text-decoration:underline;text-underline-offset:4px}
-.footer-sns{margin-top:1.4rem}
+.footer-links{display:flex;flex-wrap:wrap;gap:.7rem 1.8rem;list-style:none;margin-top:2rem}
+.footer-links a{font-size:.95rem;font-weight:500;color:#fff;text-decoration:none}
+.footer-links a:hover,.footer-sns a:hover{text-decoration:underline;text-underline-offset:4px}
+.footer-sns{margin-top:1.1rem}
 .footer-sns a{font-size:.9rem;color:rgba(255,255,255,.6);text-decoration:none}
 .footer-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem 2rem;margin-top:3rem;padding-top:1.8rem;border-top:1px solid #333;font-size:.8rem;line-height:1.9}
 .footer-legal strong{color:#fff;font-weight:500}
@@ -133,7 +135,7 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2.5rem}
 .footer-family ul{position:absolute;left:0;right:0;bottom:100%;list-style:none;background:#111;border:1px solid #555;border-bottom:none}
 .footer-family ul a{display:block;padding:.75rem 1rem;color:#fff;text-decoration:none}
 .footer-family ul a:hover{background:#333}
-.footer-sns a:focus-visible,.footer-family summary:focus-visible,.footer-family ul a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.footer-links a:focus-visible,.footer-sns a:focus-visible,.footer-family summary:focus-visible,.footer-family ul a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:640px){footer{padding:3rem 1.2rem 2rem}.footer-bottom{flex-direction:column;align-items:stretch}.footer-family{width:100%}}
 /* modal */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -367,6 +369,11 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
     <img src="MMMAimg/logo-white.png" alt="MESSMASS Museum of Art">
   </div>
   <p class="footer-addr" data-ko="서울시 도봉구 도봉로169나길 32 메스매스 뮤지엄&lt;br&gt;대표전화 010-3165-5880 · bahcjunga@gmail.com" data-en="Messmass Museum, 32 Dobongro 169na-gil, Dobong-gu, Seoul, Korea&lt;br&gt;Tel. 010-3165-5880 · bahcjunga@gmail.com">서울시 도봉구 도봉로169나길 32 메스매스 뮤지엄<br>대표전화 010-3165-5880 · bahcjunga@gmail.com</p>
+  <ul class="footer-links">
+    <li><a href="MMMA_info.html" data-ko="미술관 소개" data-en="About">미술관 소개</a></li>
+    <li><a href="https://www.instagram.com/messmass2025/p/DVBBO25kraU/" target="_blank" rel="noopener" data-ko="보도자료" data-en="Press">보도자료</a></li>
+    <li><a href="MMMA_notice.html#faq" data-ko="자주 묻는 질문" data-en="FAQ">자주 묻는 질문</a></li>
+  </ul>
   <p class="footer-sns"><a href="https://www.instagram.com/messmass2025" target="_blank" rel="noopener" data-ko="인스타그램" data-en="Instagram">인스타그램</a></p>
   <div class="footer-bottom">
     <div class="footer-legal">
