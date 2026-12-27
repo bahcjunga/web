@@ -309,12 +309,12 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 .res-item:focus-visible{outline:2px solid #000;outline-offset:4px}
 .about-body .res-excerpt{font-size:1.05rem;line-height:1.75;color:#222;margin-top:1.1rem}
 .res-more{display:block;font-size:.95rem;font-weight:500;margin-top:1.4rem}
-.arc-item{display:grid;grid-template-columns:140px minmax(0,1fr) 240px;gap:.3rem 2.5rem;align-items:baseline;padding:1.5rem 0;border-bottom:1px solid var(--line)}
-.arc-no,.arc-state{font-size:.9rem;color:var(--gray);font-weight:500}
+.arc-item{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:.3rem 2.5rem;align-items:baseline;padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.arc-state{font-size:.9rem;color:var(--gray);font-weight:500}
 .arc-item h3{font-size:1.25rem;font-weight:500;letter-spacing:-.02em;line-height:1.35}
-.arc-photos{grid-column:2/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.arc-photos{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
 .arc-photos img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--bg2)}
-@media(max-width:900px){.res-item{grid-template-columns:minmax(0,1fr);padding:2.2rem 0}.about-body .res-no,.about-body .res-by{padding-top:0}.arc-item{grid-template-columns:2.2rem minmax(0,1fr) auto;gap:.3rem .8rem}.arc-photos{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.res-item{grid-template-columns:minmax(0,1fr);padding:2.2rem 0}.about-body .res-no,.about-body .res-by{padding-top:0}.arc-item{grid-template-columns:minmax(0,1fr) auto;gap:.3rem .8rem}.arc-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.arc-item{padding:1.2rem 0}.arc-item h3{font-size:1.05rem}.arc-state{font-size:.8rem}}
 html[lang="en"] .arch-head .arch-en{display:none}
 </style>
@@ -363,7 +363,7 @@ html[lang="en"] .arch-head .arch-en{display:none}
   <div class="about-body">
     <ul class="res-list">
       <li><a class="res-item" href="MMMA_r1.html">
-        <p class="res-no">Review 01</p>
+        <p class="res-no" data-ko="리뷰" data-en="Review">리뷰</p>
         <div>
           <h3 class="res-title" data-ko="진짜 그럴싸해서 다 같이 환호성을 질렀거든요" data-en="It looked so real that we all cheered">진짜 그럴싸해서 다 같이 환호성을 질렀거든요</h3>
           <p class="res-excerpt" data-ko="제도를 재현하려 했지만 제도가 만들어졌다." data-en="They set out to reproduce an institution, but an institution was made.">제도를 재현하려 했지만 제도가 만들어졌다.</p>
@@ -372,7 +372,7 @@ html[lang="en"] .arch-head .arch-en{display:none}
         <p class="res-by" data-ko="강정석 · 2026. 08. 05" data-en="Kang Jeong-seok · 2026. 08. 05">강정석 · 2026. 08. 05</p>
       </a></li>
       <li><a class="res-item" href="MMMA_r2.html">
-        <p class="res-no">Review 02</p>
+        <p class="res-no" data-ko="리뷰" data-en="Review">리뷰</p>
         <div>
           <h3 class="res-title" data-ko="박정아 &amp; Jini Kim, 《메스매스》: 실재 위의 가상, 그리고 임시적 역사로서 퍼포먼스의 시간" data-en="Bahc Jung A &amp; Jini Kim, 《Messmass》: The Virtual upon the Real, and the Time of Performance as Provisional History">박정아 &amp; Jini Kim, 《메스매스》: 실재 위의 가상, 그리고 임시적 역사로서 퍼포먼스의 시간</h3>
           <p class="res-excerpt" data-ko="《메스매스》는 박물관을 흉내 낸 의사-박물관 혹은 가짜-박물관이라 할 수 있는데," data-en="《Messmass》 could be called a pseudo-museum, or a fake museum, that imitates a museum,">《메스매스》는 박물관을 흉내 낸 의사-박물관 혹은 가짜-박물관이라 할 수 있는데,</p>
@@ -385,38 +385,32 @@ html[lang="en"] .arch-head .arch-en{display:none}
 </section>
 
 <section class="about-sec stack" id="archive" style="border-bottom:none">
-  <div class="arch-head"><h2 data-ko="아카이브" data-en="Archive">아카이브</h2><span class="arch-en">Archive</span></div>
+  <div class="arch-head"><h2 data-ko="전시 아카이브" data-en="Exhibition Archive">전시 아카이브</h2><span class="arch-en">Exhibition Archive</span></div>
   <div class="about-body">
     <!-- 사진을 넣을 때: 해당 li 안의 arc-state 줄을 지우고 아래 한 줄을 넣으세요
          <div class="arc-photos"><img src="MMMAimg/파일명-1.jpg" alt="설명" loading="lazy"></div> -->
     <ul class="arc-list">
       <li class="arc-item">
-        <span class="arc-no">01</span>
         <h3 data-ko="리플렛 · 카드뉴스 시안" data-en="Leaflet and Card News Drafts">리플렛 · 카드뉴스 시안</h3>
         <span class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</span>
       </li>
       <li class="arc-item">
-        <span class="arc-no">02</span>
         <h3 data-ko="구매 내역" data-en="Purchase Records">구매 내역</h3>
         <span class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</span>
       </li>
       <li class="arc-item">
-        <span class="arc-no">03</span>
         <h3 data-ko="공사 · 설치 사진" data-en="Construction and Installation Photographs">공사 · 설치 사진</h3>
         <span class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</span>
       </li>
       <li class="arc-item">
-        <span class="arc-no">04</span>
         <h3 data-ko="바이럴 캡처" data-en="Viral Captures">바이럴 캡처</h3>
         <span class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</span>
       </li>
       <li class="arc-item">
-        <span class="arc-no">05</span>
         <h3 data-ko="상가 건물 · 4층 사진" data-en="Photographs of the Commercial Building and Its 4th Floor">상가 건물 · 4층 사진</h3>
         <span class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</span>
       </li>
       <li class="arc-item">
-        <span class="arc-no">06</span>
         <h3 data-ko="철거 기록" data-en="Demolition Records">철거 기록</h3>
         <span class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</span>
       </li>
