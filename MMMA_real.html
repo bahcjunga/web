@@ -215,10 +215,6 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2.5rem}
 @media(max-width:900px){.about-sec{grid-template-columns:1fr;gap:1.5rem}.about-values{grid-template-columns:1fr}}
 @media(max-width:640px){.about-hero{padding:2.5rem 1.2rem 2rem}.about-sec{padding:3rem 1.2rem}.about-imgs{grid-template-columns:1fr}.credits li{grid-template-columns:1fr;gap:.2rem}.about-mi{padding:3rem 1rem}}
 
-.ex-tabs{display:flex;gap:.6rem;margin-top:2.5rem;flex-wrap:wrap}
-.ex-tab{font-family:var(--sans);font-size:.95rem;font-weight:500;padding:.6rem 1.3rem;border:1px solid #000;background:#fff;color:#000;cursor:pointer}
-.ex-tab:hover{background:var(--bg2)}
-.ex-tab.active{background:#000;color:#fff}
 .ex-list{display:grid;grid-template-columns:repeat(4,1fr);gap:4rem 1.5rem;padding:4rem 2rem 5rem}
 .ex-item .exhibit-title{font-size:clamp(1.5rem,2.4vw,2.1rem)}
 .ex-meta{font-size:.95rem;color:var(--gray);margin-bottom:.8rem}
@@ -286,31 +282,26 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 <section class="about-hero" style="border-bottom:1px solid #000">
   <p class="about-crumb" data-ko="메스매스 뮤지엄 / 전시" data-en="Messmass Museum / Exhibitions">메스매스 뮤지엄 / 전시</p>
   <h1 data-ko="전시" data-en="Exhibitions">전시</h1>
-  <div class="ex-tabs"><button class="ex-tab active" onclick="filterEx('all',this)" data-ko="전체" data-en="All">전체</button><button class="ex-tab" onclick="filterEx('current',this)" data-ko="현재 전시" data-en="On View">현재 전시</button><button class="ex-tab" onclick="filterEx('past',this)" data-ko="종료된 전시" data-en="Past">종료된 전시</button></div>
 </section>
 <section class="ex-list" id="list">
-    <a class="ex-item exhibit-card" data-status="current" href="#permanent">
+    <a class="ex-item exhibit-card" href="#permanent">
       <div class="exhibit-thumb"><img src="MMMAimg/hall-permanent.jpg" alt=""></div>
-      <p class="exhibit-status on" data-ko="현재 전시" data-en="On View">현재 전시</p>
       <h2 class="exhibit-title" data-ko="상설전시실 — 소장품전: 이정수 컬렉션" data-en="Permanent Exhibition Hall — Lee Jeong-su Collection">상설전시실 — 소장품전: 이정수 컬렉션</h2>
       <p class="ex-meta" data-ko="1F 상설전시실 · 휴관 없음 · 매일 9:00–22:30" data-en="1F Permanent Hall · Open daily · 9:00–22:30">1F 상설전시실 · 휴관 없음 · 매일 9:00–22:30</p>
       <p class="ex-desc" data-ko="메스매스 뮤지엄은 서울 도봉구 도봉동의 미술 애호가 이정수 선생의 소장품을 인계받아 상설전시실을 운영하고 있습니다." data-en="The museum operates a permanent exhibition featuring the collection of art enthusiast Lee Jeong-su of Dobong-dong, Seoul.">메스매스 뮤지엄은 서울 도봉구 도봉동의 미술 애호가 이정수 선생의 소장품을 인계받아 상설전시실을 운영하고 있습니다.</p>
     </a>
-    <a class="ex-item exhibit-card" data-status="past" href="#mmma1">
+    <a class="ex-item exhibit-card" href="#mmma1">
       <div class="exhibit-thumb"><img src="MMMAimg/exhibit-poster-1.jpg" alt=""></div>
-      <p class="exhibit-status" data-ko="종료" data-en="Closed">종료</p>
       <h2 class="exhibit-title" data-ko="《메스매스 뮤지엄》" data-en="Messmass Museum of Art">《메스매스 뮤지엄》</h2>
       <p class="ex-meta" data-ko="2026. 02. 22 — 03. 15 · 독립 예술공간 메스매스, 서울 도봉구" data-en="22 Feb — 15 Mar 2026 · Independent art space Messmass, Dobong-gu, Seoul">2026. 02. 22 — 03. 15 · 독립 예술공간 메스매스, 서울 도봉구</p>
       <p class="ex-desc" data-ko="소규모 독립 예술공간에서 열린 프로젝트성 전시로, 대형 미술관의 외형적 언어를 작은 공간 안에 구현했습니다." data-en="A project-based exhibition at a small independent art space that embodied the visual and institutional language of a large museum within a small space.">소규모 독립 예술공간에서 열린 프로젝트성 전시로, 대형 미술관의 외형적 언어를 작은 공간 안에 구현했습니다.</p>
-    </a>    <a class="ex-item exhibit-card" data-status="past" href="#mmma2">
+    </a>    <a class="ex-item exhibit-card" href="#mmma2">
       <div class="exhibit-thumb"><img src="MMMAimg/exhibit-poster-2.jpg" alt=""></div>
-      <p class="exhibit-status" data-ko="종료" data-en="Closed">종료</p>
       <h2 class="exhibit-title" data-ko="《메스매스 뮤지엄》" data-en="Messmass Museum of Art">《메스매스 뮤지엄》</h2>
       <p class="ex-meta" data-ko="2026. 02. 25 — 03. 15 · 독립 예술공간 메스매스, 서울 도봉구" data-en="25 Feb — 15 Mar 2026 · Independent art space Messmass, Dobong-gu, Seoul">2026. 02. 25 — 03. 15 · 독립 예술공간 메스매스, 서울 도봉구</p>
       <p class="ex-desc" data-ko="소규모 독립 예술공간에서 열린 프로젝트성 전시로, 대형 미술관의 외형적 언어를 작은 공간 안에 구현했습니다." data-en="A project-based exhibition at a small independent art space that embodied the visual and institutional language of a large museum within a small space.">소규모 독립 예술공간에서 열린 프로젝트성 전시로, 대형 미술관의 외형적 언어를 작은 공간 안에 구현했습니다.</p>
-    </a>    <a class="ex-item exhibit-card" data-status="past" href="#mmma3">
+    </a>    <a class="ex-item exhibit-card" href="#mmma3">
       <div class="exhibit-thumb"><img src="MMMAimg/exhibit-poster-3.jpg" alt=""></div>
-      <p class="exhibit-status" data-ko="종료" data-en="Closed">종료</p>
       <h2 class="exhibit-title" data-ko="《메스매스 뮤지엄》" data-en="Messmass Museum of Art">《메스매스 뮤지엄》</h2>
       <p class="ex-meta" data-ko="2026. 02. 22 — 03. 15 · 독립 예술공간 메스매스, 서울 도봉구" data-en="22 Feb — 15 Mar 2026 · Independent art space Messmass, Dobong-gu, Seoul">2026. 02. 22 — 03. 15 · 독립 예술공간 메스매스, 서울 도봉구</p>
       <p class="ex-desc" data-ko="소규모 독립 예술공간에서 열린 프로젝트성 전시로, 대형 미술관의 외형적 언어를 작은 공간 안에 구현했습니다." data-en="A project-based exhibition at a small independent art space that embodied the visual and institutional language of a large museum within a small space.">소규모 독립 예술공간에서 열린 프로젝트성 전시로, 대형 미술관의 외형적 언어를 작은 공간 안에 구현했습니다.</p>
@@ -319,8 +310,7 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 </div>
 <section class="ex-detail" id="d-permanent">
   <div class="about-hero" style="border-bottom:none">
-    <p class="about-crumb"><a href="#current" data-ko="← 전시 목록" data-en="← All exhibitions">← 전시 목록</a></p>
-    <p class="exhibit-status on" data-ko="현재 전시" data-en="On View">현재 전시</p>
+    <p class="about-crumb"><a href="#all" data-ko="← 전시 목록" data-en="← All exhibitions">← 전시 목록</a></p>
     <h1 style="font-size:clamp(2.2rem,5.5vw,4.5rem)" data-ko="상설전시실 — 소장품전: 이정수 컬렉션" data-en="Permanent Exhibition Hall — Lee Jeong-su Collection">상설전시실 — 소장품전: 이정수 컬렉션</h1>
     <p class="ex-meta" style="margin-top:1.2rem;font-size:1.05rem" data-ko="1F 상설전시실 · 휴관 없음 · 매일 9:00–22:30" data-en="1F Permanent Hall · Open daily · 9:00–22:30">1F 상설전시실 · 휴관 없음 · 매일 9:00–22:30</p>
   </div>
@@ -330,8 +320,7 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 </section>
 <section class="ex-detail" id="d-mmma1">
   <div class="about-hero" style="border-bottom:none">
-    <p class="about-crumb"><a href="#past" data-ko="← 전시 목록" data-en="← All exhibitions">← 전시 목록</a></p>
-    <p class="exhibit-status" data-ko="종료" data-en="Closed">종료</p>
+    <p class="about-crumb"><a href="#all" data-ko="← 전시 목록" data-en="← All exhibitions">← 전시 목록</a></p>
     <h1 style="font-size:clamp(2.2rem,5.5vw,4.5rem)" data-ko="《메스매스 뮤지엄》" data-en="Messmass Museum of Art">《메스매스 뮤지엄》</h1>
     <p class="ex-meta" style="margin-top:1.2rem;font-size:1.05rem" data-ko="2026. 02. 22 — 03. 15 · 독립 예술공간 메스매스, 서울 도봉구" data-en="22 Feb — 15 Mar 2026 · Independent art space Messmass, Dobong-gu, Seoul">2026. 02. 22 — 03. 15 · 독립 예술공간 메스매스, 서울 도봉구</p>
   </div>
@@ -341,8 +330,7 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 </section>
 <section class="ex-detail" id="d-mmma2">
   <div class="about-hero" style="border-bottom:none">
-    <p class="about-crumb"><a href="#past" data-ko="← 전시 목록" data-en="← All exhibitions">← 전시 목록</a></p>
-    <p class="exhibit-status" data-ko="종료" data-en="Closed">종료</p>
+    <p class="about-crumb"><a href="#all" data-ko="← 전시 목록" data-en="← All exhibitions">← 전시 목록</a></p>
     <h1 style="font-size:clamp(2.2rem,5.5vw,4.5rem)" data-ko="《메스매스 뮤지엄》" data-en="Messmass Museum of Art">《메스매스 뮤지엄》</h1>
     <p class="ex-meta" style="margin-top:1.2rem;font-size:1.05rem" data-ko="2026. 02. 25 — 03. 15 · 독립 예술공간 메스매스, 서울 도봉구" data-en="25 Feb — 15 Mar 2026 · Independent art space Messmass, Dobong-gu, Seoul">2026. 02. 25 — 03. 15 · 독립 예술공간 메스매스, 서울 도봉구</p>
   </div>
@@ -352,8 +340,7 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 </section>
 <section class="ex-detail" id="d-mmma3">
   <div class="about-hero" style="border-bottom:none">
-    <p class="about-crumb"><a href="#past" data-ko="← 전시 목록" data-en="← All exhibitions">← 전시 목록</a></p>
-    <p class="exhibit-status" data-ko="종료" data-en="Closed">종료</p>
+    <p class="about-crumb"><a href="#all" data-ko="← 전시 목록" data-en="← All exhibitions">← 전시 목록</a></p>
     <h1 style="font-size:clamp(2.2rem,5.5vw,4.5rem)" data-ko="《메스매스 뮤지엄》" data-en="Messmass Museum of Art">《메스매스 뮤지엄》</h1>
     <p class="ex-meta" style="margin-top:1.2rem;font-size:1.05rem" data-ko="2026. 02. 22 — 03. 15 · 독립 예술공간 메스매스, 서울 도봉구" data-en="22 Feb — 15 Mar 2026 · Independent art space Messmass, Dobong-gu, Seoul">2026. 02. 22 — 03. 15 · 독립 예술공간 메스매스, 서울 도봉구</p>
   </div>
@@ -419,21 +406,12 @@ function closeMobileMenu() {
   document.body.style.overflow = '';
 }
 
-function filterEx(f,btn){
-  document.querySelectorAll('.ex-tab').forEach(b=>b.classList.toggle('active',b===btn));
-  document.querySelectorAll('.ex-item').forEach(el=>{el.style.display=(f==='all'||el.dataset.status===f)?'':'none';});
-}
 function route(){
   const h=location.hash.slice(1);
   const isD=h==='permanent'||/^mmma[123]$/.test(h);
   document.getElementById('listView').style.display=isD?'none':'';
   document.querySelectorAll('.ex-detail').forEach(d=>d.classList.toggle('show',d.id==='d-'+h));
-  if(isD){window.scrollTo(0,0);}
-  else{
-    const tabs=document.querySelectorAll('.ex-tab');
-    const i=h==='current'?1:h==='past'?2:0;
-    tabs[i].click();
-  }
+  if(h) window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 window.addEventListener('load',route);
