@@ -204,10 +204,6 @@ footer{background:#000;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
 @media(max-width:900px){.about-sec{grid-template-columns:1fr;gap:1.5rem}.about-values{grid-template-columns:1fr}}
 @media(max-width:640px){.about-hero{padding:2.5rem 1.2rem 2rem}.about-sec{padding:3rem 1.2rem}.about-imgs{grid-template-columns:1fr}.credits li{grid-template-columns:1fr;gap:.2rem}.about-mi{padding:3rem 1rem}}
 
-.ex-tabs{display:flex;gap:.6rem;margin-top:2.5rem;flex-wrap:wrap}
-.ex-tab{font-family:var(--sans);font-size:.95rem;font-weight:500;padding:.6rem 1.3rem;border:1px solid #000;background:#fff;color:#000;cursor:pointer}
-.ex-tab:hover{background:var(--bg2)}
-.ex-tab.active{background:#000;color:#fff}
 .ex-list{display:grid;grid-template-columns:repeat(4,1fr);gap:4rem 1.5rem;padding:4rem 2rem 5rem}
 .ex-item .exhibit-title{font-size:clamp(1.5rem,2.4vw,2.1rem)}
 .ex-meta{font-size:.95rem;color:var(--gray);margin-bottom:.8rem}
@@ -279,54 +275,45 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
   <p class="about-crumb" data-ko="메스매스 뮤지엄 / MMMA 아트샵" data-en="Messmass Museum / MMMA Art Shop">메스매스 뮤지엄 / MMMA 아트샵</p>
   <h1 data-ko="MMMA 아트샵" data-en="MMMA Art Shop">MMMA 아트샵</h1>
   <div class="about-note" data-ko="이 페이지를 보고 계신 분들께: 아트샵은 전시 《메스매스 뮤지엄》의 아카이브 페이지로, 온라인 결제는 지원하지 않습니다. 상품 문의는 이메일로 받습니다." data-en="A note to those viewing this page: the art shop is part of the archive of the exhibition 《Messmass Museum of Art》 and does not support online payment. Product inquiries are accepted by email.">이 페이지를 보고 계신 분들께: 아트샵은 전시 《메스매스 뮤지엄》의 아카이브 페이지로, 온라인 결제는 지원하지 않습니다. 상품 문의는 이메일로 받습니다.</div>
-  <div class="ex-tabs"><button class="ex-tab active" onclick="filterShop('all',this)" data-ko="전체" data-en="All">전체</button><button class="ex-tab" onclick="filterShop('poster',this)" data-ko="포스터" data-en="Posters">포스터</button><button class="ex-tab" onclick="filterShop('goods',this)" data-ko="굿즈" data-en="Goods">굿즈</button></div>
 </section>
 <section class="ex-list shop-list" id="list">
-    <a class="ex-item exhibit-card shop-item" data-cat="poster" href="mailto:bahcjunga@gmail.com?subject=MMMA%20%EC%95%84%ED%8A%B8%EC%83%B5%20%EB%AC%B8%EC%9D%98%20-%20%E3%80%8A%EB%A9%94%EC%8A%A4%EB%A7%A4%EC%8A%A4%20%EB%AE%A4%EC%A7%80%EC%97%84%E3%80%8B%20%ED%8F%AC%EC%8A%A4%ED%84%B0%20A">
+    <a class="ex-item exhibit-card shop-item" href="mailto:bahcjunga@gmail.com?subject=MMMA%20%EC%95%84%ED%8A%B8%EC%83%B5%20%EB%AC%B8%EC%9D%98%20-%20%E3%80%8A%EB%A9%94%EC%8A%A4%EB%A7%A4%EC%8A%A4%20%EB%AE%A4%EC%A7%80%EC%97%84%E3%80%8B%20%ED%8F%AC%EC%8A%A4%ED%84%B0%20A">
       <div class="exhibit-thumb shop-thumb"><img src="MMMAimg/exhibit-poster-3.jpg" alt="《메스매스 뮤지엄》 포스터 A" loading="lazy" onerror="this.remove()"></div>
-      <p class="exhibit-status" data-ko="포스터" data-en="Poster">포스터</p>
       <h2 class="exhibit-title shop-title" data-ko="《메스매스 뮤지엄》 포스터 A" data-en="Messmass Museum of Art Poster A">《메스매스 뮤지엄》 포스터 A</h2>
       <p class="ex-meta" data-ko="10,000 KRW" data-en="10,000 KRW">10,000 KRW</p>
     </a>
-    <a class="ex-item exhibit-card shop-item" data-cat="goods" href="mailto:bahcjunga@gmail.com?subject=MMMA%20%EC%95%84%ED%8A%B8%EC%83%B5%20%EB%AC%B8%EC%9D%98%20-%20%E3%80%8A%EB%A9%94%EC%8A%A4%EB%A7%A4%EC%8A%A4%20%EB%AE%A4%EC%A7%80%EC%97%84%E3%80%8B%20MMMA%20%EB%A7%88%EC%8A%A4%ED%82%B9%20%ED%85%8C%EC%9D%B4%ED%94%84">
+    <a class="ex-item exhibit-card shop-item" href="mailto:bahcjunga@gmail.com?subject=MMMA%20%EC%95%84%ED%8A%B8%EC%83%B5%20%EB%AC%B8%EC%9D%98%20-%20%E3%80%8A%EB%A9%94%EC%8A%A4%EB%A7%A4%EC%8A%A4%20%EB%AE%A4%EC%A7%80%EC%97%84%E3%80%8B%20MMMA%20%EB%A7%88%EC%8A%A4%ED%82%B9%20%ED%85%8C%EC%9D%B4%ED%94%84">
       <div class="exhibit-thumb shop-thumb"><img src="MMMAimg/shop-masking-tape.jpg" alt="《메스매스 뮤지엄》 MMMA 마스킹 테이프" loading="lazy" onerror="this.remove()"></div>
-      <p class="exhibit-status" data-ko="굿즈" data-en="Goods">굿즈</p>
       <h2 class="exhibit-title shop-title" data-ko="《메스매스 뮤지엄》 MMMA 마스킹 테이프" data-en="Messmass Museum of Art MMMA Masking Tape">《메스매스 뮤지엄》 MMMA 마스킹 테이프</h2>
       <p class="ex-meta" data-ko="5,000 KRW" data-en="5,000 KRW">5,000 KRW</p>
     </a>
-    <a class="ex-item exhibit-card shop-item" data-cat="goods" href="mailto:bahcjunga@gmail.com?subject=MMMA%20%EC%95%84%ED%8A%B8%EC%83%B5%20%EB%AC%B8%EC%9D%98%20-%20%E3%80%8A%EB%A9%94%EC%8A%A4%EB%A7%A4%EC%8A%A4%20%EB%AE%A4%EC%A7%80%EC%97%84%E3%80%8B%20MMMA%20%EB%A1%9C%EA%B3%A0%20%ED%88%AC%EB%AA%85%20%EC%8A%A4%ED%8B%B0%EC%BB%A4">
+    <a class="ex-item exhibit-card shop-item" href="mailto:bahcjunga@gmail.com?subject=MMMA%20%EC%95%84%ED%8A%B8%EC%83%B5%20%EB%AC%B8%EC%9D%98%20-%20%E3%80%8A%EB%A9%94%EC%8A%A4%EB%A7%A4%EC%8A%A4%20%EB%AE%A4%EC%A7%80%EC%97%84%E3%80%8B%20MMMA%20%EB%A1%9C%EA%B3%A0%20%ED%88%AC%EB%AA%85%20%EC%8A%A4%ED%8B%B0%EC%BB%A4">
       <div class="exhibit-thumb shop-thumb"><img src="MMMAimg/shop-sticker-sheet.jpg" alt="《메스매스 뮤지엄》 MMMA 로고 투명 스티커" loading="lazy" onerror="this.remove()"></div>
-      <p class="exhibit-status" data-ko="굿즈" data-en="Goods">굿즈</p>
       <h2 class="exhibit-title shop-title" data-ko="《메스매스 뮤지엄》 MMMA 로고 투명 스티커" data-en="Messmass Museum of Art MMMA Logo Transparent Sticker">《메스매스 뮤지엄》 MMMA 로고 투명 스티커</h2>
       <p class="ex-meta" data-ko="5,000 KRW" data-en="5,000 KRW">5,000 KRW</p>
     </a>
-    <a class="ex-item exhibit-card shop-item" data-cat="goods" href="mailto:bahcjunga@gmail.com?subject=MMMA%20%EC%95%84%ED%8A%B8%EC%83%B5%20%EB%AC%B8%EC%9D%98%20-%20%E3%80%8A%EB%A9%94%EC%8A%A4%EB%A7%A4%EC%8A%A4%20%EB%AE%A4%EC%A7%80%EC%97%84%E3%80%8B%20MMMA%20%EB%A1%9C%EA%B3%A0%20%EC%8A%A4%ED%8B%B0%EC%BB%A4%203%EC%A2%85%20set">
+    <a class="ex-item exhibit-card shop-item" href="mailto:bahcjunga@gmail.com?subject=MMMA%20%EC%95%84%ED%8A%B8%EC%83%B5%20%EB%AC%B8%EC%9D%98%20-%20%E3%80%8A%EB%A9%94%EC%8A%A4%EB%A7%A4%EC%8A%A4%20%EB%AE%A4%EC%A7%80%EC%97%84%E3%80%8B%20MMMA%20%EB%A1%9C%EA%B3%A0%20%EC%8A%A4%ED%8B%B0%EC%BB%A4%203%EC%A2%85%20set">
       <div class="exhibit-thumb shop-thumb"><img src="MMMAimg/shop-sticker-set.jpg" alt="《메스매스 뮤지엄》 MMMA 로고 스티커 3종 set" loading="lazy" onerror="this.remove()"></div>
-      <p class="exhibit-status" data-ko="굿즈" data-en="Goods">굿즈</p>
       <h2 class="exhibit-title shop-title" data-ko="《메스매스 뮤지엄》 MMMA 로고 스티커 3종 set" data-en="Messmass Museum of Art MMMA Logo Sticker Set of 3">《메스매스 뮤지엄》 MMMA 로고 스티커 3종 set</h2>
       <p class="ex-meta" data-ko="2,000 KRW" data-en="2,000 KRW">2,000 KRW</p>
     </a>
-    <a class="ex-item exhibit-card shop-item" data-cat="goods" href="mailto:bahcjunga@gmail.com?subject=MMMA%20아트샵%20문의%20-%20상품명">
+    <a class="ex-item exhibit-card shop-item" href="mailto:bahcjunga@gmail.com?subject=MMMA%20아트샵%20문의%20-%20상품명">
       <div class="exhibit-thumb shop-thumb"></div>
-      <p class="exhibit-status" data-ko="굿즈" data-en="Goods">굿즈</p>
       <h2 class="exhibit-title shop-title" data-ko="상품명" data-en="Product name">상품명</h2>
       <p class="ex-meta" data-ko="가격 미정" data-en="Price TBA">가격 미정</p>
     </a>
-    <a class="ex-item exhibit-card shop-item" data-cat="goods" href="mailto:bahcjunga@gmail.com?subject=MMMA%20아트샵%20문의%20-%20상품명">
+    <a class="ex-item exhibit-card shop-item" href="mailto:bahcjunga@gmail.com?subject=MMMA%20아트샵%20문의%20-%20상품명">
       <div class="exhibit-thumb shop-thumb"></div>
-      <p class="exhibit-status" data-ko="굿즈" data-en="Goods">굿즈</p>
       <h2 class="exhibit-title shop-title" data-ko="상품명" data-en="Product name">상품명</h2>
       <p class="ex-meta" data-ko="가격 미정" data-en="Price TBA">가격 미정</p>
     </a>
-    <a class="ex-item exhibit-card shop-item" data-cat="goods" href="mailto:bahcjunga@gmail.com?subject=MMMA%20아트샵%20문의%20-%20상품명">
+    <a class="ex-item exhibit-card shop-item" href="mailto:bahcjunga@gmail.com?subject=MMMA%20아트샵%20문의%20-%20상품명">
       <div class="exhibit-thumb shop-thumb"></div>
-      <p class="exhibit-status" data-ko="굿즈" data-en="Goods">굿즈</p>
       <h2 class="exhibit-title shop-title" data-ko="상품명" data-en="Product name">상품명</h2>
       <p class="ex-meta" data-ko="가격 미정" data-en="Price TBA">가격 미정</p>
     </a>
-    <a class="ex-item exhibit-card shop-item" data-cat="goods" href="mailto:bahcjunga@gmail.com?subject=MMMA%20아트샵%20문의%20-%20상품명">
+    <a class="ex-item exhibit-card shop-item" href="mailto:bahcjunga@gmail.com?subject=MMMA%20아트샵%20문의%20-%20상품명">
       <div class="exhibit-thumb shop-thumb"></div>
-      <p class="exhibit-status" data-ko="굿즈" data-en="Goods">굿즈</p>
       <h2 class="exhibit-title shop-title" data-ko="상품명" data-en="Product name">상품명</h2>
       <p class="ex-meta" data-ko="가격 미정" data-en="Price TBA">가격 미정</p>
     </a>
@@ -409,10 +396,6 @@ function closeMobileMenu() {
   document.body.style.overflow = '';
 }
 
-function filterShop(f,btn){
-  document.querySelectorAll('.ex-tab').forEach(b=>b.classList.toggle('active',b===btn));
-  document.querySelectorAll('.shop-item').forEach(el=>{el.style.display=(f==='all'||el.dataset.cat===f)?'':'none';});
-}
 
 /* 선택한 언어를 다른 페이지에서도 유지 */
 (function(){
