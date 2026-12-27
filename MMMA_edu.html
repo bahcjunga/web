@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>교육 : MESSMASS Museum of Art</title>
+<title data-ko="교육 : MESSMASS Museum of Art" data-en="Education : MESSMASS Museum of Art">교육 : MESSMASS Museum of Art</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -325,6 +325,9 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 .talk-sub{font-size:.92rem;color:#444;line-height:1.5}
 .talk-more{font-size:.9rem;font-weight:500;white-space:nowrap;margin-top:1rem}
 @media(max-width:900px){.talk-list{grid-template-columns:minmax(0,1fr);gap:2.5rem}}
+/* 영문 모드에서는 제목이 영어로 바뀌므로 오른쪽 영문 병기를 숨김 */
+.talk-list .arch-head{grid-column:1/-1}
+html[lang="en"] .arch-head .arch-en{display:none}
 </style>
 </head>
 <body>
@@ -362,25 +365,25 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 <main>
 <section class="about-hero">
   <p class="about-crumb" data-ko="메스매스 뮤지엄 / 교육" data-en="Messmass Museum / Education">메스매스 뮤지엄 / 교육</p>
-  <h1 data-ko="교육" data-en="Education">교육 · 행사 </h1>
+  <h1 data-ko="교육 · 행사" data-en="Education · Events">교육 · 행사</h1>
   <p class="edu-lead" data-ko="전시 연계 행사 및 관련 자료를 기록하고 아카이빙합니다." data-en="A record and archive of the artist talks held alongside the exhibition.">전시 연계 행사 및 관련 자료를 기록하고 아카이빙합니다.</p>
 </section>
 
 <section class="about-sec stack" id="talks" style="border-bottom:none">
-  <div class="arch-head"><h2>행사</h2><span class="arch-en">Events</span></div>
+  <div class="arch-head"><h2 data-ko="행사" data-en="Events">행사</h2><span class="arch-en">Events</span></div>
   <div class="about-body">
     <div class="talk-list">
       <a class="talk-item" href="https://c-straw.com/posts/7456" target="_blank" rel="noopener">
         <span class="talk-thumb"><img src="MMMAimg/edu-talk-opening.jpg" alt="메스매스 뮤지엄 개관식" loading="lazy" onerror="this.remove()"></span>
         <span class="talk-no">01</span>
-        <span class="talk-body"><span class="talk-title" data-ko="메스매스 뮤지엄 개관식" data-en="메스매스 뮤지엄 개관식">메스매스 뮤지엄 개관식</span><span class="talk-meta" data-ko="유진정 · 2026. 02. 25 · 메스매스 뮤지엄 4F 로비" data-en="유진정 · 2026. 02. 25 · 메스매스 뮤지엄 4F 로비">유진정 · 2026. 02. 25 · 메스매스 뮤지엄 4F 로비</span><span class="talk-sub">뭐야 전시가 어딨어 - 박정아 X JINI KIM의 메스매스뮤지엄 by 유진정</span></span>
+        <span class="talk-body"><span class="talk-title" data-ko="메스매스 뮤지엄 개관식" data-en="Messmass Museum Opening">메스매스 뮤지엄 개관식</span><span class="talk-meta" data-ko="유진정 · 2026. 02. 25 · 메스매스 뮤지엄 4F 로비" data-en="Yu Jin-jeong · 2026. 02. 25 · 4F Lobby, Messmass Museum">유진정 · 2026. 02. 25 · 메스매스 뮤지엄 4F 로비</span><span class="talk-sub" data-ko="뭐야 전시가 어딨어 - 박정아 X JINI KIM의 메스매스뮤지엄 by 유진정" data-en="Wait, where’s the exhibition? - Messmass Museum by Bahc Jung A X JINI KIM, by Yu Jin-jeong">뭐야 전시가 어딨어 - 박정아 X JINI KIM의 메스매스뮤지엄 by 유진정</span></span>
         <span class="talk-more" data-ko="기록 보기 →" data-en="View record →">기록 보기 →</span>
       </a>
-    <div class="arch-head"><h2>교육</h2><span class="arch-en">Artist Talks </span></div> 
+    <div class="arch-head"><h2 data-ko="교육" data-en="Artist Talks">교육</h2><span class="arch-en">Artist Talks </span></div> 
       <a class="talk-item" href="https://c-straw.com/posts/7513" target="_blank" rel="noopener">
         <span class="talk-thumb"><img src="MMMAimg/edu-talk-artist.jpg" alt="아티스트토크" loading="lazy" onerror="this.remove()"></span>
         <span class="talk-no">02</span>
-        <span class="talk-body"><span class="talk-title" data-ko="아티스트토크 : 박정아 &amp; JINI KIM with 유진정, MESSMASS" data-en="아티스트토크 : 박정아 &amp; JINI KIM with 유진정, MESSMASS">아티스트토크 : 박정아 &amp; JINI KIM with 유진정, MESSMASS</span><span class="talk-meta" data-ko="MESSMASS · 2026. 03. 15 · 메스매스 뮤지엄 4F 로비" data-en="MESSMASS · 2026. 03. 15 · 메스매스 뮤지엄 4F 로비">MESSMASS · 2026. 03. 15 · 메스매스 뮤지엄 4F 로비</span></span>
+        <span class="talk-body"><span class="talk-title" data-ko="아티스트토크 : 박정아 &amp; JINI KIM with 유진정, MESSMASS" data-en="Artist Talk: Bahc Jung A &amp; JINI KIM with Yu Jin-jeong, MESSMASS">아티스트토크 : 박정아 &amp; JINI KIM with 유진정, MESSMASS</span><span class="talk-meta" data-ko="MESSMASS · 2026. 03. 15 · 메스매스 뮤지엄 4F 로비" data-en="MESSMASS · 2026. 03. 15 · 4F Lobby, Messmass Museum">MESSMASS · 2026. 03. 15 · 메스매스 뮤지엄 4F 로비</span></span>
         <span class="talk-more" data-ko="기록 보기 →" data-en="View record →">기록 보기 →</span>
       </a>
     </div>
@@ -434,6 +437,7 @@ let currentLang = 'ko';
 function setLang(lang) {
   currentLang = lang;
   document.documentElement.lang = lang;
+  try{localStorage.setItem('mmma-lang',lang);}catch(e){}
   document.querySelectorAll('.lang-btn').forEach((btn, i) => {
     btn.classList.toggle('active', i % 2 === (lang === 'ko' ? 0 : 1));
   });
@@ -471,6 +475,13 @@ function closeMobileMenu() {
     b.addEventListener('blur',()=>on(b,false));
     b.addEventListener('click',()=>{ if(!matchMedia('(hover:hover)').matches){ const v=!b.classList.contains('on'); btns.forEach(o=>on(o,false)); on(b,v);} });
   });
+})();
+
+/* 선택한 언어를 다른 페이지에서도 유지 */
+(function(){
+  let saved=null;
+  try{saved=localStorage.getItem('mmma-lang');}catch(e){}
+  if(saved==='en') setLang('en');
 })();
 </script>
 </body>
