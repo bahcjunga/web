@@ -314,10 +314,12 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 .arc-item{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:.3rem 2.5rem;align-items:baseline;padding:1.5rem 0;border-bottom:1px solid var(--line)}
 .arc-state{font-size:.9rem;color:var(--gray);font-weight:500}
 .arc-item h3{font-size:1.25rem;font-weight:500;letter-spacing:-.02em;line-height:1.35}
-.arc-photos{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
-.arc-photos img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--bg2)}
-@media(max-width:900px){.res-item{grid-template-columns:minmax(0,1fr);padding:2.2rem 0}.about-body .res-no,.about-body .res-by{padding-top:0}.arc-item{grid-template-columns:minmax(0,1fr) auto;gap:.3rem .8rem}.arc-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.arc-item{padding:1.2rem 0}.arc-item h3{font-size:1.05rem}.arc-state{font-size:.8rem}}
+/* 사진은 자르지 않고 한 줄의 높이를 맞춤. --r = 가로/세로 */
+.arc-photos{--h:340px;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0 .5rem}
+.arc-photos::after{content:'';flex:99999 1 0}
+.arc-photos img{flex:calc(var(--r)*100) 1 calc(var(--r)*var(--h));width:0;min-width:0;height:auto;aspect-ratio:var(--r);object-fit:cover;display:block;background:var(--bg2)}
+@media(max-width:900px){.res-item{grid-template-columns:minmax(0,1fr);padding:2.2rem 0}.about-body .res-no,.about-body .res-by{padding-top:0}.arc-item{grid-template-columns:minmax(0,1fr) auto;gap:.3rem .8rem}.arc-photos{--h:200px;gap:.6rem}}
+@media(max-width:640px){.arc-photos{--h:155px}.arc-photos::after{content:none}.arc-item{padding:1.2rem 0}.arc-item h3{font-size:1.05rem}.arc-state{font-size:.8rem}}
 html[lang="en"] .arch-head .arch-en{display:none}
 </style>
 </head>
@@ -390,7 +392,7 @@ html[lang="en"] .arch-head .arch-en{display:none}
   <div class="arch-head"><h2 data-ko="전시 아카이브" data-en="Exhibition Archive">전시 아카이브</h2><span class="arch-en">Exhibition Archive</span></div>
   <div class="about-body">
     <!-- 사진을 넣을 때: 해당 li 안의 arc-state 줄을 지우고 아래 한 줄을 넣으세요
-         <div class="arc-photos"><img src="MMMAimg/파일명-1.jpg" alt="설명" loading="lazy"></div> -->
+         <div class="arc-photos"><img src="MMMAimg/파일명-1.jpg" style="--r:가로÷세로 (예: 0.75)" alt="설명" loading="lazy"></div> -->
     <ul class="arc-list">
       <li class="arc-item">
         <h3 data-ko="리플렛 · 카드뉴스 시안" data-en="Leaflet and Card News Drafts">리플렛 · 카드뉴스 시안</h3>
@@ -402,7 +404,24 @@ html[lang="en"] .arch-head .arch-en{display:none}
       </li>
       <li class="arc-item">
         <h3 data-ko="공사 · 설치 사진" data-en="Construction and Installation Photographs">공사 · 설치 사진</h3>
-        <span class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</span>
+        <div class="arc-photos">
+          <img src="MMMAimg/construction-01.jpg" width="1050" height="1400" style="--r:0.750" alt="시공 전 빈 전시장" loading="lazy">
+          <img src="MMMAimg/construction-02.jpg" width="1050" height="1400" style="--r:0.750" alt="화장실 문 앞에 세운 경사로 골조와 합판" loading="lazy">
+          <img src="MMMAimg/construction-03.jpg" width="1400" height="1050" style="--r:1.333" alt="바닥재를 덮은 경사로" loading="lazy">
+          <img src="MMMAimg/construction-04.jpg" width="1400" height="1050" style="--r:1.333" alt="목재로 짠 가벽 골조" loading="lazy">
+          <img src="MMMAimg/construction-05.jpg" width="1050" height="1400" style="--r:0.750" alt="MDF를 붙인 안내데스크와 가벽" loading="lazy">
+          <img src="MMMAimg/construction-06.jpg" width="1400" height="1050" style="--r:1.333" alt="레일 조명이 켜진 천장과 창문" loading="lazy">
+          <img src="MMMAimg/construction-07.jpg" width="1050" height="1400" style="--r:0.750" alt="가벽에 끼운 첫 번째 모니터" loading="lazy">
+          <img src="MMMAimg/construction-08.jpg" width="1400" height="1050" style="--r:1.333" alt="모니터 한 대가 들어간 가벽" loading="lazy">
+          <img src="MMMAimg/construction-09.jpg" width="1050" height="1400" style="--r:0.750" alt="이음매에 퍼티를 바르는 모습" loading="lazy">
+          <img src="MMMAimg/construction-10.jpg" width="1050" height="1400" style="--r:0.750" alt="모니터 두 대를 끼운 가벽과 안내데스크" loading="lazy">
+          <img src="MMMAimg/construction-11.jpg" width="1050" height="1400" style="--r:0.750" alt="퍼티로 메운 안내데스크 이음매" loading="lazy">
+          <img src="MMMAimg/construction-12.jpg" width="1050" height="1400" style="--r:0.750" alt="퍼티를 바른 안내데스크 윗면" loading="lazy">
+          <img src="MMMAimg/construction-13.jpg" width="1050" height="1400" style="--r:0.750" alt="모서리에 퍼티를 바른 안내데스크" loading="lazy">
+          <img src="MMMAimg/construction-14.jpg" width="1400" height="1032" style="--r:1.357" alt="비닐로 덮은 모니터" loading="lazy">
+          <img src="MMMAimg/construction-15.jpg" width="1050" height="1400" style="--r:0.750" alt="문밖에서 본 시공 중인 로비" loading="lazy">
+          <img src="MMMAimg/construction-16.jpg" width="1050" height="1400" style="--r:0.750" alt="퍼티 작업을 한 가벽과 흰색 안내데스크" loading="lazy">
+        </div>
       </li>
       <li class="arc-item">
         <h3 data-ko="바이럴 캡처" data-en="Viral Captures">바이럴 캡처</h3>
