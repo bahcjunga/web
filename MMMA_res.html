@@ -311,8 +311,22 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 .res-item:focus-visible{outline:2px solid #000;outline-offset:4px}
 .about-body .res-excerpt{font-size:1.05rem;line-height:1.75;color:#222;margin-top:1.1rem}
 .res-more{display:block;font-size:.95rem;font-weight:500;margin-top:1.4rem}
-.arc-item{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:.3rem 2.5rem;align-items:baseline;padding:1.5rem 0;border-bottom:1px solid var(--line)}
-.arc-state{font-size:.9rem;color:var(--gray);font-weight:500}
+.arc-item{border-bottom:1px solid var(--line)}
+.arc-item summary{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.5rem 0;cursor:pointer;list-style:none}
+.arc-item summary::-webkit-details-marker{display:none}
+.arc-item summary:hover h3{text-decoration:underline;text-underline-offset:5px}
+.arc-item summary:focus-visible{outline:2px solid #000;outline-offset:2px}
+.arc-icon{position:relative;flex:0 0 auto;width:18px;height:18px}
+.arc-icon::before,.arc-icon::after{content:'';position:absolute;left:0;top:calc(50% - 1px);width:100%;height:2px;background:#000;transition:transform .3s}
+.arc-icon::after{transform:rotate(90deg)}
+.arc-item details[open] .arc-icon::after{transform:rotate(0)}
+.arc-panel{display:grid;grid-template-columns:minmax(0,1fr);padding-bottom:2.5rem}
+.arc-panel>:first-child{margin-top:.3rem}
+.arc-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:.6rem}
+.arc-plans a{display:flex;align-items:center;border:1px solid var(--line);background:#fff}
+.arc-plans a:hover{border-color:#000}
+.arc-plans img{width:100%;height:auto;display:block}
+.about-body .arc-state{font-size:.95rem;color:var(--gray);font-weight:500}
 .arc-item h3{font-size:1.25rem;font-weight:500;letter-spacing:-.02em;line-height:1.35}
 /* 사진은 자르지 않고 한 줄의 높이를 맞춤. --r = 가로/세로 */
 .buy{grid-column:1/-1;margin:1rem 0 .5rem}
@@ -348,8 +362,8 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 .arc-photos{--h:340px;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0 .5rem}
 .arc-photos::after{content:'';flex:99999 1 0}
 .arc-photos img{flex:calc(var(--r)*100) 1 calc(var(--r)*var(--h));width:0;min-width:0;height:auto;aspect-ratio:var(--r);object-fit:cover;display:block;background:var(--bg2)}
-@media(max-width:900px){.res-item{grid-template-columns:minmax(0,1fr);padding:2.2rem 0}.about-body .res-no,.about-body .res-by{padding-top:0}.arc-item{grid-template-columns:minmax(0,1fr) auto;gap:.3rem .8rem}.arc-photos{--h:200px;gap:.6rem}}
-@media(max-width:640px){.arc-photos{--h:155px}.arc-photos::after{content:none}.arc-item{padding:1.2rem 0}.arc-item h3{font-size:1.05rem}.arc-state{font-size:.8rem}}
+@media(max-width:900px){.res-item{grid-template-columns:minmax(0,1fr);padding:2.2rem 0}.about-body .res-no,.about-body .res-by{padding-top:0}.arc-photos{--h:200px;gap:.6rem}}
+@media(max-width:640px){.arc-photos{--h:155px}.arc-photos::after{content:none}.arc-item summary{padding:1.2rem 0}.arc-item h3{font-size:1.1rem}.arc-icon{width:16px;height:16px}.arc-panel{padding-bottom:2rem}.arc-plans{grid-template-columns:minmax(0,1fr);gap:.6rem}}
 html[lang="en"] .arch-head .arch-en{display:none}
 </style>
 </head>
@@ -421,15 +435,61 @@ html[lang="en"] .arch-head .arch-en{display:none}
 <section class="about-sec stack" id="archive" style="border-bottom:none">
   <div class="arch-head"><h2 data-ko="전시 아카이브" data-en="Exhibition Archive">전시 아카이브</h2><span class="arch-en">Exhibition Archive</span></div>
   <div class="about-body">
-    <!-- 사진을 넣을 때: 해당 li 안의 arc-state 줄을 지우고 아래 한 줄을 넣으세요
+    <!-- 사진을 넣을 때: 해당 항목 arc-panel 안의 arc-state 줄을 지우고 아래 한 줄을 넣으세요
          <div class="arc-photos"><img src="MMMAimg/파일명-1.jpg" style="--r:가로÷세로 (예: 0.75)" alt="설명" loading="lazy"></div> -->
     <ul class="arc-list">
-      <li class="arc-item">
-        <h3 data-ko="리플렛 · 카드뉴스 시안" data-en="Leaflet and Card News Drafts">리플렛 · 카드뉴스 시안</h3>
-        <span class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</span>
-      </li>
-      <li class="arc-item">
-        <h3 data-ko="구매 내역" data-en="Purchase Records">구매 내역</h3>
+      <li class="arc-item"><details>
+        <summary><h3 data-ko="기획" data-en="Planning">기획</h3><span class="arc-icon" aria-hidden="true"></span></summary>
+        <div class="arc-panel">
+          <p class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</p>
+        </div>
+      </details></li>
+      <li class="arc-item"><details>
+        <summary><h3 data-ko="건축 설계" data-en="Architectural Design">건축 설계</h3><span class="arc-icon" aria-hidden="true"></span></summary>
+        <div class="arc-panel">
+            <h4 class="arc-date" data-ko="평면도" data-en="Floor Plan">평면도</h4>
+            <div class="arc-plans">
+              <a href="MMMAimg/design-01.jpg" target="_blank" rel="noopener"><img src="MMMAimg/design-01.jpg" width="2000" height="1523" alt="평면도 도면 1 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/design-02.png" target="_blank" rel="noopener"><img src="MMMAimg/design-02.png" width="2200" height="1556" alt="평면도 도면 2 (누르면 크게 보기)" loading="lazy"></a>
+            </div>
+            <h4 class="arc-date" data-ko="경사로" data-en="Ramp">경사로</h4>
+            <div class="arc-plans">
+              <a href="MMMAimg/design-03.png" target="_blank" rel="noopener"><img src="MMMAimg/design-03.png" width="2200" height="1556" alt="경사로 도면 1 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/design-04.png" target="_blank" rel="noopener"><img src="MMMAimg/design-04.png" width="2200" height="1556" alt="경사로 도면 2 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/design-05.png" target="_blank" rel="noopener"><img src="MMMAimg/design-05.png" width="2200" height="1556" alt="경사로 도면 3 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/design-06.png" target="_blank" rel="noopener"><img src="MMMAimg/design-06.png" width="2200" height="1556" alt="경사로 도면 4 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/design-07.png" target="_blank" rel="noopener"><img src="MMMAimg/design-07.png" width="2200" height="1556" alt="경사로 도면 5 (누르면 크게 보기)" loading="lazy"></a>
+            </div>
+            <h4 class="arc-date" data-ko="벽체" data-en="Wall">벽체</h4>
+            <div class="arc-plans">
+              <a href="MMMAimg/design-08.png" target="_blank" rel="noopener"><img src="MMMAimg/design-08.png" width="2200" height="1556" alt="벽체 도면 1 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/design-09.png" target="_blank" rel="noopener"><img src="MMMAimg/design-09.png" width="2200" height="1556" alt="벽체 도면 2 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/design-10.png" target="_blank" rel="noopener"><img src="MMMAimg/design-10.png" width="2200" height="1556" alt="벽체 도면 3 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/design-11.png" target="_blank" rel="noopener"><img src="MMMAimg/design-11.png" width="2200" height="1556" alt="벽체 도면 4 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/design-12.png" target="_blank" rel="noopener"><img src="MMMAimg/design-12.png" width="2200" height="1556" alt="벽체 도면 5 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/design-13.png" target="_blank" rel="noopener"><img src="MMMAimg/design-13.png" width="2200" height="1556" alt="벽체 도면 6 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/design-14.png" target="_blank" rel="noopener"><img src="MMMAimg/design-14.png" width="2200" height="1556" alt="벽체 도면 7 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/design-15.png" target="_blank" rel="noopener"><img src="MMMAimg/design-15.png" width="2200" height="1556" alt="벽체 도면 8 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/design-16.png" target="_blank" rel="noopener"><img src="MMMAimg/design-16.png" width="2200" height="1556" alt="벽체 도면 9 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/design-17.png" target="_blank" rel="noopener"><img src="MMMAimg/design-17.png" width="2200" height="1556" alt="벽체 도면 10 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/design-18.png" target="_blank" rel="noopener"><img src="MMMAimg/design-18.png" width="2200" height="1556" alt="벽체 도면 11 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/design-19.png" target="_blank" rel="noopener"><img src="MMMAimg/design-19.png" width="2200" height="1556" alt="벽체 도면 12 (누르면 크게 보기)" loading="lazy"></a>
+            </div>
+            <h4 class="arc-date" data-ko="인포데스크" data-en="Information Desk">인포데스크</h4>
+            <div class="arc-plans">
+              <a href="MMMAimg/design-20.png" target="_blank" rel="noopener"><img src="MMMAimg/design-20.png" width="2200" height="1556" alt="인포데스크 도면 1 (누르면 크게 보기)" loading="lazy"></a>
+            </div>
+        </div>
+      </details></li>
+      <li class="arc-item"><details>
+        <summary><h3 data-ko="리플렛 · 카드뉴스 시안" data-en="Leaflet and Card News Drafts">리플렛 · 카드뉴스 시안</h3><span class="arc-icon" aria-hidden="true"></span></summary>
+        <div class="arc-panel">
+          <p class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</p>
+        </div>
+      </details></li>
+      <li class="arc-item"><details>
+        <summary><h3 data-ko="구매 내역" data-en="Purchase Records">구매 내역</h3><span class="arc-icon" aria-hidden="true"></span></summary>
+        <div class="arc-panel">
         <div class="buy">
           <p data-ko="메스매스 뮤지엄을 만들기 위해 필요한 오브제 목록과 가격." data-en="A list of the objects needed to make the Messmass Museum, with prices.">메스매스 뮤지엄을 만들기 위해 필요한 오브제 목록과 가격.</p>
           <p data-ko="폐관식에서 이 물품들을 경매로 내놓는 이벤트가 예정되어있었으나, 참여 정원 미달로 인해 취소되었다." data-en="An event to auction these items was planned for the closing ceremony, but it was cancelled because too few people signed up.">폐관식에서 이 물품들을 경매로 내놓는 이벤트가 예정되어있었으나, 참여 정원 미달로 인해 취소되었다.</p>
@@ -465,9 +525,11 @@ html[lang="en"] .arch-head .arch-en{display:none}
             <tfoot><tr><td class="b-img"></td><td class="b-name" colspan="2" data-ko="계" data-en="Total">계</td><td class="b-price">₩ 766,190</td></tr></tfoot>
           </table>
         </div>
-      </li>
-      <li class="arc-item">
-        <h3 data-ko="공사 · 설치 사진" data-en="Construction and Installation Photographs">공사 · 설치 사진</h3>
+        </div>
+      </details></li>
+      <li class="arc-item"><details>
+        <summary><h3 data-ko="공사 · 설치 사진" data-en="Construction and Installation Photographs">공사 · 설치 사진</h3><span class="arc-icon" aria-hidden="true"></span></summary>
+        <div class="arc-panel">
         <h4 class="arc-date">2026. 02. 17</h4>
         <div class="arc-photos">
           <img src="MMMAimg/construction-01.jpg" width="1050" height="1400" style="--r:0.750" alt="시공 전 빈 전시장" loading="lazy">
@@ -522,17 +584,23 @@ html[lang="en"] .arch-head .arch-en{display:none}
           <img src="MMMAimg/construction-32.jpg" width="1050" height="1400" style="--r:0.750" alt="화살표 모양 유도 표지 두 개" loading="lazy">
           <img src="MMMAimg/construction-33.jpg" width="1050" height="1400" style="--r:0.750" alt="복도에 세운 화살표 유도 표지" loading="lazy">
         </div>
-      </li>
-      <li class="arc-item">
-        <h3 data-ko="바이럴 캡처" data-en="Viral Captures">바이럴 캡처</h3>
-        <span class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</span>
-      </li>
-      <li class="arc-item">
-        <h3 data-ko="상가 건물 · 4층 사진" data-en="Photographs of the Commercial Building and Its 4th Floor">상가 건물 · 4층 사진</h3>
-        <span class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</span>
-      </li>
-      <li class="arc-item">
-        <h3 data-ko="철거 기록" data-en="Demolition Records">철거 기록</h3>
+        </div>
+      </details></li>
+      <li class="arc-item"><details>
+        <summary><h3 data-ko="바이럴 캡처" data-en="Viral Captures">바이럴 캡처</h3><span class="arc-icon" aria-hidden="true"></span></summary>
+        <div class="arc-panel">
+          <p class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</p>
+        </div>
+      </details></li>
+      <li class="arc-item"><details>
+        <summary><h3 data-ko="상가 건물 · 4층 사진" data-en="Photographs of the Commercial Building and Its 4th Floor">상가 건물 · 4층 사진</h3><span class="arc-icon" aria-hidden="true"></span></summary>
+        <div class="arc-panel">
+          <p class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</p>
+        </div>
+      </details></li>
+      <li class="arc-item"><details>
+        <summary><h3 data-ko="철거 기록" data-en="Demolition Records">철거 기록</h3><span class="arc-icon" aria-hidden="true"></span></summary>
+        <div class="arc-panel">
         <h4 class="arc-date">2026. 03. 19</h4>
         <div class="arc-photos">
           <img src="MMMAimg/demolition-01.jpg" width="1050" height="1400" style="--r:0.750" alt="카메라를 삼각대에 올리는 작업자" loading="lazy">
@@ -551,7 +619,8 @@ html[lang="en"] .arch-head .arch-en{display:none}
         <div class="arc-photos">
           <img src="MMMAimg/demolition-10.jpg" width="1800" height="1253" style="--r:1.437" alt="철거 영상 편집 화면" loading="lazy">
         </div>
-      </li>
+        </div>
+      </details></li>
     </ul>
   </div>
 </section>
