@@ -315,6 +315,31 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 .arc-state{font-size:.9rem;color:var(--gray);font-weight:500}
 .arc-item h3{font-size:1.25rem;font-weight:500;letter-spacing:-.02em;line-height:1.35}
 /* 사진은 자르지 않고 한 줄의 높이를 맞춤. --r = 가로/세로 */
+.buy{grid-column:1/-1;margin:1rem 0 .5rem}
+.about-body .buy p{font-size:1rem;line-height:1.75}
+.about-body .buy p+p{margin-top:.2rem}
+.buy-table{width:100%;border-collapse:collapse;margin-top:1.8rem;font-size:1rem;line-height:1.5}
+.buy-table th{text-align:left;font-size:.9rem;font-weight:500;color:var(--gray);padding:.7rem 1.5rem .7rem 0;border-bottom:1px solid #000}
+.buy-table td{padding:.8rem 1.5rem .8rem 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.buy-table .b-img{width:300px}
+.buy-table .b-img img{width:100%;max-width:276px;height:auto;display:block}
+.buy-table .b-name{font-weight:500}
+.buy-table td.b-src{color:#444}
+.buy-table .b-price{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
+.buy-table tfoot td{font-size:1.25rem;font-weight:500;border-bottom:none;border-top:1px solid #000;padding-top:1.1rem}
+@media(max-width:640px){
+  .buy-table,.buy-table tbody,.buy-table tfoot{display:block}
+  .buy-table thead,.buy-table .b-img:empty{display:none}
+  .buy-table tbody{border-top:1px solid #000}
+  .buy-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:.1rem 1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+  .buy-table td{display:block;padding:0;border:none}
+  .buy-table .b-img{grid-column:1/-1;grid-row:3;width:auto;margin-top:.6rem}
+  .buy-table .b-name{grid-column:1}
+  .buy-table .b-src{grid-column:1;grid-row:2;font-size:.85rem;color:var(--gray)}
+  .buy-table .b-price{grid-column:2;grid-row:1;max-width:9rem}
+  .buy-table tfoot tr{border-bottom:none;border-top:1px solid #000}
+  .buy-table tfoot td{border:none;padding-top:0}
+}
 .arc-video{grid-column:1/-1;aspect-ratio:16/9;background:#000;margin-top:.4rem}
 .arc-video iframe{width:100%;height:100%;border:0;display:block}
 .arc-link{grid-column:1/-1;justify-self:start;font-size:.95rem;font-weight:500;color:#000;text-underline-offset:4px;margin-top:.8rem}
@@ -405,7 +430,41 @@ html[lang="en"] .arch-head .arch-en{display:none}
       </li>
       <li class="arc-item">
         <h3 data-ko="구매 내역" data-en="Purchase Records">구매 내역</h3>
-        <span class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</span>
+        <div class="buy">
+          <p data-ko="메스매스 뮤지엄을 만들기 위해 필요한 오브제 목록과 가격." data-en="A list of the objects needed to make the Messmass Museum, with prices.">메스매스 뮤지엄을 만들기 위해 필요한 오브제 목록과 가격.</p>
+          <p data-ko="폐관식에서 이 물품들을 경매로 내놓는 이벤트가 예정되어있었으나, 참여 정원 미달로 인해 취소되었다." data-en="An event to auction these items was planned for the closing ceremony, but it was cancelled because too few people signed up.">폐관식에서 이 물품들을 경매로 내놓는 이벤트가 예정되어있었으나, 참여 정원 미달로 인해 취소되었다.</p>
+          <p data-ko="혹시나 미술관을 만들고자 하는 분들이 있다면 참고하시라고 공유합니다." data-en="Shared for reference, in case anyone out there would like to make a museum.">혹시나 미술관을 만들고자 하는 분들이 있다면 참고하시라고 공유합니다.</p>
+          <table class="buy-table">
+            <thead><tr><th scope="col" class="b-img" data-ko="이미지" data-en="Image">이미지</th><th scope="col" class="b-name" data-ko="이름" data-en="Item">이름</th><th scope="col" class="b-src" data-ko="입수처" data-en="Source">입수처</th><th scope="col" class="b-price" data-ko="가격" data-en="Price">가격</th></tr></thead>
+            <tbody>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="가격표(프라이스칩)" data-en="Price tags (price chips)">가격표(프라이스칩)</td><td class="b-src" data-ko="인터넷" data-en="Online">인터넷</td><td class="b-price">₩ 11,700</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="데코타일" data-en="Vinyl floor tiles">데코타일</td><td class="b-src" data-ko="인터넷" data-en="Online">인터넷</td><td class="b-price">₩ 33,600</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="락커" data-en="Lockers">락커</td><td class="b-src" data-ko="당근마켓" data-en="Karrot (Danggeun Market)">당근마켓</td><td class="b-price" data-ko="무료나눔" data-en="Given away free">무료나눔</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="레일조명" data-en="Track lighting">레일조명</td><td class="b-src" data-ko="메스매스 제공" data-en="Provided by Messmass">메스매스 제공</td><td class="b-price" data-ko="메스매스 제공" data-en="Provided by Messmass">메스매스 제공</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="로프 차단봉 2개+로프" data-en="2 rope stanchions + rope">로프 차단봉 2개+로프</td><td class="b-src" data-ko="인터넷" data-en="Online">인터넷</td><td class="b-price">₩ 50,200</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="리플렛 꽂이" data-en="Leaflet holder">리플렛 꽂이</td><td class="b-src" data-ko="다이소" data-en="Daiso">다이소</td><td class="b-price">₩ 1,000</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="리플렛" data-en="Leaflets">리플렛</td><td class="b-src" data-ko="을지로인쇄소" data-en="Euljiro print shop">을지로인쇄소</td><td class="b-price">₩ 86,000</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="모니터 2대" data-en="2 monitors">모니터 2대</td><td class="b-src" data-ko="메스매스 제공" data-en="Provided by Messmass">메스매스 제공</td><td class="b-price" data-ko="메스매스 제공" data-en="Provided by Messmass">메스매스 제공</td></tr>
+            <tr><td class="b-img"><img src="MMMAimg/purchase-bench.jpg" width="900" height="470" alt="벤치 당근마켓 거래 내역 캡처" loading="lazy"></td><td class="b-name" data-ko="벤치" data-en="Bench">벤치</td><td class="b-src" data-ko="당근마켓" data-en="Karrot (Danggeun Market)">당근마켓</td><td class="b-price">₩ 20,000</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="벨트 차단봉 2개" data-en="2 belt stanchions">벨트 차단봉 2개</td><td class="b-src" data-ko="당근마켓" data-en="Karrot (Danggeun Market)">당근마켓</td><td class="b-price">₩ 20,000</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="분리수거함 3개" data-en="3 recycling bins">분리수거함 3개</td><td class="b-src" data-ko="인터넷" data-en="Online">인터넷</td><td class="b-price">₩ 28,830</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="세 모금 컵+디스펜서" data-en="Three-sip cups + dispenser">세 모금 컵+디스펜서</td><td class="b-src" data-ko="인터넷" data-en="Online">인터넷</td><td class="b-price">₩ 15,980</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="스피커" data-en="Speakers">스피커</td><td class="b-src" data-ko="메스매스 제공" data-en="Provided by Messmass">메스매스 제공</td><td class="b-price" data-ko="메스매스 제공" data-en="Provided by Messmass">메스매스 제공</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="시트지" data-en="Vinyl lettering sheets">시트지</td><td class="b-src" data-ko="하나디피" data-en="Hana DP">하나디피</td><td class="b-price">₩ 220,000</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="안전 손잡이" data-en="Safety handrail">안전 손잡이</td><td class="b-src" data-ko="인터넷" data-en="Online">인터넷</td><td class="b-price">₩ 10,800</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="암막" data-en="Blackout curtain">암막</td><td class="b-src" data-ko="박정아 개인 소장품" data-en="From Bahc Jung A’s own belongings">박정아 개인 소장품</td><td class="b-price" data-ko="박정아 개인 소장품" data-en="From Bahc Jung A’s own belongings">박정아 개인 소장품</td></tr>
+            <tr><td class="b-img"><img src="MMMAimg/purchase-drink-holder.jpg" width="900" height="462" alt="음료보관대 당근마켓 거래 내역 캡처" loading="lazy"></td><td class="b-name" data-ko="음료보관대" data-en="Drink holder">음료보관대</td><td class="b-src" data-ko="당근마켓" data-en="Karrot (Danggeun Market)">당근마켓</td><td class="b-price">₩ 43,000</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="자재 (mdf, 투바이 등)" data-en="Building materials (MDF, two-by lumber, etc.)">자재 (mdf, 투바이 등)</td><td class="b-src" data-ko="메스매스 후원" data-en="Sponsored by Messmass">메스매스 후원</td><td class="b-price" data-ko="메스매스 후원" data-en="Sponsored by Messmass">메스매스 후원</td></tr>
+            <tr><td class="b-img"><img src="MMMAimg/purchase-water-dispenser.jpg" width="900" height="467" alt="정수기+생수통 2개 당근마켓 거래 내역 캡처" loading="lazy"></td><td class="b-name" data-ko="정수기+생수통 2개" data-en="Water dispenser + 2 water bottles">정수기+생수통 2개</td><td class="b-src" data-ko="당근마켓" data-en="Karrot (Danggeun Market)">당근마켓</td><td class="b-price">₩ 32,000</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="좌대 2개(인포데스크)" data-en="2 plinths (information desk)">좌대 2개(인포데스크)</td><td class="b-src" data-ko="서주이" data-en="Seo Ju-i">서주이</td><td class="b-price">₩ 60,000</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="컷팅식 리본 10인용" data-en="Ribbon-cutting ribbon for 10 people">컷팅식 리본 10인용</td><td class="b-src" data-ko="인터넷" data-en="Online">인터넷</td><td class="b-price">₩ 18,080</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="화살표 안내판 2개" data-en="2 arrow signs">화살표 안내판 2개</td><td class="b-src" data-ko="향동조형화과학연구소" data-en="Hyangdong Johyeonghwa Science Lab">향동조형화과학연구소</td><td class="b-price">₩ 60,000</td></tr>
+            <tr><td class="b-img"></td><td class="b-name" data-ko="a4 배너" data-en="A4 banner">a4 배너</td><td class="b-src" data-ko="당근마켓" data-en="Karrot (Danggeun Market)">당근마켓</td><td class="b-price">₩ 10,000</td></tr>
+            <tr><td class="b-img"><img src="MMMAimg/purchase-extinguisher.jpg" width="900" height="463" alt="CEA-123 소화기 당근마켓 거래 내역 캡처" loading="lazy"></td><td class="b-name" data-ko="CEA-123 소화기" data-en="CEA-123 fire extinguisher">CEA-123 소화기</td><td class="b-src" data-ko="당근마켓" data-en="Karrot (Danggeun Market)">당근마켓</td><td class="b-price">₩ 45,000</td></tr>
+            </tbody>
+            <tfoot><tr><td class="b-img"></td><td class="b-name" colspan="2" data-ko="계" data-en="Total">계</td><td class="b-price">₩ 766,190</td></tr></tfoot>
+          </table>
+        </div>
       </li>
       <li class="arc-item">
         <h3 data-ko="공사 · 설치 사진" data-en="Construction and Installation Photographs">공사 · 설치 사진</h3>
