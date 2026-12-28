@@ -315,6 +315,8 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 .arc-state{font-size:.9rem;color:var(--gray);font-weight:500}
 .arc-item h3{font-size:1.25rem;font-weight:500;letter-spacing:-.02em;line-height:1.35}
 /* 사진은 자르지 않고 한 줄의 높이를 맞춤. --r = 가로/세로 */
+.arc-date{grid-column:1/-1;font-size:.95rem;font-weight:500;color:var(--gray);margin-top:1.6rem}
+.arc-date+.arc-photos{margin-top:.4rem}
 .arc-photos{--h:340px;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0 .5rem}
 .arc-photos::after{content:'';flex:99999 1 0}
 .arc-photos img{flex:calc(var(--r)*100) 1 calc(var(--r)*var(--h));width:0;min-width:0;height:auto;aspect-ratio:var(--r);object-fit:cover;display:block;background:var(--bg2)}
@@ -404,13 +406,23 @@ html[lang="en"] .arch-head .arch-en{display:none}
       </li>
       <li class="arc-item">
         <h3 data-ko="공사 · 설치 사진" data-en="Construction and Installation Photographs">공사 · 설치 사진</h3>
+        <h4 class="arc-date">2026. 02. 17</h4>
         <div class="arc-photos">
           <img src="MMMAimg/construction-01.jpg" width="1050" height="1400" style="--r:0.750" alt="시공 전 빈 전시장" loading="lazy">
           <img src="MMMAimg/construction-02.jpg" width="1050" height="1400" style="--r:0.750" alt="화장실 문 앞에 세운 경사로 골조와 합판" loading="lazy">
+        </div>
+        <h4 class="arc-date">2026. 02. 18</h4>
+        <div class="arc-photos">
+          <img src="MMMAimg/construction-06.jpg" width="1400" height="1050" style="--r:1.333" alt="레일 조명이 켜진 천장과 창문" loading="lazy">
+        </div>
+        <h4 class="arc-date">2026. 02. 20</h4>
+        <div class="arc-photos">
           <img src="MMMAimg/construction-03.jpg" width="1400" height="1050" style="--r:1.333" alt="바닥재를 덮은 경사로" loading="lazy">
           <img src="MMMAimg/construction-04.jpg" width="1400" height="1050" style="--r:1.333" alt="목재로 짠 가벽 골조" loading="lazy">
           <img src="MMMAimg/construction-05.jpg" width="1050" height="1400" style="--r:0.750" alt="MDF를 붙인 안내데스크와 가벽" loading="lazy">
-          <img src="MMMAimg/construction-06.jpg" width="1400" height="1050" style="--r:1.333" alt="레일 조명이 켜진 천장과 창문" loading="lazy">
+        </div>
+        <h4 class="arc-date">2026. 02. 22</h4>
+        <div class="arc-photos">
           <img src="MMMAimg/construction-07.jpg" width="1050" height="1400" style="--r:0.750" alt="가벽에 끼운 첫 번째 모니터" loading="lazy">
           <img src="MMMAimg/construction-08.jpg" width="1400" height="1050" style="--r:1.333" alt="모니터 한 대가 들어간 가벽" loading="lazy">
           <img src="MMMAimg/construction-09.jpg" width="1050" height="1400" style="--r:0.750" alt="이음매에 퍼티를 바르는 모습" loading="lazy">
@@ -419,8 +431,34 @@ html[lang="en"] .arch-head .arch-en{display:none}
           <img src="MMMAimg/construction-12.jpg" width="1050" height="1400" style="--r:0.750" alt="퍼티를 바른 안내데스크 윗면" loading="lazy">
           <img src="MMMAimg/construction-13.jpg" width="1050" height="1400" style="--r:0.750" alt="모서리에 퍼티를 바른 안내데스크" loading="lazy">
           <img src="MMMAimg/construction-14.jpg" width="1400" height="1032" style="--r:1.357" alt="비닐로 덮은 모니터" loading="lazy">
+          <img src="MMMAimg/construction-17.jpg" width="1050" height="1400" style="--r:0.750" alt="안내데스크 모서리에 바른 퍼티" loading="lazy">
+          <img src="MMMAimg/construction-18.jpg" width="1050" height="1400" style="--r:0.750" alt="가벽 가장자리의 퍼티" loading="lazy">
           <img src="MMMAimg/construction-15.jpg" width="1050" height="1400" style="--r:0.750" alt="문밖에서 본 시공 중인 로비" loading="lazy">
           <img src="MMMAimg/construction-16.jpg" width="1050" height="1400" style="--r:0.750" alt="퍼티 작업을 한 가벽과 흰색 안내데스크" loading="lazy">
+        </div>
+        <h4 class="arc-date">2026. 02. 23</h4>
+        <div class="arc-photos">
+          <img src="MMMAimg/construction-19.jpg" width="1050" height="1400" style="--r:0.750" alt="흰색으로 칠한 가벽과 안내데스크, 안쪽 벽에서 작업하는 사람" loading="lazy">
+          <img src="MMMAimg/construction-20.jpg" width="1400" height="1050" style="--r:1.333" alt="안내데스크 뒤에서 롤러를 든 사람" loading="lazy">
+          <img src="MMMAimg/construction-21.jpg" width="1050" height="1400" style="--r:0.750" alt="롤러로 가벽을 칠하는 뒷모습" loading="lazy">
+          <img src="MMMAimg/construction-22.jpg" width="1050" height="1400" style="--r:0.750" alt="모니터 옆을 롤러로 칠하는 뒷모습" loading="lazy">
+          <img src="MMMAimg/construction-23.jpg" width="1050" height="1400" style="--r:0.750" alt="칠이 진행 중인 가벽과 안내데스크" loading="lazy">
+          <img src="MMMAimg/construction-24.jpg" width="1400" height="1050" style="--r:1.333" alt="비닐 한쪽을 벗긴 모니터와 파란 롤러" loading="lazy">
+          <img src="MMMAimg/construction-25.jpg" width="1400" height="1050" style="--r:1.333" alt="난간을 단 경사로와 청소기" loading="lazy">
+          <img src="MMMAimg/construction-26.jpg" width="1400" height="1050" style="--r:1.333" alt="문을 단 화장실과 경사로" loading="lazy">
+          <img src="MMMAimg/construction-27.jpg" width="1050" height="1400" style="--r:0.750" alt="안내데스크에 올려 둔 음료 보관대" loading="lazy">
+          <img src="MMMAimg/construction-28.jpg" width="1400" height="1050" style="--r:1.333" alt="로비에 놓인 차단봉과 안내 스탠드" loading="lazy">
+        </div>
+        <h4 class="arc-date">2026. 02. 24</h4>
+        <div class="arc-photos">
+          <img src="MMMAimg/construction-29.jpg" width="1400" height="1050" style="--r:1.333" alt="모니터에 나타난 로고와 이용 안내" loading="lazy">
+          <img src="MMMAimg/construction-30.jpg" width="1050" height="1400" style="--r:0.750" alt="세로 조명을 단 화장실 내부" loading="lazy">
+          <img src="MMMAimg/construction-31.jpg" width="1400" height="1050" style="--r:1.333" alt="로고와 이용 안내가 켜진 안내데스크" loading="lazy">
+        </div>
+        <h4 class="arc-date" data-ko="촬영일 미상" data-en="Date unknown">촬영일 미상</h4>
+        <div class="arc-photos">
+          <img src="MMMAimg/construction-32.jpg" width="1050" height="1400" style="--r:0.750" alt="화살표 모양 유도 표지 두 개" loading="lazy">
+          <img src="MMMAimg/construction-33.jpg" width="1050" height="1400" style="--r:0.750" alt="복도에 세운 화살표 유도 표지" loading="lazy">
         </div>
       </li>
       <li class="arc-item">
