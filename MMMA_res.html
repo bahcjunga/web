@@ -315,6 +315,9 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 .arc-state{font-size:.9rem;color:var(--gray);font-weight:500}
 .arc-item h3{font-size:1.25rem;font-weight:500;letter-spacing:-.02em;line-height:1.35}
 /* 사진은 자르지 않고 한 줄의 높이를 맞춤. --r = 가로/세로 */
+.arc-video{grid-column:1/-1;aspect-ratio:16/9;background:#000;margin-top:.4rem}
+.arc-video iframe{width:100%;height:100%;border:0;display:block}
+.arc-link{grid-column:1/-1;justify-self:start;font-size:.95rem;font-weight:500;color:#000;text-underline-offset:4px;margin-top:.8rem}
 .arc-date{grid-column:1/-1;font-size:.95rem;font-weight:500;color:var(--gray);margin-top:1.6rem}
 .arc-date+.arc-photos{margin-top:.4rem}
 .arc-photos{--h:340px;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0 .5rem}
@@ -471,7 +474,24 @@ html[lang="en"] .arch-head .arch-en{display:none}
       </li>
       <li class="arc-item">
         <h3 data-ko="철거 기록" data-en="Demolition Records">철거 기록</h3>
-        <span class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</span>
+        <h4 class="arc-date">2026. 03. 19</h4>
+        <div class="arc-photos">
+          <img src="MMMAimg/demolition-01.jpg" width="1050" height="1400" style="--r:0.750" alt="카메라를 삼각대에 올리는 작업자" loading="lazy">
+          <img src="MMMAimg/demolition-02.jpg" width="1050" height="1400" style="--r:0.750" alt="철거를 기록할 카메라를 맞추는 모습" loading="lazy">
+          <img src="MMMAimg/demolition-03.jpg" width="1050" height="1400" style="--r:0.750" alt="삼각대에 세운 카메라 옆의 작업자" loading="lazy">
+          <img src="MMMAimg/demolition-04.jpg" width="1050" height="1400" style="--r:0.750" alt="골조에서 떼어 낸 각목을 든 작업자" loading="lazy">
+          <img src="MMMAimg/demolition-05.jpg" width="1050" height="1400" style="--r:0.750" alt="각목을 옮기는 작업자" loading="lazy">
+          <img src="MMMAimg/demolition-06.jpg" width="1050" height="1400" style="--r:0.750" alt="바닥에 흩어진 각목과 작업자" loading="lazy">
+          <img src="MMMAimg/demolition-07.jpg" width="1050" height="1400" style="--r:0.750" alt="쓰러진 가벽 골조와 안내데스크" loading="lazy">
+          <img src="MMMAimg/demolition-08.jpg" width="1050" height="1400" style="--r:0.750" alt="쓰러진 가벽 골조 옆의 작업자" loading="lazy">
+          <img src="MMMAimg/demolition-09.jpg" width="1050" height="1400" style="--r:0.750" alt="해체한 골조와 공구" loading="lazy">
+        </div>
+        <h4 class="arc-date" data-ko="철거 영상" data-en="Demolition video">철거 영상</h4>
+        <div class="arc-video"><iframe src="https://www.youtube-nocookie.com/embed/h0E6wggATIE" title="메스매스 뮤지엄 철거 영상" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <a class="arc-link" href="https://youtu.be/h0E6wggATIE" target="_blank" rel="noopener" data-ko="YouTube에서 보기 →" data-en="Watch on YouTube →">YouTube에서 보기 →</a>
+        <div class="arc-photos">
+          <img src="MMMAimg/demolition-10.jpg" width="1800" height="1253" style="--r:1.437" alt="철거 영상 편집 화면" loading="lazy">
+        </div>
       </li>
     </ul>
   </div>
