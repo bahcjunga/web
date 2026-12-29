@@ -301,10 +301,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .about-hero h1{font-size:2.4rem}
 }
 /* docent videos */
-.docent{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5rem;padding:3rem 2rem 5rem;max-width:1200px}
-.docent video{display:block;width:100%;background:#000;grid-column:span 2;aspect-ratio:9/16;object-fit:contain}
-.docent video.wide{grid-column:span 3;aspect-ratio:16/9}
-@media(max-width:640px){.docent{padding:2rem 1.2rem 3.5rem;gap:1.2rem}.docent video,.docent video.wide{grid-column:1/-1}}
+.docent{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;padding:3rem 2rem 5rem;max-width:1200px;align-items:start}
+.docent video{display:block;width:100%;background:#000;aspect-ratio:9/16;object-fit:contain}
+.docent video.wide{aspect-ratio:16/9}
+.docent-pair{display:grid;gap:1.5rem;min-width:0}
+@media(max-width:640px){.docent{grid-template-columns:minmax(0,1fr);padding:2rem 1.2rem 3.5rem}.docent,.docent-pair{gap:1.2rem}}
 </style>
 </head>
 <body>
@@ -348,10 +349,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <video class="tall" controls playsinline preload="none" poster="MMMAimg/docent-2.jpg" src="MMMAimg/docent-2.mp4" aria-label="온라인 도슨트 2"></video>
     <video class="tall" controls playsinline preload="none" poster="MMMAimg/docent-3.jpg" src="MMMAimg/docent-3.mp4" aria-label="온라인 도슨트 3"></video>
     <video class="tall" controls playsinline preload="none" poster="MMMAimg/docent-4.jpg" src="MMMAimg/docent-4.mp4" aria-label="온라인 도슨트 4"></video>
-    <video class="tall" controls playsinline preload="none" poster="MMMAimg/docent-7.jpg" src="MMMAimg/docent-7.mp4" aria-label="온라인 도슨트 7"></video>
-    <video class="tall" controls playsinline preload="none" poster="MMMAimg/docent-8.jpg" src="MMMAimg/docent-8.mp4" aria-label="온라인 도슨트 8"></video>
-    <video class="wide" controls playsinline preload="none" poster="MMMAimg/docent-5.jpg" src="MMMAimg/docent-5.mp4" aria-label="온라인 도슨트 5"></video>
-    <video class="wide" controls playsinline preload="none" poster="MMMAimg/docent-6.jpg" src="MMMAimg/docent-6.mp4" aria-label="온라인 도슨트 6"></video>
+    <video class="tall" controls playsinline preload="none" poster="MMMAimg/docent-7.jpg" src="MMMAimg/docent-7.mp4" aria-label="온라인 도슨트 5"></video>
+    <div class="docent-pair">
+    <video class="wide" controls playsinline preload="none" poster="MMMAimg/docent-5.jpg" src="MMMAimg/docent-5.mp4" aria-label="온라인 도슨트 6"></video>
+    <video class="wide" controls playsinline preload="none" poster="MMMAimg/docent-6.jpg" src="MMMAimg/docent-6.mp4" aria-label="온라인 도슨트 7"></video>
+    </div>
 </section>
 </main>
 
