@@ -267,30 +267,33 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .talk-meta{font-size:.9rem;color:var(--gray)}
 .talk-sub{font-size:.92rem;color:#444;line-height:1.5}
 .talk-more{font-size:.9rem;font-weight:500;white-space:nowrap;margin-top:1rem}
-/* ---- 미리보기 카드 (리뷰 · 인터뷰 · 아카이브) ---- */
-.pv-grid{display:grid;gap:2rem 1.5rem}
-.pv-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.pv-grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.pv-grid.c6{grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5rem 1rem}
-.pv{display:block;min-width:0;color:#000;text-decoration:none}
-.pv-img{display:block;aspect-ratio:3/2;background:var(--bg2);overflow:hidden}
-.c6 .pv-img{aspect-ratio:1/1}
-.pv-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-.pv:hover .pv-img img{transform:scale(1.03)}
-.pv:hover .pv-t{text-decoration:underline;text-underline-offset:4px}
-.pv:focus-visible{outline:2px solid #000;outline-offset:4px}
-.pv-b{display:block;min-width:0;padding-top:.9rem}
-.pv-t{display:block;font-size:1.15rem;font-weight:500;letter-spacing:-.02em;line-height:1.4;word-break:keep-all}
-.c6 .pv-t{font-size:1.05rem}
-.pv-by{display:block;font-size:.85rem;line-height:1.6;color:var(--gray);margin-top:.5rem}
-@media(max-width:900px){.pv-grid.c4{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem .8rem}.pv-grid.c6{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem .7rem}}
-@media(max-width:640px){.pv-grid.c3{grid-template-columns:minmax(0,1fr);gap:1.2rem}.c3 .pv{display:grid;grid-template-columns:118px minmax(0,1fr);gap:1rem;align-items:start}.c3 .pv-img{aspect-ratio:1/1}.c3 .pv-b{padding-top:0}.pv-b{padding-top:.6rem}.pv-t{font-size:1.02rem}.c6 .pv-t{font-size:.98rem}.pv-by{font-size:.8rem;margin-top:.35rem}}
-.pv-group{padding:0 2rem}
-.pv-group+.pv-group{margin-top:4.5rem}
-.pv-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-top:2px solid #000;padding:.9rem 0 1.5rem}
-.pv-head h3{font-size:1.6rem;font-weight:600;letter-spacing:-.03em;line-height:1.25}
-.pv-head a{flex:0 0 auto;font-size:.9rem;font-weight:500;color:#000;text-underline-offset:4px}
-@media(max-width:640px){.pv-group{padding:0 1.2rem}.pv-group+.pv-group{margin-top:3rem}.pv-head{padding:.8rem 0 1.2rem}.pv-head h3{font-size:1.35rem}.pv-head a{font-size:.85rem}}
+/* ---- 글자 중심 미리보기 (인터뷰 페이지와 같은 모양) ---- */
+.tx-q,.about-body .tx-q{font-size:clamp(1.25rem,2.2vw,1.7rem);line-height:1.5;font-weight:500;letter-spacing:-.02em;color:#111;max-width:none;word-break:keep-all}
+.tx-btns{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem}
+.tx-q+.tx-btns{margin-top:1.8rem}
+.tx-btns a{display:block;padding:.6rem 1.2rem;border:1px solid #000;background:#fff;font-size:.95rem;font-weight:500;line-height:1.5;color:#000;text-decoration:none;transition:background .15s,color .15s}
+.tx-btns a:hover{background:#000;color:#fff}
+.tx-btns a:focus-visible{outline:2px solid #000;outline-offset:3px}
+@media(max-width:640px){.tx-btns{gap:.4rem}.tx-btns a{padding:.55rem .9rem;font-size:.88rem}.tx-q+.tx-btns{margin-top:1.4rem}}
+.tx-group{padding:0 2rem}
+.tx-group+.tx-group{margin-top:4.5rem}
+.tx-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-top:2px solid #000;padding:.9rem 0 1.5rem}
+.tx-head h3{font-size:1.6rem;font-weight:600;letter-spacing:-.03em;line-height:1.25}
+.tx-head a{flex:0 0 auto;font-size:.9rem;font-weight:500;color:#000;text-underline-offset:4px}
+@media(max-width:640px){.tx-group{padding:0 1.2rem}.tx-group+.tx-group{margin-top:3rem}.tx-head{padding:.8rem 0 1.2rem}.tx-head h3{font-size:1.35rem}.tx-head a{font-size:.85rem}}
+.tx-list{list-style:none}
+.tx-list a{display:grid;grid-template-columns:200px minmax(0,1fr);gap:2rem;align-items:center;padding:1.5rem 0;color:#000;text-decoration:none}
+.tx-list li:first-child a{padding-top:0}
+.tx-list li:last-child a{padding-bottom:0}
+.tx-list li+li a{border-top:1px solid var(--line)}
+.tx-list img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--line)}
+.tx-b{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.tx-t{font-size:clamp(1.15rem,1.9vw,1.6rem);font-weight:500;letter-spacing:-.025em;line-height:1.4;word-break:keep-all}
+.tx-list a:hover .tx-t{text-decoration:underline;text-underline-offset:5px}
+.tx-list a:focus-visible{outline:2px solid #000;outline-offset:3px}
+.tx-e{font-size:1rem;line-height:1.7;color:#333;word-break:keep-all}
+.tx-by{font-size:.88rem;line-height:1.6;color:var(--gray)}
+@media(max-width:640px){.tx-list a{grid-template-columns:120px minmax(0,1fr);gap:1rem;align-items:start;padding:1.2rem 0}.tx-t{font-size:1.05rem}.tx-e{display:none}.tx-by{font-size:.8rem}}
 .panel-foot{padding:2.5rem 2rem 4rem}
 .panel-foot .about-link{margin-top:0}
 .learn-card img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:2rem}
@@ -470,33 +473,39 @@ body{word-break:keep-all;overflow-wrap:break-word}
     <h2 class="acc-title"><button class="acc-head" type="button" id="acchead-res" aria-expanded="false" aria-controls="accpanel-res"><span class="acc-name" data-ko="연구 · 아카이브" data-en="Research · Archive">연구 · 아카이브</span><span class="acc-icon" aria-hidden="true"></span></button></h2>
     <div class="acc-panel" id="accpanel-res" role="region" aria-labelledby="acchead-res"><div class="acc-inner">
       <p class="panel-lead acc-lead" data-ko="《메스매스 뮤지엄》에 대한 리뷰와 창작자 인터뷰, 제작 · 철거 기록을 모았습니다." data-en="Reviews of 《Messmass Museum of Art》, interviews with its creators, and records of its making and demolition.">《메스매스 뮤지엄》에 대한 리뷰와 창작자 인터뷰, 제작 · 철거 기록을 모았습니다.</p>
-    <div class="pv-group">
-      <div class="pv-head"><h3 data-ko="리뷰" data-en="Reviews">리뷰</h3><a href="MMMA_res.html#research" data-ko="전체 보기 →" data-en="View all →">전체 보기 →</a></div>
-      <div class="pv-grid c3">
-        <a class="pv" href="MMMA_r1.html"><span class="pv-img"><img src="MMMAimg/review-thumb-1.jpg" width="540" height="360" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="진짜 그럴싸해서 다 같이 환호성을 질렀거든요" data-en="It looked so real that we all cheered">진짜 그럴싸해서 다 같이 환호성을 질렀거든요</span><span class="pv-by" data-ko="강정석 · 2026. 08. 05" data-en="Kang Jeong-seok · 2026. 08. 05">강정석 · 2026. 08. 05</span></span></a>
-        <a class="pv" href="MMMA_r2.html"><span class="pv-img"><img src="MMMAimg/review-thumb-2.jpg" width="540" height="360" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="박정아 &amp; Jini Kim, 《메스매스》: 실재 위의 가상, 그리고 임시적 역사로서 퍼포먼스의 시간" data-en="Bahc Jung A &amp; Jini Kim, 《Messmass》: The Virtual upon the Real, and the Time of Performance as Provisional History">박정아 &amp; Jini Kim, 《메스매스》: 실재 위의 가상, 그리고 임시적 역사로서 퍼포먼스의 시간</span><span class="pv-by" data-ko="김민관 · [ARTSCENE:티스토리] · 2026. 04. 10" data-en="Kim Min-kwan · [ARTSCENE:Tistory] · 2026. 04. 10">김민관 · [ARTSCENE:티스토리] · 2026. 04. 10</span></span></a>
-        <a class="pv" href="MMMA_res.html#audience"><span class="pv-img"><img src="MMMAimg/review-thumb-3.jpg" width="540" height="360" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="관객 리뷰" data-en="Visitor Reviews">관객 리뷰</span></span></a>
-      </div>
+    <div class="tx-group">
+      <div class="tx-head"><h3 data-ko="리뷰" data-en="Reviews">리뷰</h3><a href="MMMA_res.html#research" data-ko="전체 보기 →" data-en="View all →">전체 보기 →</a></div>
+      <ul class="tx-list">
+        <li><a href="MMMA_r1.html"><img src="MMMAimg/review-thumb-1.jpg" width="540" height="360" alt="" loading="lazy"><span class="tx-b"><span class="tx-t" data-ko="진짜 그럴싸해서 다 같이 환호성을 질렀거든요" data-en="It looked so real that we all cheered">진짜 그럴싸해서 다 같이 환호성을 질렀거든요</span><span class="tx-e" data-ko="제도를 재현하려 했지만 제도가 만들어졌다." data-en="They set out to reproduce an institution, but an institution was made.">제도를 재현하려 했지만 제도가 만들어졌다.</span><span class="tx-by" data-ko="강정석 · 2026. 08. 05" data-en="Kang Jeong-seok · 2026. 08. 05">강정석 · 2026. 08. 05</span></span></a></li>
+        <li><a href="MMMA_r2.html"><img src="MMMAimg/review-thumb-2.jpg?v=2" width="850" height="566" alt="" loading="lazy"><span class="tx-b"><span class="tx-t" data-ko="박정아 &amp; Jini Kim, 《메스매스》: 실재 위의 가상, 그리고 임시적 역사로서 퍼포먼스의 시간" data-en="Bahc Jung A &amp; Jini Kim, 《Messmass》: The Virtual upon the Real, and the Time of Performance as Provisional History">박정아 &amp; Jini Kim, 《메스매스》: 실재 위의 가상, 그리고 임시적 역사로서 퍼포먼스의 시간</span><span class="tx-e" data-ko="《메스매스》는 박물관을 흉내 낸 의사-박물관 혹은 가짜-박물관이라 할 수 있는데," data-en="《Messmass》 could be called a pseudo-museum, or a fake museum, that imitates a museum,">《메스매스》는 박물관을 흉내 낸 의사-박물관 혹은 가짜-박물관이라 할 수 있는데,</span><span class="tx-by" data-ko="김민관 · [ARTSCENE:티스토리] · 2026. 04. 10" data-en="Kim Min-kwan · [ARTSCENE:Tistory] · 2026. 04. 10">김민관 · [ARTSCENE:티스토리] · 2026. 04. 10</span></span></a></li>
+        <li><a href="MMMA_res.html#audience"><img src="MMMAimg/review-thumb-3.jpg" width="540" height="360" alt="" loading="lazy"><span class="tx-b"><span class="tx-t" data-ko="관객 리뷰" data-en="Visitor Reviews">관객 리뷰</span></span></a></li>
+      </ul>
     </div>
-    <div class="pv-group">
-      <div class="pv-head"><h3 data-ko="창작자 인터뷰" data-en="Creator Interviews">창작자 인터뷰</h3><a href="MMMA_int.html" data-ko="전체 보기 →" data-en="View all →">전체 보기 →</a></div>
-      <div class="pv-grid c6">
-        <a class="pv" href="MMMA_int.html#choi"><span class="pv-img"><img src="MMMAimg/interview-thumb-choi.jpg" width="480" height="480" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="최정화" data-en="Choi Jeong-hwa">최정화</span></span></a>
-        <a class="pv" href="MMMA_int.html#park"><span class="pv-img"><img src="MMMAimg/interview-thumb-park.jpg" width="480" height="480" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="박주원" data-en="Park Ju-won">박주원</span></span></a>
-        <a class="pv" href="MMMA_int.html#leecr"><span class="pv-img"><img src="MMMAimg/interview-thumb-leecr.jpg" width="480" height="480" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="이채린" data-en="Lee Chae-rin">이채린</span></span></a>
-        <a class="pv" href="MMMA_int.html#kimhs"><span class="pv-img"><img src="MMMAimg/interview-thumb-kimhs.jpg" width="480" height="480" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="김현승" data-en="Kim Hyeon-seung">김현승</span></span></a>
-        <a class="pv" href="MMMA_int.html#docent"><span class="pv-img"><img src="MMMAimg/interview-thumb-docent.jpg" width="480" height="480" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="도슨트" data-en="Docent">도슨트</span></span></a>
-        <a class="pv" href="MMMA_int.html#messmass"><span class="pv-img"><img src="MMMAimg/interview-thumb-messmass.jpg" width="480" height="480" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="메스매스" data-en="Messmass">메스매스</span></span></a>
-      </div>
+    <div class="tx-group">
+      <div class="tx-head"><h3 data-ko="창작자 인터뷰" data-en="Creator Interviews">창작자 인터뷰</h3><a href="MMMA_int.html" data-ko="전체 보기 →" data-en="View all →">전체 보기 →</a></div>
+      <p class="tx-q" data-ko="“ 한 명의 박정아를 키우기 위해서는 온 마을이 필요하다. ” by 김현승" data-en="“ It takes a whole village to raise one Bahc Jung A. ” by Kim Hyeon-seung">“ 한 명의 박정아를 키우기 위해서는 온 마을이 필요하다. ” by 김현승</p>
+      <ul class="tx-btns">
+        <li><a href="MMMA_int.html#choi" data-ko="최정화" data-en="Choi Jeong-hwa">최정화</a></li>
+        <li><a href="MMMA_int.html#park" data-ko="박주원" data-en="Park Ju-won">박주원</a></li>
+        <li><a href="MMMA_int.html#leecr" data-ko="이채린" data-en="Lee Chae-rin">이채린</a></li>
+        <li><a href="MMMA_int.html#kimhs" data-ko="김현승" data-en="Kim Hyeon-seung">김현승</a></li>
+        <li><a href="MMMA_int.html#docent" data-ko="도슨트" data-en="Docent">도슨트</a></li>
+        <li><a href="MMMA_int.html#messmass" data-ko="메스매스" data-en="Messmass">메스매스</a></li>
+      </ul>
     </div>
-    <div class="pv-group">
-      <div class="pv-head"><h3 data-ko="전시 아카이브" data-en="Exhibition Archive">전시 아카이브</h3><a href="MMMA_res.html#archive" data-ko="전체 보기 →" data-en="View all →">전체 보기 →</a></div>
-      <div class="pv-grid c4">
-        <a class="pv" href="MMMA_res.html#arc-sketch"><span class="pv-img"><img src="MMMAimg/archive-thumb-sketch.jpg" width="600" height="400" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="초기 기획 스케치" data-en="Early Planning Sketches">초기 기획 스케치</span></span></a>
-        <a class="pv" href="MMMA_res.html#arc-design"><span class="pv-img"><img src="MMMAimg/archive-thumb-design.jpg" width="600" height="400" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="건축 설계" data-en="Architectural Design">건축 설계</span></span></a>
-        <a class="pv" href="MMMA_res.html#arc-purchase"><span class="pv-img"><img src="MMMAimg/archive-thumb-purchase.jpg" width="600" height="400" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="구매 내역" data-en="Purchase Records">구매 내역</span></span></a>
-        <a class="pv" href="MMMA_res.html#arc-demolition"><span class="pv-img"><img src="MMMAimg/archive-thumb-demolition.jpg" width="600" height="400" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="철거 기록" data-en="Demolition Records">철거 기록</span></span></a>
-      </div>
+    <div class="tx-group">
+      <div class="tx-head"><h3 data-ko="전시 아카이브" data-en="Exhibition Archive">전시 아카이브</h3><a href="MMMA_res.html#archive" data-ko="전체 보기 →" data-en="View all →">전체 보기 →</a></div>
+      <ul class="tx-btns">
+        <li><a href="MMMA_res.html#arc-sketch" data-ko="초기 기획 스케치" data-en="Early Planning Sketches">초기 기획 스케치</a></li>
+        <li><a href="MMMA_res.html#arc-design" data-ko="건축 설계" data-en="Architectural Design">건축 설계</a></li>
+        <li><a href="MMMA_res.html#arc-amu" data-ko="MI · AMU DESIGN" data-en="MI · AMU DESIGN">MI · AMU DESIGN</a></li>
+        <li><a href="MMMA_res.html#arc-poster" data-ko="포스터 · 카드뉴스" data-en="Posters and Card News">포스터 · 카드뉴스</a></li>
+        <li><a href="MMMA_res.html#arc-purchase" data-ko="구매 내역" data-en="Purchase Records">구매 내역</a></li>
+        <li><a href="MMMA_res.html#arc-construction" data-ko="공사 · 설치 사진" data-en="Construction and Installation Photographs">공사 · 설치 사진</a></li>
+        <li><a href="MMMA_res.html#arc-citation" data-ko="수록 · 인용" data-en="Publications &amp; Citations">수록 · 인용</a></li>
+        <li><a href="MMMA_res.html#arc-reality" data-ko="조감도 · 실물" data-en="Rendering · Reality">조감도 · 실물</a></li>
+        <li><a href="MMMA_res.html#arc-demolition" data-ko="철거 기록" data-en="Demolition Records">철거 기록</a></li>
+      </ul>
     </div>
     <div class="panel-foot"><a class="about-link" href="MMMA_res.html" data-ko="더 알아보기 →" data-en="Learn more →">더 알아보기 →</a></div>
     </div></div>
