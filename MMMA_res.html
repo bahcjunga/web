@@ -325,6 +325,13 @@ a.res-item:hover .res-title{text-decoration:underline;text-decoration-thickness:
 .amu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1rem}
 .amu-grid img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--bg2)}
 @media(max-width:640px){.amu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.arc-cite{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:1.5rem 2.5rem;margin-top:.6rem}
+.arc-cite+.arc-cite{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:2.5rem}
+.arc-cite .arc-link{margin-top:1.2rem}
+.arc-cite img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.about-body .arc-cite .cite-src{font-size:.95rem;color:var(--gray);line-height:1.6;margin:0}
+.arc-cite .cite-title{font-size:1.25rem;font-weight:500;letter-spacing:-.02em;line-height:1.45;margin:.5rem 0;word-break:keep-all}
+@media(max-width:900px){.arc-cite{grid-template-columns:minmax(0,1fr)}}
 .arc-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:.6rem}
 .arc-plans a{display:flex;align-items:center;border:1px solid var(--line);background:#fff}
 .arc-plans a:hover{border-color:#000}
@@ -653,7 +660,15 @@ html[lang="en"] .arch-head .arch-en{display:none}
       <li class="arc-item"><details>
         <summary><h3 data-ko="수록 · 인용" data-en="Publications &amp; Citations">수록 · 인용</h3><span class="arc-icon" aria-hidden="true"></span></summary>
         <div class="arc-panel">
-          <p class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</p>
+          <div class="arc-cite">
+            <a href="MMMAimg/press-monthly-art-202604.jpg" target="_blank" rel="noopener"><img src="MMMAimg/press-monthly-art-202604-s.jpg" width="900" height="1145" alt="월간미술 2026년 4월호 59쪽, 박정아&amp;JINI KIM 협업 프로젝트: 메스매스 뮤지엄" loading="lazy"></a>
+            <div>
+              <p class="cite-src" data-ko="월간미술 2026년 4월호" data-en="Monthly Art (Wolgan Misool), April 2026">월간미술 2026년 4월호</p>
+              <h4 class="cite-title" data-ko="박정아&amp;JINI KIM 협업 프로젝트: 메스매스 뮤지엄" data-en="Bahc Jung A &amp; JINI KIM Collaborative Project: Messmass Museum">박정아&amp;JINI KIM 협업 프로젝트: 메스매스 뮤지엄</h4>
+              <p class="cite-src" data-ko="Editor’s Pick, 59쪽" data-en="Editor’s Pick, p. 59">Editor’s Pick, 59쪽</p>
+              <a class="arc-link" href="MMMAimg/press-monthly-art-202604.jpg" target="_blank" rel="noopener" data-ko="크게 보기 →" data-en="View larger →">크게 보기 →</a>
+            </div>
+          </div>
         </div>
       </details></li>
       <li class="arc-item"><details>
