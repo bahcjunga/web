@@ -304,6 +304,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .docent{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;padding:3rem 2rem 5rem;max-width:1200px;align-items:start}
 .docent video{display:block;width:100%;background:#000;aspect-ratio:9/16;object-fit:contain}
 .docent video.wide{aspect-ratio:16/9}
+.docent-link{position:relative;display:block;color:#fff;text-decoration:none}
+.docent-link img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.docent-link span{position:absolute;left:0;right:0;bottom:0;padding:.9rem 1rem;background:#000;font-size:.9rem;font-weight:500}
+.docent-link:hover span{text-decoration:underline;text-underline-offset:4px}
 .docent-pair{display:grid;gap:1.5rem;min-width:0}
 @media(max-width:640px){.docent{grid-template-columns:minmax(0,1fr);padding:2rem 1.2rem 3.5rem}.docent,.docent-pair{gap:1.2rem}}
 </style>
@@ -345,9 +349,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <h1 data-ko="온라인 도슨트" data-en="Online docent">온라인 도슨트</h1>
 </section>
 <section class="docent">
-    <video class="tall" controls playsinline preload="none" poster="MMMAimg/docent-1.jpg" src="MMMAimg/docent-1.mp4" aria-label="온라인 도슨트 1"></video>
-    <video class="tall" controls playsinline preload="none" poster="MMMAimg/docent-2.jpg" src="MMMAimg/docent-2.mp4" aria-label="온라인 도슨트 2"></video>
-    <video class="tall" controls playsinline preload="none" poster="MMMAimg/docent-3.jpg" src="MMMAimg/docent-3.mp4" aria-label="온라인 도슨트 3"></video>
+    <a class="docent-link" href="https://www.instagram.com/share/EPE_x-h0K" target="_blank" rel="noopener">
+      <img src="MMMAimg/docent-1.jpg" width="404" height="720" alt="온라인 도슨트 1">
+      <span data-ko="인스타그램에서 보기 →" data-en="Watch on Instagram →">인스타그램에서 보기 →</span>
+    </a>
+    <a class="docent-link" href="https://www.instagram.com/share/Ie8NyNwqV" target="_blank" rel="noopener">
+      <img src="MMMAimg/docent-2.jpg" width="404" height="720" alt="온라인 도슨트 2">
+      <span data-ko="인스타그램에서 보기 →" data-en="Watch on Instagram →">인스타그램에서 보기 →</span>
+    </a>
+    <a class="docent-link" href="https://www.instagram.com/share/FgUvNGHRT" target="_blank" rel="noopener">
+      <img src="MMMAimg/docent-3.jpg" width="404" height="720" alt="온라인 도슨트 3">
+      <span data-ko="인스타그램에서 보기 →" data-en="Watch on Instagram →">인스타그램에서 보기 →</span>
+    </a>
     <video class="tall" controls playsinline preload="none" poster="MMMAimg/docent-4.jpg" src="MMMAimg/docent-4.mp4" aria-label="온라인 도슨트 4"></video>
     <video class="tall" controls playsinline preload="none" poster="MMMAimg/docent-7.jpg" src="MMMAimg/docent-7.mp4" aria-label="온라인 도슨트 5"></video>
     <div class="docent-pair">
