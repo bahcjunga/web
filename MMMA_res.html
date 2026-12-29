@@ -332,7 +332,11 @@ a.res-item:hover .res-title{text-decoration:underline;text-decoration-thickness:
 .amu-leaflet a{display:block;border:1px solid var(--line)}
 .amu-leaflet a:hover{border-color:#000}
 .amu-leaflet img{display:block;width:100%;height:auto}
-@media(max-width:640px){.amu-sign{flex-wrap:wrap}.amu-sign a{flex:1 1 28%}.amu-sign a:nth-child(2){flex:0 0 100%;order:1}.amu-leaflet{grid-template-columns:minmax(0,1fr)}}
+.amu-goods{display:flex;gap:1rem;margin-top:1rem}
+.amu-goods a{flex:var(--r) 1 0;min-width:0}
+.amu-goods a:hover{opacity:.85}
+.amu-goods img{display:block;width:100%;height:auto}
+@media(max-width:640px){.amu-goods{flex-wrap:wrap}.amu-goods a{flex-basis:30%}.amu-goods a:first-child{flex:0 0 100%}.amu-sign{flex-wrap:wrap}.amu-sign a{flex:1 1 28%}.amu-sign a:nth-child(2){flex:0 0 100%;order:1}.amu-leaflet{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.amu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .arc-poster{display:block;max-width:420px;margin-top:.6rem;border:1px solid var(--line)}
 .arc-poster img,.arc-cards img{display:block;width:100%;height:auto}
@@ -573,6 +577,11 @@ html[lang="en"] .arch-head .arch-en{display:none}
           <div class="amu-leaflet">
             <a href="MMMAimg/leaflet-1.jpg" target="_blank" rel="noopener"><img src="MMMAimg/leaflet-1.jpg" width="2800" height="2017" alt="메스매스 뮤지엄 리플렛 앞면 (누르면 크게 보기)" loading="lazy"></a>
             <a href="MMMAimg/leaflet-2.jpg" target="_blank" rel="noopener"><img src="MMMAimg/leaflet-2.jpg" width="2800" height="2017" alt="메스매스 뮤지엄 리플렛 뒷면 (누르면 크게 보기)" loading="lazy"></a>
+          </div>
+          <div class="amu-goods">
+            <a href="MMMAimg/shop-masking-tape.jpg" target="_blank" rel="noopener" style="--r:1.7167"><img src="MMMAimg/shop-masking-tape.jpg" width="1600" height="932" alt="굿즈 디자인: MMMA 마스킹 테이프 (누르면 크게 보기)" loading="lazy"></a>
+            <a href="MMMAimg/shop-sticker-sheet.jpg" target="_blank" rel="noopener" style="--r:0.7500"><img src="MMMAimg/shop-sticker-sheet.jpg" width="864" height="1152" alt="굿즈 디자인: MMMA 로고 투명 스티커 (누르면 크게 보기)" loading="lazy"></a>
+            <a href="MMMAimg/shop-sticker-set.jpg" target="_blank" rel="noopener" style="--r:0.7075"><img src="MMMAimg/shop-sticker-set.jpg" width="832" height="1176" alt="굿즈 디자인: MMMA 로고 스티커 3종 set (누르면 크게 보기)" loading="lazy"></a>
           </div>
         </div>
       </details></li>
