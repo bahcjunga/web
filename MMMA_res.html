@@ -310,6 +310,7 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 .res-thumb img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--line)}
 .res-item{display:grid;grid-template-columns:240px minmax(0,1fr) 240px;gap:.8rem 2.5rem;padding:2.8rem 0;border-bottom:1px solid var(--line);color:#000;text-decoration:none}
 .about-body .res-no,.about-body .res-by{font-size:.9rem;color:var(--gray);font-weight:500;line-height:1.6;padding-top:.45rem}
+.res-item.no-img{grid-template-columns:minmax(0,1fr)}
 .res-list li:last-child .res-item{border-bottom:none;padding-bottom:0}
 .res-title{font-size:clamp(1.4rem,2.6vw,2.2rem);font-weight:500;letter-spacing:-.025em;line-height:1.3}
 a.res-item:hover .res-title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
@@ -501,8 +502,7 @@ html[lang="en"] .arch-head .arch-en{display:none}
         <p class="res-by" data-ko="김민관 · [ARTSCENE:티스토리] · 2026. 04. 10" data-en="Kim Min-kwan · [ARTSCENE:Tistory] · 2026. 04. 10">김민관 · [ARTSCENE:티스토리] · 2026. 04. 10</p>
       </a></li>
       <li id="audience"><details class="aud">
-        <summary class="res-item">
-          <span class="res-thumb"><img src="MMMAimg/review-thumb-3.jpg" width="540" height="360" alt="" loading="lazy"></span>
+        <summary class="res-item no-img">
           <div>
             <h3 class="res-title" data-ko="관객 리뷰" data-en="Visitor Reviews">관객 리뷰</h3>
             <span class="res-more aud-open" data-ko="리뷰 보기 ↓" data-en="Read reviews ↓">리뷰 보기 ↓</span>
