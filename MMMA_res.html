@@ -226,7 +226,7 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 .logo img{max-width:100%}
 .about-mi img{max-width:100%;height:auto;max-height:56px}
 .about-imgs img{min-width:0}
-.about-sec[id],#audience{scroll-margin-top:90px}
+.about-sec[id],#audience,.arc-item[id]{scroll-margin-top:90px}
 @media(max-width:900px){.about-sec{grid-template-columns:minmax(0,1fr)}.about-hero{padding:3rem 1.5rem 2.5rem}.about-sec{padding:3.5rem 1.5rem}.about-mi{padding:3.5rem 1.5rem}}
 @media(max-width:640px){
   .about-hero{padding:2.5rem 1.2rem 2rem}
@@ -300,10 +300,10 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 @media(max-width:1024px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.mi-pair{grid-template-columns:minmax(0,1fr)}.mi-tile{padding:3rem 1rem}.people{gap:1.8rem 1rem}}
 /* ---- 연구 · 아카이브 ---- */
-.res-lead{margin-top:1.8rem;font-size:1.1rem;line-height:1.7;color:#222;max-width:560px}
+.res-lead{margin-top:1.8rem;font-size:1.1rem;line-height:1.7;color:#222;max-width:680px}
 .about-sec.stack .arch-head{margin-bottom:0}
 .res-list,.arc-list{list-style:none}
-.res-item{display:grid;grid-template-columns:140px minmax(0,1fr) 240px;gap:.8rem 2.5rem;padding:2.8rem 0;border-bottom:1px solid var(--line);color:#000;text-decoration:none}
+.res-item{display:grid;grid-template-columns:240px minmax(0,1fr) 240px;gap:.8rem 2.5rem;padding:2.8rem 0;border-bottom:1px solid var(--line);color:#000;text-decoration:none}
 .about-body .res-no,.about-body .res-by{font-size:.9rem;color:var(--gray);font-weight:500;line-height:1.6;padding-top:.45rem}
 .res-list li:last-child .res-item{border-bottom:none;padding-bottom:0}
 .res-title{font-size:clamp(1.4rem,2.6vw,2.2rem);font-weight:500;letter-spacing:-.025em;line-height:1.3}
@@ -418,6 +418,33 @@ a.res-item:hover .res-title{text-decoration:underline;text-decoration-thickness:
 .arc-photos img{flex:calc(var(--r)*100) 1 calc(var(--r)*var(--h));width:0;min-width:0;height:auto;aspect-ratio:var(--r);object-fit:cover;display:block;background:var(--bg2)}
 @media(max-width:900px){.res-item{grid-template-columns:minmax(0,1fr);padding:2.2rem 0}.about-body .res-no,.about-body .res-by{padding-top:0}.arc-photos{--h:200px;gap:.6rem}}
 @media(max-width:640px){.arc-photos{--h:155px}.arc-photos::after{content:none}.arc-item summary{padding:1.2rem 0}.arc-item h3{font-size:1.1rem}.arc-icon{width:16px;height:16px}.arc-panel{padding-bottom:2rem}.arc-plans{grid-template-columns:minmax(0,1fr);gap:.6rem}}
+/* ---- 미리보기 카드 (리뷰 · 인터뷰 · 아카이브) ---- */
+.pv-grid{display:grid;gap:2rem 1.5rem}
+.pv-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pv-grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pv-grid.c6{grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5rem 1rem}
+.pv{display:block;min-width:0;color:#000;text-decoration:none}
+.pv-img{display:block;aspect-ratio:3/2;background:var(--bg2);overflow:hidden}
+.c6 .pv-img{aspect-ratio:1/1}
+.pv-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.pv:hover .pv-img img{transform:scale(1.03)}
+.pv:hover .pv-t{text-decoration:underline;text-underline-offset:4px}
+.pv:focus-visible{outline:2px solid #000;outline-offset:4px}
+.pv-b{display:block;min-width:0;padding-top:.9rem}
+.pv-t{display:block;font-size:1.15rem;font-weight:500;letter-spacing:-.02em;line-height:1.4;word-break:keep-all}
+.c6 .pv-t{font-size:1.05rem}
+.pv-by{display:block;font-size:.85rem;line-height:1.6;color:var(--gray);margin-top:.5rem}
+@media(max-width:900px){.pv-grid.c4{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem .8rem}.pv-grid.c6{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem .7rem}}
+@media(max-width:640px){.pv-grid.c3{grid-template-columns:minmax(0,1fr);gap:1.2rem}.c3 .pv{display:grid;grid-template-columns:118px minmax(0,1fr);gap:1rem;align-items:start}.c3 .pv-img{aspect-ratio:1/1}.c3 .pv-b{padding-top:0}.pv-b{padding-top:.6rem}.pv-t{font-size:1.02rem}.c6 .pv-t{font-size:.98rem}.pv-by{font-size:.8rem;margin-top:.35rem}}
+.ex-tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.5rem}
+.ex-tab{display:inline-block;font-size:.95rem;font-weight:500;padding:.65rem 1.3rem;border:1px solid #000;background:#fff;color:#000;text-decoration:none;transition:background .15s,color .15s}
+.ex-tab:hover{background:#000;color:#fff}
+@media(max-width:640px){.ex-tabs{gap:.4rem;margin-top:2rem}.ex-tab{font-size:.85rem;padding:.55rem .9rem}}
+.res-thumb{display:block;aspect-ratio:3/2;overflow:hidden;background:var(--bg2)}
+.res-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.about-sec.stack.sec-int{background:var(--bg2)}
+.sec-int .pv-grid{margin-top:2rem}
+.sec-int .pv-img{background:#fff}
 html[lang="en"] .arch-head .arch-en{display:none}
 </style>
 </head>
@@ -457,15 +484,16 @@ html[lang="en"] .arch-head .arch-en{display:none}
 <section class="about-hero">
   <p class="about-crumb" data-ko="메스매스 뮤지엄 / 연구 · 아카이브" data-en="Messmass Museum / Research · Archive">메스매스 뮤지엄 / 연구 · 아카이브</p>
   <h1 data-ko="연구 · 아카이브" data-en="Research · Archive">연구 · 아카이브</h1>
-  <p class="res-lead" data-ko="《메스매스 뮤지엄》에 대한 리뷰와 제작 · 철거 기록을 모았습니다." data-en="Reviews of 《Messmass Museum of Art》 and records of its making and demolition.">《메스매스 뮤지엄》에 대한 리뷰와 제작 · 철거 기록을 모았습니다.</p>
+  <p class="res-lead" data-ko="《메스매스 뮤지엄》에 대한 리뷰와 창작자 인터뷰, 제작 · 철거 기록을 모았습니다." data-en="Reviews of 《Messmass Museum of Art》, interviews with its creators, and records of its making and demolition.">《메스매스 뮤지엄》에 대한 리뷰와 창작자 인터뷰, 제작 · 철거 기록을 모았습니다.</p>
+  <nav class="ex-tabs" aria-label="연구 · 아카이브"><a class="ex-tab" href="#research" data-ko="리뷰" data-en="Reviews">리뷰</a><a class="ex-tab" href="#interview" data-ko="창작자 인터뷰" data-en="Creator Interviews">창작자 인터뷰</a><a class="ex-tab" href="#archive" data-ko="전시 아카이브" data-en="Exhibition Archive">전시 아카이브</a></nav>
 </section>
 
 <section class="about-sec stack" id="research">
-  <div class="arch-head"><h2 data-ko="연구" data-en="Research">연구</h2><span class="arch-en">Research</span></div>
+  <div class="arch-head"><h2 data-ko="리뷰" data-en="Reviews">리뷰</h2><span class="arch-en">Reviews</span></div>
   <div class="about-body">
     <ul class="res-list">
       <li><a class="res-item" href="MMMA_r1.html">
-        <p class="res-no" data-ko="리뷰" data-en="Review">리뷰</p>
+        <span class="res-thumb"><img src="MMMAimg/review-thumb-1.jpg" width="540" height="360" alt="" loading="lazy"></span>
         <div>
           <h3 class="res-title" data-ko="진짜 그럴싸해서 다 같이 환호성을 질렀거든요" data-en="It looked so real that we all cheered">진짜 그럴싸해서 다 같이 환호성을 질렀거든요</h3>
           <p class="res-excerpt" data-ko="제도를 재현하려 했지만 제도가 만들어졌다." data-en="They set out to reproduce an institution, but an institution was made.">제도를 재현하려 했지만 제도가 만들어졌다.</p>
@@ -474,7 +502,7 @@ html[lang="en"] .arch-head .arch-en{display:none}
         <p class="res-by" data-ko="강정석 · 2026. 08. 05" data-en="Kang Jeong-seok · 2026. 08. 05">강정석 · 2026. 08. 05</p>
       </a></li>
       <li><a class="res-item" href="MMMA_r2.html">
-        <p class="res-no" data-ko="리뷰" data-en="Review">리뷰</p>
+        <span class="res-thumb"><img src="MMMAimg/review-thumb-2.jpg" width="540" height="360" alt="" loading="lazy"></span>
         <div>
           <h3 class="res-title" data-ko="박정아 &amp; Jini Kim, 《메스매스》: 실재 위의 가상, 그리고 임시적 역사로서 퍼포먼스의 시간" data-en="Bahc Jung A &amp; Jini Kim, 《Messmass》: The Virtual upon the Real, and the Time of Performance as Provisional History">박정아 &amp; Jini Kim, 《메스매스》: 실재 위의 가상, 그리고 임시적 역사로서 퍼포먼스의 시간</h3>
           <p class="res-excerpt" data-ko="《메스매스》는 박물관을 흉내 낸 의사-박물관 혹은 가짜-박물관이라 할 수 있는데," data-en="《Messmass》 could be called a pseudo-museum, or a fake museum, that imitates a museum,">《메스매스》는 박물관을 흉내 낸 의사-박물관 혹은 가짜-박물관이라 할 수 있는데,</p>
@@ -484,7 +512,7 @@ html[lang="en"] .arch-head .arch-en{display:none}
       </a></li>
       <li id="audience"><details class="aud">
         <summary class="res-item">
-          <p class="res-no" data-ko="리뷰" data-en="Review">리뷰</p>
+          <span class="res-thumb"><img src="MMMAimg/review-thumb-3.jpg" width="540" height="360" alt="" loading="lazy"></span>
           <div>
             <h3 class="res-title" data-ko="관객 리뷰" data-en="Visitor Reviews">관객 리뷰</h3>
             <span class="res-more aud-open" data-ko="리뷰 보기 ↓" data-en="Read reviews ↓">리뷰 보기 ↓</span>
@@ -508,15 +536,22 @@ html[lang="en"] .arch-head .arch-en{display:none}
           </div>
         </div>
       </details></li>
-      <li><a class="res-item" href="MMMA_int.html">
-        <p class="res-no" data-ko="인터뷰" data-en="Interview">인터뷰</p>
-        <div>
-          <h3 class="res-title" data-ko="창작자 인터뷰" data-en="Creator Interviews">창작자 인터뷰</h3>
-          <p class="res-excerpt" data-ko="최정화 · 박주원 · 이채린 · 김현승 · 도슨트 · 메스매스" data-en="Choi Jeong-hwa · Park Ju-won · Lee Chae-rin · Kim Hyeon-seung · Docent · Messmass">최정화 · 박주원 · 이채린 · 김현승 · 도슨트 · 메스매스</p>
-          <span class="res-more" data-ko="인터뷰 보기 →" data-en="Read interviews →">인터뷰 보기 →</span>
-        </div>
-      </a></li>
     </ul>
+  </div>
+</section>
+
+<section class="about-sec stack sec-int" id="interview">
+  <div class="arch-head"><h2 data-ko="창작자 인터뷰" data-en="Creator Interviews">창작자 인터뷰</h2><span class="arch-en">Creator Interviews</span></div>
+  <div class="about-body">
+    <div class="pv-grid c6">
+      <a class="pv" href="MMMA_int.html#choi"><span class="pv-img"><img src="MMMAimg/interview-thumb-choi.jpg" width="480" height="480" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="최정화" data-en="Choi Jeong-hwa">최정화</span></span></a>
+      <a class="pv" href="MMMA_int.html#park"><span class="pv-img"><img src="MMMAimg/interview-thumb-park.jpg" width="480" height="480" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="박주원" data-en="Park Ju-won">박주원</span></span></a>
+      <a class="pv" href="MMMA_int.html#leecr"><span class="pv-img"><img src="MMMAimg/interview-thumb-leecr.jpg" width="480" height="480" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="이채린" data-en="Lee Chae-rin">이채린</span></span></a>
+      <a class="pv" href="MMMA_int.html#kimhs"><span class="pv-img"><img src="MMMAimg/interview-thumb-kimhs.jpg" width="480" height="480" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="김현승" data-en="Kim Hyeon-seung">김현승</span></span></a>
+      <a class="pv" href="MMMA_int.html#docent"><span class="pv-img"><img src="MMMAimg/interview-thumb-docent.jpg" width="480" height="480" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="도슨트" data-en="Docent">도슨트</span></span></a>
+      <a class="pv" href="MMMA_int.html#messmass"><span class="pv-img"><img src="MMMAimg/interview-thumb-messmass.jpg" width="480" height="480" alt="" loading="lazy"></span><span class="pv-b"><span class="pv-t" data-ko="메스매스" data-en="Messmass">메스매스</span></span></a>
+    </div>
+    <a class="about-link" href="MMMA_int.html" data-ko="인터뷰 전체 보기 →" data-en="All interviews →">인터뷰 전체 보기 →</a>
   </div>
 </section>
 
@@ -526,7 +561,7 @@ html[lang="en"] .arch-head .arch-en{display:none}
     <!-- 사진을 넣을 때: 해당 항목 arc-panel 안의 arc-state 줄을 지우고 아래 한 줄을 넣으세요
          <div class="arc-photos"><img src="MMMAimg/파일명-1.jpg" style="--r:가로÷세로 (예: 0.75)" alt="설명" loading="lazy"></div> -->
     <ul class="arc-list">
-      <li class="arc-item"><details>
+      <li class="arc-item" id="arc-sketch"><details>
         <summary><h3 data-ko="초기 기획 스케치" data-en="Early Planning Sketches">초기 기획 스케치</h3><span class="arc-icon" aria-hidden="true"></span></summary>
         <div class="arc-panel">
             <div class="arc-plans">
@@ -535,7 +570,7 @@ html[lang="en"] .arch-head .arch-en{display:none}
             </div>
         </div>
       </details></li>
-      <li class="arc-item"><details>
+      <li class="arc-item" id="arc-design"><details>
         <summary><h3 data-ko="건축 설계" data-en="Architectural Design">건축 설계</h3><span class="arc-icon" aria-hidden="true"></span></summary>
         <div class="arc-panel">
             <h4 class="arc-date" data-ko="평면도" data-en="Floor Plan">평면도</h4>
@@ -573,7 +608,7 @@ html[lang="en"] .arch-head .arch-en{display:none}
             </div>
         </div>
       </details></li>
-      <li class="arc-item"><details>
+      <li class="arc-item" id="arc-amu"><details>
         <summary><h3 data-ko="MI · AMU DESIGN" data-en="MI · AMU DESIGN">MI · AMU DESIGN</h3><span class="arc-icon" aria-hidden="true"></span></summary>
         <div class="arc-panel">
           <div class="mi-pair">
@@ -612,7 +647,7 @@ html[lang="en"] .arch-head .arch-en{display:none}
           </div>
         </div>
       </details></li>
-      <li class="arc-item"><details>
+      <li class="arc-item" id="arc-poster"><details>
         <summary><h3 data-ko="포스터 · 카드뉴스" data-en="Posters and Card News">포스터 · 카드뉴스</h3><span class="arc-icon" aria-hidden="true"></span></summary>
         <div class="arc-panel">
             <h4 class="arc-date" data-ko="포스터" data-en="Poster">포스터</h4>
@@ -627,7 +662,7 @@ html[lang="en"] .arch-head .arch-en{display:none}
             </div>
         </div>
       </details></li>
-      <li class="arc-item"><details>
+      <li class="arc-item" id="arc-purchase"><details>
         <summary><h3 data-ko="구매 내역" data-en="Purchase Records">구매 내역</h3><span class="arc-icon" aria-hidden="true"></span></summary>
         <div class="arc-panel">
         <div class="buy">
@@ -672,7 +707,7 @@ html[lang="en"] .arch-head .arch-en{display:none}
         </div>
         </div>
       </details></li>
-      <li class="arc-item"><details>
+      <li class="arc-item" id="arc-construction"><details>
         <summary><h3 data-ko="공사 · 설치 사진" data-en="Construction and Installation Photographs">공사 · 설치 사진</h3><span class="arc-icon" aria-hidden="true"></span></summary>
         <div class="arc-panel">
         <h4 class="arc-date">2026. 02. 17</h4>
@@ -731,7 +766,7 @@ html[lang="en"] .arch-head .arch-en{display:none}
         </div>
         </div>
       </details></li>
-      <li class="arc-item"><details>
+      <li class="arc-item" id="arc-citation"><details>
         <summary><h3 data-ko="수록 · 인용" data-en="Publications &amp; Citations">수록 · 인용</h3><span class="arc-icon" aria-hidden="true"></span></summary>
         <div class="arc-panel">
           <div class="arc-cite">
@@ -754,7 +789,7 @@ html[lang="en"] .arch-head .arch-en{display:none}
           </div>
         </div>
       </details></li>
-      <li class="arc-item"><details>
+      <li class="arc-item" id="arc-reality"><details>
         <summary><h3 data-ko="조감도 · 실물" data-en="Rendering · Reality">조감도 · 실물</h3><span class="arc-icon" aria-hidden="true"></span></summary>
         <div class="arc-panel">
           <div class="arc-versus">
@@ -764,7 +799,7 @@ html[lang="en"] .arch-head .arch-en{display:none}
           <img class="arc-msg" src="MMMAimg/building-message.jpg" width="751" height="908" alt="AI 외관 이미지와 함께 온 메시지: 주소 찾아갔는데 이런건물 없던데요 / 진짜 개관한 거 맞아요?" loading="lazy">
         </div>
       </details></li>
-      <li class="arc-item"><details>
+      <li class="arc-item" id="arc-demolition"><details>
         <summary><h3 data-ko="철거 기록" data-en="Demolition Records">철거 기록</h3><span class="arc-icon" aria-hidden="true"></span></summary>
         <div class="arc-panel">
         <h4 class="arc-date">2026. 03. 19</h4>
@@ -833,16 +868,16 @@ function setLang(lang) {
     if (val !== null) el.innerHTML = val;
   });
 }
-// 리뷰 페이지에서 #audience로 들어오면 관객 리뷰를 펼친 상태로 보여 줌
-function openAudience(){
-  if(location.hash!=='#audience')return;
-  const li=document.getElementById('audience');
+// #audience, #arc-... 로 들어오면 해당 칸을 펼친 상태로 보여 줌
+function openFromHash(){
+  const li=/^#(audience|arc-[a-z]+)$/.test(location.hash)&&document.getElementById(location.hash.slice(1));
+  if(!li)return;
   li.querySelector('details').open=true;
   li.scrollIntoView();
 }
-window.addEventListener('hashchange',openAudience);
-window.addEventListener('load',openAudience);
-openAudience();
+window.addEventListener('hashchange',openFromHash);
+window.addEventListener('load',openFromHash);
+openFromHash();
 document.getElementById('hamburger').addEventListener('click', () => {
   const open = document.getElementById('mobileMenu').classList.toggle('open');
   document.getElementById('hamburger').classList.toggle('open', open);
