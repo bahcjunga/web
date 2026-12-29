@@ -334,12 +334,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .rv-nav a:hover{background:var(--bg2)}
 .rv-nav a+a{border-left:1px solid #000;text-align:right;align-items:flex-end}
 .rv-nav small{font-size:.85rem;color:var(--gray);font-weight:500}
-.rv-nav strong{font-size:1.3rem;font-weight:500;letter-spacing:-.02em}
+.rv-nav strong{font-size:1.3rem;font-weight:500;letter-spacing:-.02em;line-height:1.4;max-width:30em;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.rv-nav a{justify-content:center}
+.rv-nav a.has-thumb{flex-direction:row;align-items:center;justify-content:flex-start;gap:1.6rem}
+.rv-nav a.has-thumb+a.has-thumb,.rv-nav a+a.has-thumb{flex-direction:row-reverse}
+.rv-nav img{flex:none;width:180px;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--bg2)}
+.rv-nav-t{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.rv-nav a+a .rv-nav-t{align-items:flex-end}
+.rv-nav em{font-style:normal;font-size:.9rem;color:var(--gray)}
+@media(max-width:900px){.rv-nav img{width:110px}.rv-nav a.has-thumb{gap:1rem}.rv-nav strong{font-size:1.1rem;-webkit-line-clamp:4}}
 .rv-back{padding:2.5rem 2rem 4rem}
 .rv-back a{display:inline-block;background:#000;color:#fff;padding:1rem 2rem;text-decoration:none;font-weight:500;border:1px solid #000}
 .rv-back a:hover{background:#fff;color:#000}
 @media(max-width:900px){.rv-body{grid-template-columns:minmax(0,1fr);gap:1.5rem}}
-@media(max-width:640px){.rv-hero{padding:2.5rem 1.2rem 2rem}.rv-body{padding:3rem 1.2rem}.rv-text{font-size:1.02rem}.rv-text blockquote{font-size:1.2rem}.rv-nav{grid-template-columns:1fr}.rv-nav a{padding:1.6rem 1.2rem}.rv-nav a+a{border-left:none;border-top:1px solid #000}.rv-back{padding:2rem 1.2rem 3rem}}
+@media(max-width:640px){.rv-hero{padding:2.5rem 1.2rem 2rem}.rv-body{padding:3rem 1.2rem}.rv-text{font-size:1.02rem}.rv-text blockquote{font-size:1.2rem}.rv-nav{grid-template-columns:1fr}.rv-nav a{padding:1.6rem 1.2rem}.rv-nav a+a{border-left:none;border-top:1px solid #000}.rv-nav a+a,.rv-nav a+a .rv-nav-t{align-items:flex-start;text-align:left}.rv-nav a.has-thumb,.rv-nav a+a.has-thumb,.rv-nav a.has-thumb+a.has-thumb{flex-direction:row;align-items:center}.rv-back{padding:2rem 1.2rem 3rem}}
 </style>
 </head>
 <body>
@@ -376,7 +384,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <main>
 <article>
 <section class="rv-hero">
-  <p class="rv-crumb"><a href="MMMA.html" data-ko="메스매스 뮤지엄" data-en="Messmass Museum">메스매스 뮤지엄</a> / <a href="MMMA.html#res" data-ko="연구" data-en="Research">연구</a> / <span data-ko="리뷰" data-en="Review">리뷰</span></p>
+  <p class="rv-crumb"><a href="MMMA.html" data-ko="메스매스 뮤지엄" data-en="Messmass Museum">메스매스 뮤지엄</a> / <a href="MMMA_res.html#research" data-ko="연구" data-en="Research">연구</a> / <span data-ko="리뷰" data-en="Review">리뷰</span></p>
   <span class="rv-no">Review 01</span>
   <h1 data-ko="진짜 그럴싸해서 다 같이 환호성을 질렀거든요" data-en="It looked so real that we all cheered">진짜 그럴싸해서 다 같이 환호성을 질렀거든요</h1>
   <div class="rv-meta">
@@ -433,8 +441,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </div>
 </section>
 <nav class="rv-nav" aria-label="리뷰 이동">
-  <a href="MMMA.html#res"><small data-ko="← 목록" data-en="← List">← 목록</small><strong data-ko="연구 · 리뷰 전체" data-en="All Reviews">연구 · 리뷰 전체</strong></a>
-  <a href="MMMA_r2.html"><small data-ko="다음 리뷰 →" data-en="Next →">다음 리뷰 →</small><strong>Review 02</strong></a>
+  <a href="MMMA_res.html#research"><small data-ko="← 목록" data-en="← List">← 목록</small><strong data-ko="연구 · 리뷰 전체" data-en="All Reviews">연구 · 리뷰 전체</strong></a>
+  <a class="has-thumb" href="MMMA_r2.html"><img src="MMMAimg/review-thumb-2.jpg" width="540" height="360" alt="" loading="lazy"><span class="rv-nav-t"><small data-ko="다음 리뷰 →" data-en="Next →">다음 리뷰 →</small><strong data-ko="박정아 &amp; Jini Kim, 《메스매스》: 실재 위의 가상, 그리고 임시적 역사로서 퍼포먼스의 시간" data-en="Bahc Jung A &amp; Jini Kim, 《Messmass》: The Virtual upon the Real, and the Time of Performance as Provisional History">박정아 &amp; Jini Kim, 《메스매스》: 실재 위의 가상, 그리고 임시적 역사로서 퍼포먼스의 시간</strong><em data-ko="김민관" data-en="Kim Min-kwan">김민관</em></span></a>
 </nav>
 </article>
 </main>

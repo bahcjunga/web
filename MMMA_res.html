@@ -226,7 +226,7 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 .logo img{max-width:100%}
 .about-mi img{max-width:100%;height:auto;max-height:56px}
 .about-imgs img{min-width:0}
-.about-sec[id]{scroll-margin-top:90px}
+.about-sec[id],#audience{scroll-margin-top:90px}
 @media(max-width:900px){.about-sec{grid-template-columns:minmax(0,1fr)}.about-hero{padding:3rem 1.5rem 2.5rem}.about-sec{padding:3.5rem 1.5rem}.about-mi{padding:3.5rem 1.5rem}}
 @media(max-width:640px){
   .about-hero{padding:2.5rem 1.2rem 2rem}
@@ -731,6 +731,16 @@ function setLang(lang) {
     if (val !== null) el.innerHTML = val;
   });
 }
+// 리뷰 페이지에서 #audience로 들어오면 관객 리뷰를 펼친 상태로 보여 줌
+function openAudience(){
+  if(location.hash!=='#audience')return;
+  const li=document.getElementById('audience');
+  li.querySelector('details').open=true;
+  li.scrollIntoView();
+}
+window.addEventListener('hashchange',openAudience);
+window.addEventListener('load',openAudience);
+openAudience();
 document.getElementById('hamburger').addEventListener('click', () => {
   const open = document.getElementById('mobileMenu').classList.toggle('open');
   document.getElementById('hamburger').classList.toggle('open', open);
