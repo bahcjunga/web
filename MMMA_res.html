@@ -341,7 +341,10 @@ a.res-item:hover .res-title{text-decoration:underline;text-decoration-thickness:
 .aud-notes{display:grid;grid-template-columns:1fr 1fr;gap:5rem 4rem;align-items:center;max-width:1160px;margin:5rem auto 0}
 .aud-notes img{display:block;width:100%;height:auto}
 .aud-notes img.small{width:45%}
-.aud-notes img.msg{grid-column:1/-1;max-width:420px;margin:0 auto}
+.aud-posts{columns:2;column-gap:4rem;max-width:1160px;margin:5rem auto 0}
+.aud-posts img{display:block;width:100%;height:auto;margin-bottom:3rem;break-inside:avoid}
+.aud-posts img.msg{max-width:420px}
+@media(max-width:900px){.aud-posts{columns:1;margin-top:3.5rem}}
 @media(max-width:900px){.aud-panel{padding-top:2.2rem}.aud-notes{grid-template-columns:minmax(0,1fr);gap:3.5rem;margin-top:3.5rem}}
 .arc-item h3{font-size:1.25rem;font-weight:500;letter-spacing:-.02em;line-height:1.35}
 /* 사진은 자르지 않고 한 줄의 높이를 맞춤. --r = 가로/세로 */
@@ -463,7 +466,11 @@ html[lang="en"] .arch-head .arch-en{display:none}
             <img src="MMMAimg/audience-note-4.png" width="937" height="356" alt="잘 보고 갑니다. 곧 뜰 거 같네요." loading="lazy" decoding="async">
             <img src="MMMAimg/audience-note-5.png?v=2" width="1100" height="597" alt="거짓말하고 살지 맙시다 사기꾼과 뭐가 다른가? ↓ 토달지 말고 그냥 즐겨 / 전시 잘 보고 갑니다" loading="lazy" decoding="async">
             <img class="small" src="MMMAimg/audience-note-6.png?v=2" width="700" height="259" alt="멋진 작품!!" loading="lazy" decoding="async">
+          </div>
+          <!-- 캡처 추가: 아래 img 한 줄을 복사해 파일명, 크기, alt를 바꾸세요 -->
+          <div class="aud-posts">
             <img class="msg" src="MMMAimg/audience-message-1.png" width="778" height="1174" alt="사후 설명 감사합니다. 황당하고도 독특한 경험하고 갑니다. 기존 미술관 고정관념 뒤집기 같은? 그 과정속에 제가 퍼포머가 된 느낌입니다. 기념으로 포스터 한장 들고갑니다. 현 젊은 예술가들의 기발한 시도들에 또다른 새로운 관점을 보았습니다. / 김범 작가의 블랙유머처럼 이해해보니 나름 재미있는 체험이었습니다. / 혹 '이정수'가 마트 사장님성함일까요?" loading="lazy" decoding="async">
+            <img src="MMMAimg/audience-post-1.jpg" width="1170" height="1108" alt="벙벙이 @TZOTZP: (재업) 메스매스 뮤지엄 후기 도봉산 맑은 정기 숨쉬는곳에서 아방가르드 예술의 끝을 보고오다 ; 건축계의 거장 JINI KIM님 친필싸인까지.. 사진금지라서 많이 못찍어온게 아쉬운 ㅠ 누군가 간다고 한다면 무조건 추천 1층이 가장 유명작품과 볼거리가 많아서 시간가는줄 모르고 봄" loading="lazy" decoding="async">
           </div>
         </div>
       </details></li>
