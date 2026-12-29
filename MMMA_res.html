@@ -307,7 +307,7 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 .about-body .res-no,.about-body .res-by{font-size:.9rem;color:var(--gray);font-weight:500;line-height:1.6;padding-top:.45rem}
 .res-list li:last-child .res-item{border-bottom:none;padding-bottom:0}
 .res-title{font-size:clamp(1.4rem,2.6vw,2.2rem);font-weight:500;letter-spacing:-.025em;line-height:1.3}
-.res-item:hover .res-title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+a.res-item:hover .res-title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .res-item:focus-visible{outline:2px solid #000;outline-offset:4px}
 .about-body .res-excerpt{font-size:1.05rem;line-height:1.75;color:#222;margin-top:1.1rem}
 .res-more{display:block;font-size:.95rem;font-weight:500;margin-top:1.4rem}
@@ -327,6 +327,7 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 .arc-plans a:hover{border-color:#000}
 .arc-plans img{width:100%;height:auto;display:block}
 .about-body .arc-state{font-size:.95rem;color:var(--gray);font-weight:500}
+.about-body .res-item .arc-state{margin-top:1.1rem}
 .arc-item h3{font-size:1.25rem;font-weight:500;letter-spacing:-.02em;line-height:1.35}
 /* 사진은 자르지 않고 한 줄의 높이를 맞춤. --r = 가로/세로 */
 .buy{grid-column:1/-1;margin:1rem 0 .5rem}
@@ -429,6 +430,13 @@ html[lang="en"] .arch-head .arch-en{display:none}
         </div>
         <p class="res-by" data-ko="김민관 · [ARTSCENE:티스토리] · 2026. 04. 10" data-en="Kim Min-kwan · [ARTSCENE:Tistory] · 2026. 04. 10">김민관 · [ARTSCENE:티스토리] · 2026. 04. 10</p>
       </a></li>
+      <li id="audience"><div class="res-item">
+        <p class="res-no" data-ko="리뷰" data-en="Review">리뷰</p>
+        <div>
+          <h3 class="res-title" data-ko="관객 리뷰" data-en="Visitor Reviews">관객 리뷰</h3>
+          <p class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</p>
+        </div>
+      </div></li>
     </ul>
   </div>
 </section>
