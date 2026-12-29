@@ -309,6 +309,9 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 .fl:hover,.fl.on{background:#fff;color:#000}
 .fl:hover .k,.fl.on .k{opacity:0}
 .fl:hover .r,.fl.on .r{opacity:1}
+.fl .r small{display:none;font-size:.78em;font-weight:400;line-height:1.5;margin-top:.3rem;word-break:keep-all}
+.fl:hover .r small,.fl.on .r small{display:block}
+.fl:hover,.fl.on{z-index:3}
 .fl-static{cursor:default}
 .fl:focus-visible{outline:3px solid #000;outline-offset:2px}
 .fl[data-f="B1"]{left:12.4%}
@@ -408,9 +411,9 @@ html[lang="en"] .arch-head .arch-en{display:none}
       <span class="bld-band" data-f="2" style="top:55%;height:14%"></span>
       <span class="bld-band" data-f="1" style="top:69%;height:14%"></span>
       <span class="bld-band" data-f="B1" style="top:84%;height:13%"></span>
-      <button type="button" class="fl" data-f="5" style="top:20%" aria-label="5F 아티스트 레지던시"><span class="k" data-ko="5F&emsp;아티스트 레지던시" data-en="5F&emsp;Artist Residency">5F&emsp;아티스트 레지던시</span><span class="r" data-ko="5F&emsp;누군가의 거주공간" data-en="5F&emsp;Someone’s Residence">5F&emsp;누군가의 거주공간</span></button>
+      <button type="button" class="fl" data-f="5" style="top:20%" aria-label="5F 아티스트 레지던시"><span class="k" data-ko="5F&emsp;아티스트 레지던시" data-en="5F&emsp;Artist Residency">5F&emsp;아티스트 레지던시</span><span class="r" data-ko="5F&emsp;누군가의 거주공간<small>모든 사람은 예술가다. 예술가가 사는 곳은 아티스트 레지던시.</small>" data-en="5F&emsp;Someone’s Residence<small>Everyone is an artist. The place where an artist lives is an artist residency.</small>">5F&emsp;누군가의 거주공간<small>모든 사람은 예술가다. 예술가가 사는 곳은 아티스트 레지던시.</small></span></button>
       <button type="button" class="fl" data-f="4" style="top:36%" aria-label="4F 매표소 / 안내데스크 / 로비 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소"><span class="k" data-ko="4F&emsp;매표소 / 안내데스크 / 로비 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소" data-en="4F&emsp;Ticket Office / Information Desk / Lobby / Office / MMMA Art Shop / Special Exhibition Hall / All-gender Restroom / Water Fountain / Lockers">4F&emsp;매표소 / 안내데스크 / 로비 / 사무실 / MMMA 아트샵 / 기획전시실 / 성중립화장실 / 음수대 / 물품보관소</span><span class="r" data-ko="4F&emsp;독립예술공간 메스매스" data-en="4F&emsp;Independent Art Space Messmass">4F&emsp;독립예술공간 메스매스</span></button>
-      <button type="button" class="fl" data-f="3" style="top:48.5%" aria-label="3F 다원공간"><span class="k" data-ko="3F&emsp;다원공간" data-en="3F&emsp;Multi-disciplinary Space">3F&emsp;다원공간</span><span class="r" data-ko="3F&emsp;당구장" data-en="3F&emsp;Billiard Hall">3F&emsp;당구장</span></button>
+      <button type="button" class="fl" data-f="3" style="top:48.5%" aria-label="3F 다원공간"><span class="k" data-ko="3F&emsp;다원공간" data-en="3F&emsp;Multi-disciplinary Space">3F&emsp;다원공간</span><span class="r" data-ko="3F&emsp;당구장<small>간판에 원이 많아서 다원공간.</small>" data-en="3F&emsp;Billiard Hall<small>The sign is full of circles. In Korean, <i>dawon</i> can mean both “many circles” and “multidisciplinary.”</small>">3F&emsp;당구장<small>간판에 원이 많아서 다원공간.</small></span></button>
       <button type="button" class="fl" data-f="2" style="top:62%" aria-label="2F 교육실 / 어린이 휴게실"><span class="k" data-ko="2F&emsp;교육실 / 어린이 휴게실" data-en="2F&emsp;Education Room / Children's Lounge">2F&emsp;교육실 / 어린이 휴게실</span><span class="r" data-ko="2F&emsp;태권도장" data-en="2F&emsp;Taekwondo Gym">2F&emsp;태권도장</span></button>
       <button type="button" class="fl" data-f="1" style="top:77%" aria-label="1F 상설전시실 — 소장품전: 이정수 컬렉션【싱싱할인마트】"><span class="k" data-ko="1F&emsp;상설전시실 — 소장품전: 이정수 컬렉션【싱싱할인마트】" data-en="1F&emsp;Permanent Exhibition Hall — Collection: Lee Jeong-su Collection【Singsing Discount Mart】">1F&emsp;상설전시실 — 소장품전: 이정수 컬렉션【싱싱할인마트】</span><span class="r" data-ko="1F&emsp;싱싱할인마트 / 도도헤어" data-en="1F&emsp;Singsing Discount Mart / Dodo Hair">1F&emsp;싱싱할인마트 / 도도헤어</span></button>
       <button type="button" class="fl" data-f="B1" style="top:91%" aria-label="B1F 수장고"><span class="k" data-ko="B1F&emsp;수장고" data-en="B1F&emsp;Storage">B1F&emsp;수장고</span><span class="r" data-ko="B1F&emsp;마트창고" data-en="B1F&emsp;Mart Warehouse">B1F&emsp;마트창고</span></button>
