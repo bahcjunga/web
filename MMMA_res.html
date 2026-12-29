@@ -322,6 +322,9 @@ a.res-item:hover .res-title{text-decoration:underline;text-decoration-thickness:
 .arc-item details[open] .arc-icon::after{transform:rotate(0)}
 .arc-panel{display:grid;grid-template-columns:minmax(0,1fr);padding-bottom:2.5rem}
 .arc-panel>:first-child{margin-top:.3rem}
+.amu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.amu-grid img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--bg2)}
+@media(max-width:640px){.amu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .arc-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:.6rem}
 .arc-plans a{display:flex;align-items:center;border:1px solid var(--line);background:#fff}
 .arc-plans a:hover{border-color:#000}
@@ -523,6 +526,12 @@ html[lang="en"] .arch-head .arch-en{display:none}
           <div class="mi-pair">
             <div class="mi-tile"><img src="MMMAimg/logo.png" alt="MESSMASS Museum of Art 로고"></div>
             <div class="mi-tile dark"><img src="MMMAimg/logo-white.png" alt="MESSMASS Museum of Art 로고 (반전)"></div>
+          </div>
+          <div class="amu-grid">
+            <img src="MMMAimg/exhibit-detail-03.jpg" width="1501" height="2000" alt="매표소와 안내데스크, 아트샵을 알리는 인포데스크의 사이니지" loading="lazy">
+            <img src="MMMAimg/exhibit-detail-13.jpg" width="1200" height="1599" alt="벽에 붙인 4층 안내도" loading="lazy">
+            <img src="MMMAimg/exhibit-detail-24.jpg" width="1200" height="1599" alt="벽에 붙인 물품보관함 이용안내" loading="lazy">
+            <img src="MMMAimg/exhibit-detail-01.jpg" width="1200" height="1599" alt="리플렛 꽂이에 꽂힌 메스매스 뮤지엄 리플렛" loading="lazy">
           </div>
         </div>
       </details></li>
