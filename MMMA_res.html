@@ -325,6 +325,11 @@ a.res-item:hover .res-title{text-decoration:underline;text-decoration-thickness:
 .amu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1rem}
 .amu-grid img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--bg2)}
 @media(max-width:640px){.amu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.arc-poster{display:block;max-width:420px;margin-top:.6rem;border:1px solid var(--line)}
+.arc-poster img,.arc-cards img{display:block;width:100%;height:auto}
+.arc-cards{display:flex;margin-top:.6rem;overflow-x:auto;scroll-snap-type:x mandatory}
+.arc-cards a{flex:0 0 20%;scroll-snap-align:start}
+@media(max-width:900px){.arc-cards a{flex-basis:78%}}
 .arc-cite{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:1.5rem 2.5rem;margin-top:.6rem}
 .arc-cite+.arc-cite{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:2.5rem}
 .arc-cite .arc-link{display:inline-block;margin-top:1.2rem;margin-right:1.2rem}
@@ -555,7 +560,16 @@ html[lang="en"] .arch-head .arch-en{display:none}
       <li class="arc-item"><details>
         <summary><h3 data-ko="포스터 · 카드뉴스" data-en="Posters and Card News">포스터 · 카드뉴스</h3><span class="arc-icon" aria-hidden="true"></span></summary>
         <div class="arc-panel">
-          <p class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</p>
+            <h4 class="arc-date" data-ko="포스터" data-en="Poster">포스터</h4>
+            <a class="arc-poster" href="MMMAimg/exhibit-poster-2.jpg" target="_blank" rel="noopener"><img src="MMMAimg/exhibit-poster-2.jpg" width="1349" height="1800" alt="메스매스 뮤지엄 포스터, 2026.02.25–03.15 (누르면 크게 보기)" loading="lazy"></a>
+            <h4 class="arc-date" data-ko="카드뉴스" data-en="Card News">카드뉴스</h4>
+            <div class="arc-cards" tabindex="0">
+              <a href="MMMAimg/cardnews-1.jpg" target="_blank" rel="noopener"><img src="MMMAimg/cardnews-1.jpg" width="1400" height="1868" alt="메스매스 뮤지엄 카드뉴스 1 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/cardnews-2.jpg" target="_blank" rel="noopener"><img src="MMMAimg/cardnews-2.jpg" width="1400" height="1868" alt="메스매스 뮤지엄 카드뉴스 2 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/cardnews-3.jpg" target="_blank" rel="noopener"><img src="MMMAimg/cardnews-3.jpg" width="1400" height="1868" alt="메스매스 뮤지엄 카드뉴스 3 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/cardnews-4.jpg" target="_blank" rel="noopener"><img src="MMMAimg/cardnews-4.jpg" width="1400" height="1868" alt="메스매스 뮤지엄 카드뉴스 4 (누르면 크게 보기)" loading="lazy"></a>
+              <a href="MMMAimg/cardnews-5.jpg" target="_blank" rel="noopener"><img src="MMMAimg/cardnews-5.jpg" width="1400" height="1868" alt="메스매스 뮤지엄 카드뉴스 5 (누르면 크게 보기)" loading="lazy"></a>
+            </div>
         </div>
       </details></li>
       <li class="arc-item"><details>
