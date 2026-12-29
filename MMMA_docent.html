@@ -300,16 +300,54 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .btn-ticket{padding:.5rem .7rem;font-size:.8rem}
   .about-hero h1{font-size:2.4rem}
 }
-/* docent videos */
-.docent{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;padding:3rem 2rem 5rem;max-width:1200px;align-items:start}
-.docent video{display:block;width:100%;background:#000;aspect-ratio:9/16;object-fit:contain}
-.docent video.wide{aspect-ratio:16/9}
-.docent-link{position:relative;display:block;color:#fff;text-decoration:none}
-.docent-link img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
-.docent-link span{position:absolute;left:0;right:0;bottom:0;padding:.9rem 1rem;background:#000;font-size:.9rem;font-weight:500}
-.docent-link:hover span{text-decoration:underline;text-underline-offset:4px}
-.docent-pair{display:grid;gap:1.5rem;min-width:0}
-@media(max-width:640px){.docent{grid-template-columns:minmax(0,1fr);padding:2rem 1.2rem 3.5rem}.docent,.docent-pair{gap:1.2rem}}
+/* online docent */
+.dc-hero{background:#000;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:3rem;padding:4rem 2rem 4.5rem}
+.dc-head{display:flex;flex-direction:column;min-width:0}
+.dc-head .about-crumb{color:#a8a8a8}
+.dc-head h1{font-size:clamp(2.8rem,6.4vw,6.5rem);font-weight:500;letter-spacing:-.04em;line-height:1.02;word-break:keep-all}
+.dc-lead{margin-top:auto;padding-top:2rem;font-size:clamp(1.6rem,2.5vw,2.5rem);font-weight:500;letter-spacing:-.03em;line-height:1.35;word-break:keep-all}
+.dc-row{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.dc-card{display:block;color:inherit;text-decoration:none}
+.dc-media{position:relative;display:block;overflow:hidden;background:#111}
+.dc-media img,.dc-media video{display:block;width:100%;height:100%;object-fit:cover}
+.dc-media video{object-fit:contain}
+.dc-card .dc-media,.tall .dc-media{aspect-ratio:9/16}
+.wide .dc-media{aspect-ratio:16/9}
+.dc-card img{transition:transform .5s ease}
+.dc-card:hover img{transform:scale(1.03)}
+.dc-cap{display:flex;justify-content:space-between;align-items:baseline;padding-top:.8rem}
+.dc-no{font-size:1.5rem;font-weight:500;letter-spacing:-.03em;line-height:1.2}
+.dc-time{font-size:.85rem;font-weight:500;color:var(--gray);font-variant-numeric:tabular-nums}
+.dc-hero .dc-time{color:#a8a8a8}
+.dc-ig{display:block;margin-top:.7rem;padding-top:.7rem;border-top:1px solid #444;font-size:.9rem;font-weight:500}
+.dc-card:hover .dc-ig{text-decoration:underline;text-underline-offset:4px}
+.dc-card:focus-visible,.dc-row:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.dc-list{padding:4.5rem 2rem 5rem}
+.dc-grid{display:grid;grid-template-columns:minmax(0,1.386fr) minmax(0,1fr) minmax(0,1fr);gap:1.5rem}
+.dc-grid .tall{grid-row:1/span 2}
+.dc-grid .tall:nth-child(3){grid-column:2}
+.dc-grid .tall:nth-child(4){grid-column:3}
+.dc-list .about-link{margin-top:3rem}
+.dc-play{position:absolute;inset:0;width:100%;height:100%;border:none;background:rgba(0,0,0,.12);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.dc-play span{width:68px;height:68px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.dc-play span::after{content:'';margin-left:5px;border-left:18px solid #000;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.dc-play:hover{background:rgba(0,0,0,.3)}
+.dc-play:focus-visible{outline:3px solid #000;outline-offset:3px}
+@media(max-width:900px){
+  .dc-hero{grid-template-columns:minmax(0,1fr);gap:2.2rem;padding:2.5rem 0 3rem}
+  .dc-head{padding:0 1.2rem}
+  .dc-lead{padding-top:1.6rem}
+  .dc-row{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:1.2rem;padding:0 1.2rem;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .dc-row::-webkit-scrollbar{display:none}
+  .dc-row li{flex:0 0 min(70vw,300px);scroll-snap-align:start}
+  .dc-list{padding:2.5rem 1.2rem 3.5rem}
+  .dc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem .9rem}
+  .dc-grid .wide,.dc-grid .playing{grid-column:1/-1}
+  .dc-grid .tall,.dc-grid .tall:nth-child(n){grid-row:auto}
+  .dc-grid .tall:not(.playing):nth-child(n){grid-column:auto}
+  .dc-grid .tall.playing:nth-child(n){grid-column:1/-1}
+  .tall .dc-play span{width:54px;height:54px}
+}
 </style>
 </head>
 <body>
@@ -344,29 +382,50 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </header>
 
 <main>
-<section class="about-hero">
-  <p class="about-crumb" data-ko="메스매스 뮤지엄 / 방문안내 / 도슨트 · 가이드" data-en="Messmass Museum / Visit / Docents &amp; Guide">메스매스 뮤지엄 / 방문안내 / 도슨트 · 가이드</p>
-  <h1 data-ko="온라인 도슨트" data-en="Online docent">온라인 도슨트</h1>
+<section class="dc-hero">
+  <div class="dc-head">
+    <p class="about-crumb" data-ko="메스매스 뮤지엄 / 방문안내 / 도슨트 · 가이드" data-en="Messmass Museum / Visit / Docents &amp; Guide">메스매스 뮤지엄 / 방문안내 / 도슨트 · 가이드</p>
+    <h1 data-ko="온라인 도슨트" data-en="Online docent">온라인 도슨트</h1>
+    <p class="dc-lead" data-ko="아트 커뮤니케이터<br>박주짱이 소개하는<br>메스매스 뮤지엄" data-en="Messmass Museum,<br>introduced by<br>art communicator Bak Jujjang">아트 커뮤니케이터<br>박주짱이 소개하는<br>메스매스 뮤지엄</p>
+  </div>
+  <ul class="dc-row" tabindex="0" aria-label="온라인 도슨트 01–03">
+      <li><a class="dc-card" href="https://www.instagram.com/share/EPE_x-h0K" target="_blank" rel="noopener">
+        <span class="dc-media"><img src="MMMAimg/docent-1.jpg" width="404" height="720" alt="온라인 도슨트 01"></span>
+        <span class="dc-cap"><span class="dc-no">01</span><span class="dc-time">0:33</span></span>
+        <span class="dc-ig" data-ko="인스타그램에서 보기 →" data-en="Watch on Instagram →">인스타그램에서 보기 →</span>
+      </a></li>
+      <li><a class="dc-card" href="https://www.instagram.com/share/Ie8NyNwqV" target="_blank" rel="noopener">
+        <span class="dc-media"><img src="MMMAimg/docent-2.jpg" width="404" height="720" alt="온라인 도슨트 02"></span>
+        <span class="dc-cap"><span class="dc-no">02</span><span class="dc-time">1:31</span></span>
+        <span class="dc-ig" data-ko="인스타그램에서 보기 →" data-en="Watch on Instagram →">인스타그램에서 보기 →</span>
+      </a></li>
+      <li><a class="dc-card" href="https://www.instagram.com/share/FgUvNGHRT" target="_blank" rel="noopener">
+        <span class="dc-media"><img src="MMMAimg/docent-3.jpg" width="404" height="720" alt="온라인 도슨트 03"></span>
+        <span class="dc-cap"><span class="dc-no">03</span><span class="dc-time">0:43</span></span>
+        <span class="dc-ig" data-ko="인스타그램에서 보기 →" data-en="Watch on Instagram →">인스타그램에서 보기 →</span>
+      </a></li>
+  </ul>
 </section>
-<section class="docent">
-    <a class="docent-link" href="https://www.instagram.com/share/EPE_x-h0K" target="_blank" rel="noopener">
-      <img src="MMMAimg/docent-1.jpg" width="404" height="720" alt="온라인 도슨트 1">
-      <span data-ko="인스타그램에서 보기 →" data-en="Watch on Instagram →">인스타그램에서 보기 →</span>
-    </a>
-    <a class="docent-link" href="https://www.instagram.com/share/Ie8NyNwqV" target="_blank" rel="noopener">
-      <img src="MMMAimg/docent-2.jpg" width="404" height="720" alt="온라인 도슨트 2">
-      <span data-ko="인스타그램에서 보기 →" data-en="Watch on Instagram →">인스타그램에서 보기 →</span>
-    </a>
-    <a class="docent-link" href="https://www.instagram.com/share/FgUvNGHRT" target="_blank" rel="noopener">
-      <img src="MMMAimg/docent-3.jpg" width="404" height="720" alt="온라인 도슨트 3">
-      <span data-ko="인스타그램에서 보기 →" data-en="Watch on Instagram →">인스타그램에서 보기 →</span>
-    </a>
-    <video class="tall" controls playsinline preload="none" poster="MMMAimg/docent-4.jpg" src="MMMAimg/docent-4.mp4" aria-label="온라인 도슨트 4"></video>
-    <video class="tall" controls playsinline preload="none" poster="MMMAimg/docent-7.jpg" src="MMMAimg/docent-7.mp4" aria-label="온라인 도슨트 5"></video>
-    <div class="docent-pair">
-    <video class="wide" controls playsinline preload="none" poster="MMMAimg/docent-5.jpg" src="MMMAimg/docent-5.mp4" aria-label="온라인 도슨트 6"></video>
-    <video class="wide" controls playsinline preload="none" poster="MMMAimg/docent-6.jpg" src="MMMAimg/docent-6.mp4" aria-label="온라인 도슨트 7"></video>
-    </div>
+<section class="dc-list">
+  <div class="dc-grid">
+    <figure class="dc-item wide">
+      <div class="dc-media"><video controls playsinline preload="none" poster="MMMAimg/docent-5.jpg" src="MMMAimg/docent-5.mp4" aria-label="온라인 도슨트 04"></video></div>
+      <figcaption class="dc-cap"><span class="dc-no">04</span><span class="dc-time">0:54</span></figcaption>
+    </figure>
+    <figure class="dc-item wide">
+      <div class="dc-media"><video controls playsinline preload="none" poster="MMMAimg/docent-6.jpg" src="MMMAimg/docent-6.mp4" aria-label="온라인 도슨트 05"></video></div>
+      <figcaption class="dc-cap"><span class="dc-no">05</span><span class="dc-time">5:57</span></figcaption>
+    </figure>
+    <figure class="dc-item tall">
+      <div class="dc-media"><video controls playsinline preload="none" poster="MMMAimg/docent-4.jpg" src="MMMAimg/docent-4.mp4" aria-label="온라인 도슨트 06"></video></div>
+      <figcaption class="dc-cap"><span class="dc-no">06</span><span class="dc-time">0:10</span></figcaption>
+    </figure>
+    <figure class="dc-item tall">
+      <div class="dc-media"><video controls playsinline preload="none" poster="MMMAimg/docent-7.jpg" src="MMMAimg/docent-7.mp4" aria-label="온라인 도슨트 07"></video></div>
+      <figcaption class="dc-cap"><span class="dc-no">07</span><span class="dc-time">5:18</span></figcaption>
+    </figure>
+  </div>
+  <a class="about-link" href="MMMA_notice.html#guide" data-ko="← 방문안내" data-en="← Visit">← 방문안내</a>
 </section>
 </main>
 
@@ -453,6 +512,21 @@ document.querySelectorAll('[data-slider]').forEach(sl=>{
   track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}if(e.key==='ArrowRight'){e.preventDefault();go(1);}});
   window.addEventListener('resize',update);
   update();
+});
+
+/* 도슨트 영상: 재생 버튼을 누르면 재생, 한 번에 하나만 */
+document.querySelectorAll('.dc-item video').forEach(v=>{
+  const item=v.closest('.dc-item');
+  const b=document.createElement('button');
+  b.type='button';b.className='dc-play';b.setAttribute('aria-label',v.getAttribute('aria-label')+' ▶');
+  b.innerHTML='<span aria-hidden="true"></span>';
+  v.controls=false;
+  v.after(b);
+  b.addEventListener('click',()=>{v.play();});
+  v.addEventListener('play',()=>{
+    b.remove();v.controls=true;
+    document.querySelectorAll('.dc-item').forEach(o=>{o.classList.toggle('playing',o===item);if(o!==item)o.querySelector('video').pause();});
+  });
 });
 
 /* 선택한 언어를 다른 페이지에서도 유지 */
