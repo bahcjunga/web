@@ -343,6 +343,11 @@ a.res-item:hover .res-title{text-decoration:underline;text-decoration-thickness:
 .arc-cards{display:flex;margin-top:.6rem;overflow-x:auto;scroll-snap-type:x mandatory}
 .arc-cards a{flex:0 0 20%;scroll-snap-align:start}
 @media(max-width:900px){.arc-cards a{flex-basis:78%}}
+.arc-versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:.6rem}
+.arc-versus figure{margin:0}
+.arc-versus img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.arc-versus figcaption{font-size:.95rem;color:var(--gray);line-height:1.6;margin-top:.7rem}
+@media(max-width:640px){.arc-versus{grid-template-columns:minmax(0,1fr)}}
 .arc-cite{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:1.5rem 2.5rem;margin-top:.6rem}
 .arc-cite+.arc-cite{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:2.5rem}
 .arc-cite .arc-link{display:inline-block;margin-top:1.2rem;margin-right:1.2rem}
@@ -730,7 +735,10 @@ html[lang="en"] .arch-head .arch-en{display:none}
       <li class="arc-item"><details>
         <summary><h3 data-ko="상가 건물 · 4층 사진" data-en="Photographs of the Commercial Building and Its 4th Floor">상가 건물 · 4층 사진</h3><span class="arc-icon" aria-hidden="true"></span></summary>
         <div class="arc-panel">
-          <p class="arc-state" data-ko="자료 정리 중" data-en="In preparation">자료 정리 중</p>
+          <div class="arc-versus">
+            <figure><a href="MMMAimg/arch-courtyard.jpg" target="_blank" rel="noopener"><img src="MMMAimg/arch-courtyard.jpg" width="2400" height="1077" alt="AI로 만든 메스매스 뮤지엄 외관 (누르면 크게 보기)" loading="lazy" style="object-position:61% 50%"></a><figcaption data-ko="AI 이미지" data-en="AI-generated image">AI 이미지</figcaption></figure>
+            <figure><a href="MMMAimg/building-exterior.jpg" target="_blank" rel="noopener"><img src="MMMAimg/building-exterior.jpg" width="1248" height="832" alt="메스매스가 있는 실제 상가 건물 외관 (누르면 크게 보기)" loading="lazy"></a><figcaption data-ko="실제 건물" data-en="Actual building">실제 건물</figcaption></figure>
+          </div>
         </div>
       </details></li>
       <li class="arc-item"><details>
