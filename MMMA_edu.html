@@ -339,6 +339,19 @@ body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 /* 영문 모드에서는 제목이 영어로 바뀌므로 오른쪽 영문 병기를 숨김 */
 .talk-list .arch-head{grid-column:1/-1}
 html[lang="en"] .arch-head .arch-en{display:none}
+/* online docent banner */
+.docent-banner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;background:#000;color:#fff;text-decoration:none;padding:3.5rem 2rem}
+.db-text{display:flex;flex-direction:column;align-items:flex-start;min-width:0;word-break:keep-all}
+.db-title{font-size:clamp(2.6rem,5.4vw,5.2rem);font-weight:500;letter-spacing:-.04em;line-height:1.05}
+.db-lead{margin-top:1.6rem;font-size:clamp(1.5rem,2.3vw,2.2rem);font-weight:500;letter-spacing:-.03em;line-height:1.35}
+.db-more{margin-top:auto;padding-top:2rem;font-size:1rem;font-weight:500}
+.docent-banner:hover .db-more{text-decoration:underline;text-underline-offset:4px}
+.docent-banner:focus-visible{outline:3px solid #888;outline-offset:-6px}
+.db-imgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.db-imgs img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+@media(max-width:760px){.docent-banner{grid-template-columns:minmax(0,1fr);gap:2rem;padding:2.5rem 1.2rem}.db-imgs{gap:.6rem;order:0}.db-more{margin-top:0;padding-top:1.4rem}}
+main>.docent-banner{margin-bottom:5rem}
+@media(max-width:760px){main>.docent-banner{margin-bottom:3rem}}
 </style>
 </head>
 <body>
@@ -397,15 +410,17 @@ html[lang="en"] .arch-head .arch-en{display:none}
         <span class="talk-body"><span class="talk-title" data-ko="아티스트토크 : 박정아 &amp; JINI KIM with 유진정, MESSMASS" data-en="Artist Talk: Bahc Jung A &amp; JINI KIM with Yu Jin-jeong, MESSMASS">아티스트토크 : 박정아 &amp; JINI KIM with 유진정, MESSMASS</span><span class="talk-meta" data-ko="MESSMASS · 2026. 03. 15 · 메스매스 뮤지엄 4F 로비" data-en="MESSMASS · 2026. 03. 15 · 4F Lobby, Messmass Museum">MESSMASS · 2026. 03. 15 · 메스매스 뮤지엄 4F 로비</span></span>
         <span class="talk-more" data-ko="기록 보기 →" data-en="View record →">기록 보기 →</span>
       </a>
-      <a class="talk-item" href="MMMA_docent.html">
-        <span class="talk-thumb"><img src="MMMAimg/docent-6.jpg" alt="온라인 도슨트" loading="lazy" onerror="this.remove()"></span>
-        <span class="talk-no">03</span>
-        <span class="talk-body"><span class="talk-title" data-ko="온라인 도슨트" data-en="Online docent">온라인 도슨트</span><span class="talk-meta" data-ko="도슨트 영상 7편" data-en="7 docent videos">도슨트 영상 7편</span></span>
-        <span class="talk-more" data-ko="영상 보기 →" data-en="Watch videos →">영상 보기 →</span>
-      </a>
     </div>
   </div>
 </section>
+<a class="docent-banner" href="MMMA_docent.html">
+  <span class="db-text">
+    <span class="db-title" data-ko="온라인 도슨트" data-en="Online docent">온라인 도슨트</span>
+    <span class="db-lead" data-ko="아트 커뮤니케이터<br>박주짱이 소개하는<br>메스매스 뮤지엄" data-en="Messmass Museum,<br>introduced by<br>art communicator Pak0our">아트 커뮤니케이터<br>박주짱이 소개하는<br>메스매스 뮤지엄</span>
+    <span class="db-more" data-ko="영상 보기 →" data-en="Watch videos →">영상 보기 →</span>
+  </span>
+  <span class="db-imgs" aria-hidden="true"><img src="MMMAimg/docent-1.jpg" width="404" height="720" alt="" loading="lazy"><img src="MMMAimg/docent-2.jpg" width="404" height="720" alt="" loading="lazy"><img src="MMMAimg/docent-3.jpg" width="404" height="720" alt="" loading="lazy"></span>
+</a>
 </main>
 
 <footer>
